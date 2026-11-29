@@ -18,13 +18,16 @@ import javax.imageio.stream.ImageInputStream;
 import org.junit.Test;
 
 /**
- * The Plugin Hub bot flags a bundled picture that decodes to more than 4,000,000 bytes ("Oversized image"; width x height x 4).
- * The overviews were 1536 x 1088 (6,684,672 bytes) and are bundled at 768 x 544 now. This reads the size of every picture under
- * src/main/resources, so a future one that is too large fails here and not in the Hub review.
+ * The Plugin Hub bot flags large bundled pictures by their decoded size ("Oversized image"; width x height x 4). It flagged the
+ * 1536 x 1088 overviews (6,684,672 bytes), then the 768 x 544 ones (1,671,168) and the game icon sheets (1,057,536 and up), and passed
+ * every 15 x 15 picture; where between it draws the line is not known. Since round 78 every bundled picture decodes to at most 512,000
+ * bytes: the overviews are four quarters of 384 x 272 (417,792 bytes) and the game icons one file a side and look (at most 217,600).
+ * This reads the size of every picture under src/main/resources, so a future one that is too large fails here and not in the Hub
+ * review.
  */
 public class BundledImagesTest
 {
-	private static final long LIMIT = 4_000_000L;
+	private static final long LIMIT = 512_000L;
 	private static final Path RESOURCES = new File("src/main/resources").toPath();
 
 	private static boolean isPicture(Path file)
@@ -34,7 +37,7 @@ public class BundledImagesTest
 	}
 
 	@Test
-	public void everyBundledPictureDecodesToAtMostFourMillionBytes() throws IOException
+	public void everyBundledPictureDecodesToAtMost512000Bytes() throws IOException
 	{
 		List<Path> pictures;
 		try (Stream<Path> walk = Files.walk(RESOURCES))

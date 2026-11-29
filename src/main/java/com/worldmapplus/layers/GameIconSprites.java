@@ -10,12 +10,12 @@ import lombok.extern.slf4j.*;
 /**
  * The pictures of the game's map icons at every side the zoom draws them at ({@link GameIconScale}), plain and in the looks that mark
  * progress (dimmed with a padlock, or with a dot for how far the player is with the quest that starts there), all drawn at build time
- * by {@code tools/build_game_icons.py}: one sheet a side, {@code gameicons/<side>.png}, a row a picture and in it the picture in each
- * look at {@code look * side}, by {@link GameIconLayer}'s numbers.
+ * by {@code tools/build_game_icons.py}: one file a side and look, {@code gameicons/<side>-<look>.png} by {@link GameIconLayer}'s
+ * numbers, a column of squares, one a picture.
  * <p>
- * A sheet is read the first time a picture of a look and side is asked for, and cut into that look's pictures, which are kept, so
- * drawing an icon is one {@code drawImage} of an image that already exists. The pictures kept are bounded by the pictures times the
- * sides times the looks.
+ * A file is read the first time a picture of its side and look is asked for, and cut into its pictures, which are kept, so drawing
+ * an icon is one {@code drawImage} of an image that already exists. Only the sides and looks a view draws are read. The pictures kept
+ * are bounded by the pictures times the sides times the looks.
  * <p>
  * The pictures are the Jagex sprites of the map icons, bundled like the icons copied out of RuneLite (see NOTICE).
  */
@@ -37,18 +37,10 @@ public final class GameIconSprites
 		this.count = count;
 	}
 
-	/**
-	 * The bundled pictures, as many as the data says there are; a picture the sheets have no room for is answered with null. The plain
-	 * pictures are read now, so the first frame that draws icons reads no file.
-	 */
+	/** The bundled pictures, as many as the data says there are; a picture the files have no room for is answered with null. */
 	public static GameIconSprites load(int count)
 	{
-		GameIconSprites sprites = new GameIconSprites(Math.max(0, count));
-		for (int side = GameIconScale.MIN_SIDE; side <= GameIconScale.MAX_SIDE; side++)
-		{
-			sprites.get(0, side, 0);
-		}
-		return sprites;
+		return new GameIconSprites(Math.max(0, count));
 	}
 
 	/** How many pictures there are. */
@@ -81,18 +73,18 @@ public final class GameIconSprites
 	{
 		BufferedImage[] out = new BufferedImage[count];
 		BufferedImage sheet = null;
-		try (InputStream in = GameIconSprites.class.getResourceAsStream("/com/worldmapplus/gameicons/" + side + ".png"))
+		try (InputStream in = GameIconSprites.class.getResourceAsStream("/com/worldmapplus/gameicons/" + side + "-" + look + ".png"))
 		{
 			sheet = in == null ? null : readInMemory(in);
 		}
 		catch (IOException | RuntimeException e)
 		{
-			log.debug("World Map Plus: could not read the icon sheet of side {}", side, e);
+			log.debug("World Map Plus: could not read the icons of side {} and look {}", side, look, e);
 		}
-		for (int i = 0; sheet != null && i < count && (i + 1) * side <= sheet.getHeight() && (look + 1) * side <= sheet.getWidth(); i++)
+		for (int i = 0; sheet != null && i < count && (i + 1) * side <= sheet.getHeight() && side <= sheet.getWidth(); i++)
 		{
 			out[i] = new BufferedImage(side, side, BufferedImage.TYPE_INT_ARGB);
-			out[i].setRGB(0, 0, side, side, sheet.getRGB(look * side, i * side, side, side, null, 0, side), 0, side);
+			out[i].setRGB(0, 0, side, side, sheet.getRGB(0, i * side, side, side, null, 0, side), 0, side);
 		}
 		return out;
 	}

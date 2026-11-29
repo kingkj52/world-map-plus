@@ -15,7 +15,7 @@ import javax.imageio.stream.*;
 import lombok.extern.slf4j.*;
 
 /**
- * The map pictures. The four overview pictures are PNG files in the plugin jar, so the map always shows something. The detailed
+ * The map pictures. The four overview pictures are PNG files in the plugin jar (each in four quarters), so the map always shows something. The detailed
  * tiles are PNG files inside packs (stored zip files of a few hundred kilobytes) that are downloaded the first time the view
  * needs them ({@link MapDownloader}), kept on disk ({@link PackCache}) and read from there ever after. {@link MapManifest} says
  * which pack holds which square and what each must hash to; a pack that does not match is dropped, never used.
@@ -633,20 +633,46 @@ public final class PackedTiles implements TileSource
 		return out;
 	}
 
+	/**
+	 * The overview of a map, put together from the four quarters the jar carries ({@code overview-<mapId>-<n>.png}, n 0 top left, 1 top
+	 * right, 2 bottom left, 3 bottom right, cut by {@code tools/make_map_release.py} so no bundled picture is large), pixel for pixel the
+	 * one picture they were cut from. Null when a quarter is missing or damaged, or the quarters do not fit together.
+	 */
 	@Nullable
 	@Override
 	public BufferedImage overview(int mapId)
 	{
-		try (InputStream in = PackedTiles.class.getResourceAsStream("/com/worldmapplus/tiles/overview-" + mapId + ".png"))
+		BufferedImage[] parts = new BufferedImage[4];
+		for (int n = 0; n < 4; n++)
 		{
-			byte[] png = in == null ? null : in.readNBytes(MAX_OVERVIEW_BYTES + 1);
-			return png == null || png.length > MAX_OVERVIEW_BYTES ? null : decode(png, false, 0);
+			try (InputStream in = PackedTiles.class.getResourceAsStream("/com/worldmapplus/tiles/overview-" + mapId + "-" + n + ".png"))
+			{
+				byte[] png = in == null ? null : in.readNBytes(MAX_OVERVIEW_BYTES + 1);
+				if (png == null || png.length > MAX_OVERVIEW_BYTES)
+				{
+					return null;
+				}
+				parts[n] = decode(png, false, 0);
+			}
+			catch (IOException | RuntimeException e)
+			{
+				log.debug("World Map Plus: could not read the overview of map {}", mapId, e);
+				return null;
+			}
 		}
-		catch (IOException | RuntimeException e)
+		int left = parts[0].getWidth();
+		int top = parts[0].getHeight();
+		if (parts[2].getWidth() != left || parts[1].getHeight() != top || parts[3].getWidth() != parts[1].getWidth()
+			|| parts[3].getHeight() != parts[2].getHeight())
 		{
-			log.debug("World Map Plus: could not read the overview of map {}", mapId, e);
 			return null;
 		}
+		BufferedImage out = new BufferedImage(left + parts[1].getWidth(), top + parts[2].getHeight(), BufferedImage.TYPE_INT_RGB);
+		for (int n = 0; n < 4; n++)
+		{
+			out.getRaster().setDataElements(n % 2 * left, n / 2 * top, parts[n].getRaster());
+		}
+		return out;
 	}
 
 	/** Cancels the downloads under way, so nothing is left running when the plugin shuts down. They are asked for again when the view needs them. */
