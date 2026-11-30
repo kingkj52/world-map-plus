@@ -147,6 +147,62 @@ public class NativeMapSyncTest
 		assertNull("once only", sync.takeListSelection());
 	}
 
+	/**
+	 * This map is in a dungeon the game's map cannot look at, so every send leaves the game's map where it was and is tried again
+	 * later. Run until a send has failed and the sync is keeping quiet about the game's map.
+	 */
+	private static NativeMapSync inADungeonTheGameMapCannotShow(NativeMapSync.Spot gameAt, double ourX, double ourY)
+	{
+		NativeMapSync sync = new NativeMapSync();
+		int sends = 0;
+		for (int i = 0; i < NativeMapSync.EXPECT_FRAMES + 100; i++)
+		{
+			sync.update(false, gameAt, true);
+			sends += sync.drive(true, gameAt, ourX, ourY) == null ? 0 : 1;
+		}
+		assertTrue("the game's map was sent after this one", sends > 0);
+		for (int i = 0; i < 20; i++)
+		{
+			sync.update(true, gameAt, true);
+			assertNull(sync.drive(true, gameAt, ourX, ourY));
+		}
+		return sync;
+	}
+
+	@Test
+	public void aPlacePickedInTheListFromADungeonIsFollowedAndNotSentBack()
+	{
+		NativeMapSync sync = inADungeonTheGameMapCannotShow(spot(1700, 3600), 1800, 9900);
+		// Gielinor Surface is picked, and the game's map goes there.
+		NativeMapSync.Spot picked = spot(3200, 3200);
+		NativeMapSync.Spot followed = null;
+		for (int i = 0; i < NativeMapSync.STILL_FRAMES + 3 && followed == null; i++)
+		{
+			followed = sync.update(false, picked, true);
+			// Once followed, this map is there, as the viewer overlay takes it there before it drives.
+			NativeMapSync.Spot ours = followed == null ? spot(1800, 9900) : followed;
+			assertNull("the game's map is not sent back into the dungeon", sync.drive(true, picked, ours.getX(), ours.getY()));
+		}
+		assertEquals(picked, followed);
+	}
+
+	@Test
+	public void aMapPickedInTheListFromADungeonThatTheGameMapWasOnIsReportedAndNotSentBack()
+	{
+		NativeMapSync.Spot gameAt = spot(1700, 3600);
+		NativeMapSync sync = inADungeonTheGameMapCannotShow(gameAt, 1800, 9900);
+		NativeMapSync.Spot picked = null;
+		for (int i = 0; i < NativeMapSync.STILL_FRAMES + 4 && picked == null; i++)
+		{
+			assertNull(sync.update(false, gameAt, true));
+			picked = sync.takeListSelection();
+			// Once reported, this map is taken there before it drives, as the viewer overlay does.
+			NativeMapSync.Spot ours = picked == null ? spot(1800, 9900) : picked;
+			assertNull("the game's map is not sent back into the dungeon", sync.drive(true, gameAt, ours.getX(), ours.getY()));
+		}
+		assertEquals(gameAt, picked);
+	}
+
 	@Test
 	public void aMapPickedInTheListThatMovesTheGameMapIsNotReportedAsAStayedPut()
 	{

@@ -57,7 +57,7 @@ public class IconsGoldenTest
 	public void everyPictureIsAsBeforeTheMove() throws IOException, NoSuchAlgorithmException
 	{
 		StringBuilder out = new StringBuilder();
-		GameIconSprites sprites = GameIconSprites.load(136);
+		GameIconSprites sprites = GameIconSprites.load(124);
 		out.append("game icons ").append(sprites.size()).append('\n');
 		for (int side = GameIconScale.MIN_SIDE; side <= GameIconScale.MAX_SIDE; side++)
 		{

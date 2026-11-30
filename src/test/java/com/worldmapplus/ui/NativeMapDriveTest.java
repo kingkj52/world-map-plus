@@ -229,6 +229,31 @@ public class NativeMapDriveTest
 		assertNotNull(steadyDrive(sync, true, spot(3222, 3218), 3300, 3260));
 	}
 
+	@SuppressWarnings("unchecked")
+	private static <T> T stand(Class<T> type, java.util.function.BiFunction<String, Object[], Object> answer)
+	{
+		return (T) java.lang.reflect.Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type},
+			(proxy, method, args) ->
+			{
+				Object found = answer.apply(method.getName(), args);
+				return found != null || method.getReturnType() != boolean.class ? found : false;
+			});
+	}
+
+	@Test
+	public void theGameMapIsOnlySentWhereTheMapItIsOnHasTiles()
+	{
+		net.runelite.api.worldmap.WorldMapData surface = stand(net.runelite.api.worldmap.WorldMapData.class, (name, args) ->
+			name.equals("surfaceContainsPosition") ? (Integer) args[1] < 6400 : null);
+		net.runelite.api.worldmap.WorldMap map = stand(net.runelite.api.worldmap.WorldMap.class,
+			(name, args) -> name.equals("getWorldMapData") ? surface : null);
+		assertEquals(true, ViewerOverlay.holds(map, 3200.6, 3200.2));
+		assertEquals("a dungeon is not on the surface map", false, ViewerOverlay.holds(map, 1800, 9900));
+		assertEquals("nothing known", false,
+			ViewerOverlay.holds(stand(net.runelite.api.worldmap.WorldMap.class, (name, args) -> null), 3200, 3200));
+		assertEquals(false, ViewerOverlay.holds(null, 3200, 3200));
+	}
+
 	@Test
 	public void aFarMoveLongAfterASendIsFollowed()
 	{

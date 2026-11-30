@@ -37,7 +37,7 @@ public final class Needs
 	{
 		JsonObject need = new JsonObject();
 		need.addProperty("starts", quest.getName());
-		need.addProperty("quest", quest.name());
+		need.addProperty("quest", quest.getId());
 		return new Gson().fromJson(need, Need.class);
 	}
 
@@ -95,7 +95,7 @@ public final class Needs
 				{
 					if (quest.getName().equalsIgnoreCase(name.replace(" (started)", "")))
 					{
-						checks.add(check("q", null, quest.name(), name.endsWith(" (started)") ? 1 : 0, name));
+						checks.add(check("q", null, String.valueOf(quest.getId()), name.endsWith(" (started)") ? 1 : 0, name));
 						break;
 					}
 				}

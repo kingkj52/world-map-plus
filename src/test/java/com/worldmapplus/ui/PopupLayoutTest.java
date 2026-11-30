@@ -638,6 +638,7 @@ public class PopupLayoutTest
 		BufferedImage image = new BufferedImage(1600, 1000, BufferedImage.TYPE_INT_RGB);
 		Graphics2D g = image.createGraphics();
 		HoverCard card = bigCard();
+		HoverCardPainter painter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
 		for (Map.Entry<String, Rectangle> size : sizes().entrySet())
 		{
 			Rectangle map = size.getValue();
@@ -647,7 +648,8 @@ public class PopupLayoutTest
 			{
 				for (boolean expanded : new boolean[] {false, true})
 				{
-					Rectangle b = HoverCardPainter.boundsOf(g, card, expanded, spot[0], spot[1], map);
+					painter.paint(g, card, spot[0], spot[1], map, expanded, null);
+					Rectangle b = painter.lastBounds();
 					assertTrue(size.getKey() + " " + b + " in " + map, map.contains(b));
 				}
 			}
@@ -663,7 +665,7 @@ public class PopupLayoutTest
 		HoverCardPainter painter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
 		for (Rectangle map : sizes().values())
 		{
-			painter.paint(g, bigCard(), map.x + map.width / 2, map.y + map.height / 2, map, true);
+			painter.paint(g, bigCard(), map.x + map.width / 2, map.y + map.height / 2, map, true, null);
 		}
 		g.dispose();
 	}

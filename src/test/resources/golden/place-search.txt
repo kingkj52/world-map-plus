@@ -14,18 +14,6 @@ SHOP | Benny |  | 0 | 3220.5,3432.5
 SHOP | Baraek |  | 0 | 3216.5,3436.5
 ITEM | Bear fur | Sold at Baraek for 20 coins | 0 | 3216.5,3436.5
 ITEM | Newspaper | Sold at Benny for 50 coins | 0 | 3220.5,3432.5
-SHOP | Events Reward Shop | Run by Nevet, Varrock Square | 0 | 3209.5,3437.5
-NPC | Nevet | Runs Events Reward Shop | 0 | 3209.5,3437.5
-ITEM | Swords and emblem | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (b) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (g) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (p) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (b) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (g) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (p) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master torch scroll | Sold at Events Reward Shop for 6,000 event points | 0 | 3209.5,3437.5
-ITEM | Grid master altar icon scroll | Sold at Events Reward Shop for 6,000 event points | 0 | 3209.5,3437.5
 SHOP | Zaff's Superior Staffs! | Run by Zaff, Varrock | 0 | 3202.5,3437.5
 NPC | Zaff | Runs Zaff's Superior Staffs! | 0 | 3202.5,3437.5
 ITEM | Staff | Sold at Zaff's Superior Staffs! for 15 coins, 5 in stock | 0 | 3202.5,3437.5
@@ -39,8 +27,21 @@ SHOP | Thessalia |  | 0 | 3206.5,3416.5
 SHOP | Thessalia's Fine Clothes. | Run by Thessalia, Varrock | 0 | 3202.5,3416.5
 NPC | Thessalia | Runs Thessalia's Fine Clothes. | 0 | 3202.5,3416.5
 ITEM | Lamp | Sold at Thessalia for 1 frog token | 0 | 3206.5,3416.5
+ITEM | Silk | Sold at Thessalia's Fine Clothes. for 30 coins, 5 in stock | 0 | 3202.5,3416.5
+ITEM | Needle | Sold at Thessalia's Fine Clothes. for 1 coin, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Thread | Sold at Thessalia's Fine Clothes. for 1 coin, 100 in stock | 0 | 3202.5,3416.5
+ITEM | Red cape | Sold at Thessalia's Fine Clothes. for 2 coins, 4 in stock | 0 | 3202.5,3416.5
+ITEM | Frog mask | Sold at Thessalia for 1 frog token | 0 | 3206.5,3416.5
+ITEM | Blue skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 2 in stock | 0 | 3202.5,3416.5
+ITEM | Pink skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 5 in stock | 0 | 3202.5,3416.5
+ITEM | Black skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Brown apron | Sold at Thessalia's Fine Clothes. for 2 coins, 1 in stock | 0 | 3202.5,3416.5
+ITEM | White apron | Sold at Thessalia's Fine Clothes. for 2 coins, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Leather body | Sold at Thessalia's Fine Clothes. for 21 coins, 12 in stock | 0 | 3202.5,3416.5
+ITEM | Leather boots | Sold at Thessalia's Fine Clothes. for 6 coins, 10 in stock | 0 | 3202.5,3416.5
 ? bank region:varrock
-POINT | Bank: Varrock | Bank (6 places) | 0 | 3251.5,3420.5
+POINT | Bank: Varrock East | Bank (2 places) | 0 | 3251.5,3420.5
+POINT | Bank: Varrock West | Bank (4 places) | 0 | 3185.5,3436.5
 ? in:falador shop
 NPC | Shop keeper | Runs Falador General Store | 0 | 2955.5,3389.5
 SHOP | Dusuri's Star Shop | Run by Dusuri, Falador | 0 | 3022.5,3342.5
@@ -92,9 +93,9 @@ POINT | Altar: Seers' Village | Altar for praying | 0 | 2693.5,3460.5
 POINT | Altar: Ardougne Monastery | Altar for praying (2 places) | 0 | 2604.5,3208.5
 POINT | Wrath Altar | Runecrafting altar, level 95 | 0 | 2446.5,2825.5
 DOORWAY | Ourania Cave | Leads to Ourania Altar | 0 | 2452.5,3231.5
-TRANSPORT | Charter ship: Catherby | Aldarin, Brimhaven, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2791.5,3415.5
-TRANSPORT | Charter ship: Corsair Cove | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2589.5,2851.5
-TRANSPORT | Charter ship: Port Khazard | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Phasmatys, Port Piscarilius | 0 | 2673.5,3143.5
+TRANSPORT | Charter ship: Catherby | E: Aldarin, Brimhaven, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2791.5,3415.5
+TRANSPORT | Charter ship: Corsair Cove | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 2589.5,2851.5
+TRANSPORT | Charter ship: Port Khazard | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Phasmatys, B: Port Piscarilius | 0 | 2673.5,3143.5
 ? region:"kebos lowlands"
 MONSTER | Bear Cub | North of Land's End (2 spawns) | 0 | 1502.5,3452.5
 ITEM | Candle | Free to take. Land's End - north-western house (1 spawn) | 0 | 1500.5,3431.5
@@ -139,8 +140,8 @@ ITEM | Angler hat | Sold at Alry the Angler's Angling Accessories for 50 molch p
 ? near:lumbridge
 NPC | Duck | Seth Groats' farm (2 spawns) | 0 | 3226.5,3283.5
 NPC | Drake | Seth Groats' farm (1 spawn) | 0 | 3228.5,3282.5
-MONSTER | Cow calf | Lumbridge East farm (8 spawns) | 0 | 3257.5,3280.5
-MONSTER | Cow | Lumbridge East farm (21 spawns) | 0 | 3255.5,3278.5
+MONSTER | Cow calf | Lumbridge cow field (8 spawns) | 0 | 3257.5,3280.5
+MONSTER | Cow | Lumbridge cow field (21 spawns) | 0 | 3255.5,3278.5
 ITEM | Bronze axe | Free to take. Lumbridge - outside Fred the Farmer's house (1 spawn) | 0 | 3185.5,3277.5
 TELEPORT | Cowbell amulet | uses charges | 0 | 3259.5,3276.5
 QUEST | Sheep Shearer | Quest start | 0 | 3187.5,3272.5
@@ -158,18 +159,17 @@ ITEM | Knife | Sold at Lumbridge General Store for 7 coins, 5 in stock | 0 | 321
 ITEM | Onion | Free to take. Lumbridge General Store - (1 spawn) | 0 | 3211.5,3247.5
 ITEM | Spade | Sold at Lumbridge General Store for 3 coins, 5 in stock | 0 | 3211.5,3247.5
 ITEM | Bucket | Sold at Lumbridge General Store for 2 coins, 3 in stock | 0 | 3211.5,3247.5
-ITEM | Chisel | Sold at Lumbridge General Store for 1 coin, 2 in stock | 0 | 3211.5,3247.5
+ITEM | Chisel | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
 ITEM | Hammer | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
-ITEM | Shears | Sold at Lumbridge General Store for 1 coin, 2 in stock | 0 | 3211.5,3247.5
+ITEM | Shears | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
 ITEM | Cake tin | Sold at Lumbridge General Store for 13 coins, 2 in stock | 0 | 3211.5,3247.5
-ITEM | Tinderbox | Sold at Lumbridge General Store for 1 coin, 2 in stock | 0 | 3211.5,3247.5
+ITEM | Tinderbox | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
+ITEM | Bronze axe | Sold at Lumbridge General Store for 20 coins, 5 in stock | 0 | 3211.5,3247.5
 ITEM | Newcomer map | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
-ITEM | Security book | Sold at Lumbridge General Store for 2 coins, 5 in stock | 0 | 3211.5,3247.5
-ITEM | Empty jug pack | Sold at Lumbridge General Store for 182 coins, 5 in stock | 0 | 3211.5,3247.5
-ITEM | Empty bucket pack | Sold at Lumbridge General Store for 650 coins, 15 in stock | 0 | 3211.5,3247.5
-SHOP | Woodsman tutor |  | 0 | 3227.5,3246.5
-ITEM | Woodcut. cape(t) | Sold at Woodsman tutor for 99,000 coins | 0 | 3227.5,3246.5
-ITEM | Woodcutting cape | Sold at Woodsman tutor for 99,000 coins | 0 | 3227.5,3246.5
+ITEM | Bronze pickaxe | Sold at Lumbridge General Store for 1 coin, 5 in stock | 0 | 3211.5,3247.5
+SHOP | Wilfred |  | 0 | 3227.5,3246.5
+ITEM | Woodcut. cape(t) | Sold at Wilfred for 99,000 coins | 0 | 3227.5,3246.5
+ITEM | Woodcutting cape | Sold at Wilfred for 99,000 coins | 0 | 3227.5,3246.5
 ITEM | Iron dagger | Free to take. Lumbridge - Lozar's house (1 spawn) | 0 | 3248.5,3245.5
 QUEST | X Marks the Spot | Quest start | 0 | 3226.5,3242.5
 POINT | Lumbridge River | Fishing: Salmon (2 places) | 0 | 3238.5,3241.5
@@ -177,19 +177,18 @@ MONSTER | Giant spider | East side of Lumbridge (6 spawns) | 0 | 3241.5,3241.5
 SHOP | The Sheared Ram | Run by Bartender, Lumbridge | 0 | 3231.5,3240.5
 NPC | Bartender | Runs The Sheared Ram | 0 | 3231.5,3240.5
 ITEM | Beer | Sold at The Sheared Ram for 2 coins | 0 | 3231.5,3240.5
+ITEM | Cider | Sold at The Sheared Ram for 2 coins | 0 | 3231.5,3240.5
 ? type:place varrock
 PLACE | Varrock | Area name | 0 | 3211.5,3450.5
 PLACE | Varrock | Place | 12 | 3195.5,9821.5
 PLACE | Varrock Castle | Place | 0 | 3207.5,3476.5
 PLACE | Varrock Palace | Place | 0 | 3205.5,3487.5
 PLACE | Varrock Sewers | Place | 12 | 3210.5,9887.5
-PLACE | Varrock Square | Place | 0 | 3209.5,3437.5
 PLACE | Varrock Sawmill | Place | 0 | 3302.5,3507.5
 PLACE | Varrock Swordshop | Place | 0 | 3208.5,3395.5
 PLACE | Varrock Rat Pits | Map | 10172 | 2912.0,5088.0
 PLACE | Varrock estate agent | Place | 0 | 3241.5,3470.5
 PLACE | Varrock stone circle | Place | 0 | 3224.5,3370.5
-PLACE | Varrock General Store | Place | 0 | 3218.5,3412.5
 PLACE | Varrock south-east mine | Place | 0 | 3296.5,3347.5
 PLACE | Varrock Museum basement (lower) | Map | 10171 | 1632.0,4960.0
 PLACE | Varrock Museum basement (higher) | Map | 10170 | 1760.0,4960.0
@@ -218,6 +217,8 @@ PLACE | Phoenix Gang weapon storage | Place in Varrock | 0 | 3242.5,3383.5
 SHOP | Blue Moon Inn | Run by Bartender, Varrock | 0 | 3225.5,3397.5
 SHOP | Jolly Boar Inn | Run by Bartender, North-east of Varrock | 0 | 3280.5,3496.5
 SHOP | Dancing Donkey Inn | Run by Bartender, Varrock | 0 | 3267.5,3392.5
+SHOP | Pelters' Veg Stall | Run by Tramp, Varrock | 0 | 3228.5,3411.5
+SHOP | Aubury's Rune Shop. | Run by Aubury, Varrock | 0 | 3252.5,3403.5
 ? type:place region:misthalin
 QUEST | Romeo & Juliet | Quest start | 0 | 3210.5,3423.5
 PLACE | Speedrunning shop | Place | 0 | 3219.5,3425.5
@@ -225,13 +226,11 @@ SHOP | Speedrunning Reward Shop | Run by Eliza, Varrock | 0 | 3219.5,3425.5
 QUEST | Demon Slayer | Quest start | 0 | 3204.5,3424.5
 SHOP | Benny |  | 0 | 3220.5,3432.5
 SHOP | Baraek |  | 0 | 3216.5,3436.5
-PLACE | Varrock Square | Place | 0 | 3209.5,3437.5
-SHOP | Events Reward Shop | Run by Nevet, Varrock Square | 0 | 3209.5,3437.5
 SHOP | Zaff's Superior Staffs! | Run by Zaff, Varrock | 0 | 3202.5,3437.5
 SHOP | Thessalia |  | 0 | 3206.5,3416.5
 SHOP | Thessalia's Fine Clothes. | Run by Thessalia, Varrock | 0 | 3202.5,3416.5
+QUEST | Children of the Sun | Quest start | 0 | 3225.5,3426.5
 SHOP | Varrock General Store | Run by Shop keeper, Varrock | 0 | 3215.5,3415.5
-PLACE | Varrock General Store | Place | 0 | 3218.5,3412.5
 SHOP | Horvik's Armour Shop. | Run by Horvik, Varrock | 0 | 3228.5,3440.5
 SHOP | Pelters' Veg Stall | Run by Tramp, Varrock | 0 | 3228.5,3411.5
 SHOP | Lowe's Archery Emporium | Run by Lowe, Varrock | 0 | 3232.5,3423.5
@@ -259,6 +258,8 @@ QUEST | Bone Voyage | Quest start | 0 | 3259.5,3450.5
 PLACE | Varrock Castle | Place | 0 | 3207.5,3476.5
 PLACE | Cage under the Varrock Castle stairs | Place | 0 | 3213.5,3476.5
 PLACE | Grand Exchange | Area name | 0 | 3168.5,3477.5
+QUEST | Garden of Tranquillity | Quest start | 0 | 3227.5,3477.5
+PLACE | Palace | Area name | 0 | 3213.5,3483.5
 ? pub
 KIND | Pubs | Every pub: 55 places in 51 towns, marked on the map, nearest first | 0 | 1377.5,2927.5
 SHOP | Auburn Pub | Run by Bartender, Auburnvale | 0 | 1392.5,3354.5
@@ -367,6 +368,7 @@ ITEM | Empty plant pot | Sold at Latlink Fastbell for 1 coin | 0 | 1255.5,3753.5
 ITEM | Gardening trowel | Sold at Latlink Fastbell for 12 coins | 0 | 1255.5,3753.5
 POINT | Bank: Farming Guild | Bank (2 places) | 0 | 1252.5,3743.5
 NPC | Tool Leprechaun | Farming Guild (4 spawns) | 0 | 1252.5,3756.5
+TELEPORT | Trinket of fairies: Spirit Tree - Farming Guild (planted) | no charges used | 0 | 1251.5,3750.5
 ITEM | Spade | Free to take. Farming Guild (1 spawn) | 0 | 1251.5,3735.5
 SHOP | Allanna's Farming Shop | Run by Allanna, Farming Guild | 0 | 1250.5,3735.5
 NPC | Allanna | Runs Allanna's Farming Shop | 0 | 1250.5,3735.5
@@ -385,10 +387,8 @@ ITEM | Compost pack | Sold at Allanna's Farming Shop for 2,000 coins, 10 in stoc
 ITEM | Watering can | Sold at Allanna's Farming Shop for 8 coins, 30 in stock | 0 | 1250.5,3735.5
 ITEM | Plant pot pack | Sold at Allanna's Farming Shop for 100 coins, 10 in stock | 0 | 1250.5,3735.5
 ITEM | Empty plant pot | Sold at Allanna's Farming Shop for 1 coin, 100 in stock | 0 | 1250.5,3735.5
-ITEM | Filled plant pot | Sold at Allanna's Farming Shop for 1 coin, 100 in stock | 0 | 1250.5,3735.5
 ? -region:varrock bank
 KIND | Banks | Every bank: 153 places in 116 towns, marked on the map, nearest first | 0 | 3266.5,3166.5
-KIND | Bank Tutors | Every bank tutor: 2 places in 2 towns, marked on the map, nearest first | 0 | 3205.5,3221.5
 PLACE | Bank vault | Area name | 12 | 3196.5,9822.5
 PLACE | Bank vault | Area name | 31 | 2060.5,9006.5
 POINT | Bank: Lletya | Bank, needs Mourning's End Part I | 0 | 2352.5,3162.5
@@ -396,12 +396,10 @@ POINT | Bank: Nardah | Bank (2 places) | 0 | 3427.5,2889.5
 POINT | Bank: Aldarin | Bank, needs Children of the Sun | 0 | 1400.5,2927.5
 POINT | Bank: Arceuus | Bank (8 places) | 0 | 1624.5,3741.5
 POINT | Bank: Canifis | Bank, needs Priest in Peril (2 places) | 0 | 3512.5,3478.5
-POINT | Bank: Falador | Bank (3 places) | 0 | 3011.5,3354.5
 POINT | Bank: Jatizso | Bank, needs The Fremennik Isles | 0 | 2416.5,3799.5
 POINT | Bank: Ourania | Bank | 16 | 3013.5,5625.5
 POINT | Bank: Yanille | Bank | 0 | 2613.5,3093.5
 POINT | Bank: Zanaris | Bank, needs Lost City (3 places) | 28 | 2381.5,4456.5
-POINT | Bank: Ardougne | Bank (3 places) | 0 | 2655.5,3280.5
 POINT | Bank: Catherby | Bank (2 places) | 0 | 2807.5,3442.5
 POINT | Bank: Hosidius | Bank | 0 | 1746.5,3600.5
 POINT | Bank: Mistrock | Bank, needs Children of the Sun | 0 | 1381.5,2865.5
@@ -427,7 +425,11 @@ POINT | Bank: Lunar Isle | Bank, needs Lunar Diplomacy | 0 | 2097.5,3920.5
 POINT | Bank: Onyx Crest | Bank | 0 | 2984.5,2268.5
 POINT | Bank: Tal Teklan | Bank, needs Children of the Sun | 0 | 1244.5,3122.5
 POINT | Bank: Castle Wars | Bank | 0 | 2444.5,3082.5
+POINT | Bank: Great Conch | Bank, needs Troubled Tortugans | 0 | 3180.5,2419.5
+POINT | Bank: Rogues' Den | Bank | 10137 | 3040.5,4969.5
+POINT | Bank: Tarn's Lair | Bank, needs Haunted Mine | 24 | 3193.5,4571.5
 ? region:wilderness type:place
+QUEST | Enter the Abyss | Quest start | 0 | 3106.5,3557.5
 SHOP | Battle Runes | Run by Mage of Zamorak, Wilderness | 0 | 3105.5,3558.5
 DOORWAY | Edgeville Dungeon | Leads to Misthalin Underground | 0 | 3088.5,3571.5
 PLACE | Level 5-10 Wilderness | Place | 0 | 3175.5,3572.5
@@ -467,9 +469,9 @@ SHOP | Bandit Duty Free | Run by Noterazzo, Wilderness Bandit Camp | 0 | 3026.5,
 PLACE | Wilderness Bandit Camp | Place | 0 | 3032.5,3703.5
 SHOP | Tony's Pizza Bases | Run by Fat Tony, Wilderness Bandit Camp | 0 | 3038.5,3707.5
 SHOP | Neil's Wilderness Cape Shop. | Run by Neil, Bandit Camp | 0 | 3026.5,3707.5
-PLACE | Graveyard of Shadows/Bone Yard | Place | 0 | 3205.5,3718.5
 ? near:me bank
-POINT | Bank: Varrock | Bank (6 places) | 0 | 3251.5,3420.5
+POINT | Bank: Varrock West | Bank (4 places) | 0 | 3185.5,3436.5
+POINT | Bank: Varrock East | Bank (2 places) | 0 | 3251.5,3420.5
 POINT | Bank: Grand Exchange | Bank (4 places) | 0 | 3162.5,3489.5
 POINT | Bank: Cooks' Guild | Bank (2 places) | 0 | 3147.5,3450.5
 ? loc:nearby
@@ -488,18 +490,6 @@ SHOP | Benny |  | 0 | 3220.5,3432.5
 SHOP | Baraek |  | 0 | 3216.5,3436.5
 ITEM | Bear fur | Sold at Baraek for 20 coins | 0 | 3216.5,3436.5
 ITEM | Newspaper | Sold at Benny for 50 coins | 0 | 3220.5,3432.5
-SHOP | Events Reward Shop | Run by Nevet, Varrock Square | 0 | 3209.5,3437.5
-NPC | Nevet | Runs Events Reward Shop | 0 | 3209.5,3437.5
-ITEM | Swords and emblem | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (b) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (g) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Swords and emblem (p) | Sold at Events Reward Shop for 1,100 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (b) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (g) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master tabard (p) | Sold at Events Reward Shop for 750 event points | 0 | 3209.5,3437.5
-ITEM | Grid master torch scroll | Sold at Events Reward Shop for 6,000 event points | 0 | 3209.5,3437.5
-ITEM | Grid master altar icon scroll | Sold at Events Reward Shop for 6,000 event points | 0 | 3209.5,3437.5
 SHOP | Zaff's Superior Staffs! | Run by Zaff, Varrock | 0 | 3202.5,3437.5
 NPC | Zaff | Runs Zaff's Superior Staffs! | 0 | 3202.5,3437.5
 ITEM | Staff | Sold at Zaff's Superior Staffs! for 15 coins, 5 in stock | 0 | 3202.5,3437.5
@@ -513,6 +503,18 @@ SHOP | Thessalia |  | 0 | 3206.5,3416.5
 SHOP | Thessalia's Fine Clothes. | Run by Thessalia, Varrock | 0 | 3202.5,3416.5
 NPC | Thessalia | Runs Thessalia's Fine Clothes. | 0 | 3202.5,3416.5
 ITEM | Lamp | Sold at Thessalia for 1 frog token | 0 | 3206.5,3416.5
+ITEM | Silk | Sold at Thessalia's Fine Clothes. for 30 coins, 5 in stock | 0 | 3202.5,3416.5
+ITEM | Needle | Sold at Thessalia's Fine Clothes. for 1 coin, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Thread | Sold at Thessalia's Fine Clothes. for 1 coin, 100 in stock | 0 | 3202.5,3416.5
+ITEM | Red cape | Sold at Thessalia's Fine Clothes. for 2 coins, 4 in stock | 0 | 3202.5,3416.5
+ITEM | Frog mask | Sold at Thessalia for 1 frog token | 0 | 3206.5,3416.5
+ITEM | Blue skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 2 in stock | 0 | 3202.5,3416.5
+ITEM | Pink skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 5 in stock | 0 | 3202.5,3416.5
+ITEM | Black skirt | Sold at Thessalia's Fine Clothes. for 2 coins, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Brown apron | Sold at Thessalia's Fine Clothes. for 2 coins, 1 in stock | 0 | 3202.5,3416.5
+ITEM | White apron | Sold at Thessalia's Fine Clothes. for 2 coins, 3 in stock | 0 | 3202.5,3416.5
+ITEM | Leather body | Sold at Thessalia's Fine Clothes. for 21 coins, 12 in stock | 0 | 3202.5,3416.5
+ITEM | Leather boots | Sold at Thessalia's Fine Clothes. for 6 coins, 10 in stock | 0 | 3202.5,3416.5
 ? region:"dwarven mines"
 PLACE | Boot | Area name | 6 | 2985.5,9806.5
 PLACE | Lower level | Area name | 6 | 3104.5,9727.5
@@ -555,10 +557,12 @@ DOORWAY | Mining Guild basement | Leads to Gielinor Surface | 6 | 3019.5,9739.5
 NPC | Hura | Runs Crossbow Shop (Dwarven Mine) | 6 | 3002.5,9799.5
 NPC | Dwarf | Runs Dwarven shopping store | 6 | 2993.5,9828.5
 ? region:keldagrim
+TELEPORT | Trinket of fairies: Fairy Ring - DKS (Polar Hunter area) | no charges used | 0 | 2744.5,3719.5
 TRANSPORT | Fairy ring: DKS | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 0 | 2743.5,3721.5
 DOORWAY | Keldagrim Entrance | Leads to Keldagrim | 0 | 2731.5,3713.5
 PLACE | Keldagrim Entrance | Area name | 0 | 2728.5,3715.5
 QUEST | Olaf's Quest | Quest start | 0 | 2723.5,3729.5
+QUEST | The Graveyard | Quest start | 0 | 2722.5,3727.5
 ITEM | Seaweed | Free to take. Fremennik Province - north of Keldagrim entrance (9 spawns) | 0 | 2712.5,3732.5
 PLACE | Jail | Area name | 10 | 2826.5,10076.5
 PLACE | Palace | Area name | 10 | 2879.5,10201.5
@@ -593,8 +597,6 @@ SHOP | Kjut's Kebabs | Run by Kjut, Keldagrim | 10 | 2905.5,10217.5
 SHOP | Cart conductor |  | 10 | 2921.5,10182.5
 SHOP | King's Axe Inn | Run by Barman, Western Keldagrim | 10 | 2838.5,10195.5
 SHOP | Pickaxe-Is-Mine | Run by Tati and Sune, Keldagrim | 10 | 2923.5,10211.5
-SHOP | Vigr's Warhammers | Run by Vigr, Keldagrim | 10 | 2872.5,10210.5
-SHOP | Green Gemstone Gems | Run by Hervi, Keldagrim | 10 | 2887.5,10211.5
 ? type:place castle
 PLACE | Castle Wars | Area name | 0 | 2432.5,3111.5
 PLACE | Castle Drakan | Area name | 0 | 3553.5,3360.5
@@ -633,7 +635,6 @@ DOORWAY | White Knights' Castle Crypt | Leads to Gielinor Surface | 13 | 1752.5,
 PLACE | Zamorakian's base | Place in Castle Wars | 0 | 2368.5,3135.5
 PLACE | Saradominist's base | Place in Castle Wars | 0 | 2431.5,3072.5
 SHOP | Culinaromancer's Chest | Run by None, Lumbridge Castle basement | 12 | 3214.5,9620.5
-SHOP | Leagues Reward Shop | Run by Leagues Tutor, Lumbridge Castle | 0 | 3226.5,3215.5
 SHOP | Edward's Wilderness Cape Shop. | Run by Edward, Around the Rogues' Castle | 0 | 3282.5,3934.5
 ? slayer tower
 PLACE | Slayer Tower | Area name | 0 | 3429.5,3555.5
@@ -659,8 +660,8 @@ ITEM | Knife | Free to take. Slayer Tower basement (2 spawns) | 14 | 3411.5,9949
 ITEM | Spade | Free to take. Slayer Tower basement (requires Telekinetic Grab) (1 spawn) | 14 | 3426.5,9958.5
 ITEM | Hammer | Free to take. Slayer Tower basement (2 spawns) | 14 | 3429.5,9931.5
 ITEM | Tinderbox | Free to take. Slayer Tower basement (1 spawn) | 14 | 3405.5,9937.5
-ITEM | Iron sword | Free to take. Slayer Tower basement (1 spawn) | 14 | 3425.5,9951.5
 ITEM | Steel pickaxe | Free to take. Slayer Tower basement (inaccessible) (1 spawn) | 14 | 3428.5,9960.5
+ITEM | Iron shortsword | Free to take. Slayer Tower basement (1 spawn) | 14 | 3425.5,9951.5
 MONSTER | Wyrm | Karuulm Slayer Dungeon - lower level (9 spawns) | 33 | 1270.5,10186.5
 MONSTER | Wyrm | Karuulm Slayer Dungeon - lower level (task-only) (7 spawns) | 33 | 1259.5,10154.5
 MONSTER | Alchemical Hydra | Karuulm Slayer Dungeon (lower level) (1 spawn) | 33 | 1364.5,10265.5
@@ -696,6 +697,40 @@ TELEPORT | Ring of wealth: Grand Exchange | uses charges | 0 | 3164.5,3478.5
 TELEPORT | Varrock Teleport: Grand Exchange | 25 Magic | 0 | 3164.5,3478.5
 TELEPORT | Teleport Menu Ornate Jewellery Box | player-owned house | 0 | 3164.5,3478.5
 POINT | Bank: Grand Exchange | Bank (4 places) | 0 | 3162.5,3489.5
+TRANSPORT | Minecart: Keldagrim, Grand Exchange | Keldagrim | 0 | 3139.5,3504.5
+MONSTER | Giant spider | West of the Grand Exchange (3 spawns) | 0 | 3135.5,3487.5
+TRANSPORT | Canoe: Edgeville | Barbarian Village, Champions Guild, Lumbridge, Ferox Enclave, Wilderness Pond | 0 | 3130.5,3509.5
+TRANSPORT | Spirit tree: Grand Exchange | Tree Gnome Village, Gnome Stronghold, Battlefield of Khazard, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste, Laguna Aurorae | 0 | 3184.5,3510.5
+TELEPORT | Trinket of fairies: Fairy Ring - DKR (Edgeville) | no charges used | 0 | 3129.5,3496.5
+SHOP | Nigel |  | 0 | 3152.5,3512.5
+SHOP | Leagues Reward Shop | Run by Leagues Tutor, Grand Exchange | 0 | 3155.5,3512.5
+NPC | Leagues Tutor | Runs Leagues Reward Shop | 0 | 3155.5,3512.5
+ITEM | Demonic quill | Sold at Leagues Reward Shop for 3,000 league points | 0 | 3155.5,3512.5
+ITEM | Twisted horns | Sold at Leagues Reward Shop for 6,000 league points | 0 | 3155.5,3512.5
+ITEM | Deadman's cape | Sold at Nigel for 1 blood money | 0 | 3152.5,3512.5
+ITEM | Deadman's legs | Sold at Nigel for 1 blood money | 0 | 3152.5,3512.5
+ITEM | Impish whistle | Sold at Leagues Reward Shop for 8,000 league points | 0 | 3155.5,3512.5
+ITEM | Twisted banner | Sold at Leagues Reward Shop for 750 league points | 0 | 3155.5,3512.5
+ITEM | Deadman's chest | Sold at Nigel for 1 blood money | 0 | 3152.5,3512.5
+ITEM | Trailblazer rug | Sold at Leagues Reward Shop for 5,000 league points | 0 | 3155.5,3512.5
+ITEM | Shattered banner | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Raging echoes rug | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Trailblazer globe | Sold at Leagues Reward Shop for 4,000 league points | 0 | 3155.5,3512.5
+ITEM | Trailblazer banner | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Twisted blueprints | Sold at Leagues Reward Shop for 4,000 league points | 0 | 3155.5,3512.5
+ITEM | Demonic pacts banner | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Impish ritual scroll | Sold at Leagues Reward Shop for 1,000 league points | 0 | 3155.5,3512.5
+ITEM | Raging echoes banner | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Demonic skin contract | Sold at Leagues Reward Shop for 3,000 league points | 0 | 3155.5,3512.5
+ITEM | Raging echoes curtains | Sold at Leagues Reward Shop for 500 league points | 0 | 3155.5,3512.5
+ITEM | Twisted teleport scroll | Sold at Leagues Reward Shop for 750 league points | 0 | 3155.5,3512.5
+ITEM | Demonic axe ornament kit | Sold at Leagues Reward Shop for 10,000 league points | 0 | 3155.5,3512.5
+ITEM | Echo virtus ornament kit | Sold at Leagues Reward Shop for 8,000 league points | 0 | 3155.5,3512.5
+ITEM | Echo ahrim's ornament kit | Sold at Leagues Reward Shop for 6,000 league points | 0 | 3155.5,3512.5
+ITEM | Echo home teleport scroll | Sold at Leagues Reward Shop for 1,000 league points | 0 | 3155.5,3512.5
+ITEM | Shattered teleport scroll | Sold at Leagues Reward Shop for 1,000 league points | 0 | 3155.5,3512.5
+ITEM | Twisted Relic Hunter (T1) | Sold at Leagues Reward Shop for 1,000 league points | 0 | 3155.5,3512.5
+ITEM | Twisted Relic Hunter (T2) | Sold at Leagues Reward Shop for 2,500 league points | 0 | 3155.5,3512.5
 ? type:place guild
 PLACE | Guildmaster Apatura's quarters | Place | 0 | 1555.5,3035.5
 PLACE | Cooks' Guild | Area name | 0 | 3137.5,3437.5
@@ -724,21 +759,22 @@ PLACE | Heroes' Guild Basement | Place | 20 | 2908.5,9905.5
 PLACE | Legends' Guild dungeon | Place | 2 | 2710.5,9753.5
 PLACE | Legends' Guild Basement | Place | 2 | 2731.5,9763.5
 PLACE | Surface of Mining Guild | Place | 0 | 3019.5,3333.5
-PLACE | Woodcutting Guild Ent Dungeon | Place | 32 | 1554.5,9892.5
+PLACE | Woodcutting Guild Ent cavern | Place | 32 | 1554.5,9892.5
 PLACE | 2nd floor of Myths' Guild | Place | 0 | 2461.5,2845.5
 PLACE | 1st floor of Legends' Guild | Place | 0 | 2729.5,3378.5
 PLACE | 2nd floor of Legends' Guild | Place | 0 | 2726.5,3381.5
 PLACE | 1st floor of Warriors' Guild | Place | 0 | 2854.5,3537.5
 PLACE | 1st floor of Champions' Guild | Place | 0 | 3191.5,3359.5
-PLACE | Field south of Champions' Guild | Place | 0 | 3173.5,3336.5
 PLACE | Corsair Cove Dungeon/Myths' Guild | Place | 31 | 1928.5,8973.5
 PLACE | 1st floor of the Heroes' Guild | Place | 0 | 2895.5,3511.5
 PLACE | Farm east of the Champions' Guild | Place | 0 | 3259.5,3355.5
-PLACE | Field south of the Champions' Guild | Place | 0 | 3162.5,3335.5
 SHOP | Fishing Guild Shop. | Run by Roachey, Fishing Guild | 0 | 2594.5,3401.5
 SHOP | Alan (Farming Guild) |  | 0 | 1264.5,3734.5
+SHOP | Myths' Guild Armoury | Run by Erdan, 2nd floor of Myths' Guild | 0 | 2461.5,2845.5
+SHOP | Myths' Guild Weaponry | Run by Diana, 2nd floor of Myths' Guild | 0 | 2464.5,2847.5
 ? region:taverley
 TRANSPORT | Climbing rocks | Action, Requires, Takes, Direction | 0 | 2945.5,3439.5
+TELEPORT | Trinket of fairies: Tool Lep - Taverley | no charges used | 0 | 2941.5,3432.5
 SHOP | Alain |  | 0 | 2937.5,3439.5
 ITEM | Rake | Sold at Alain for 6 coins | 0 | 2937.5,3439.5
 ITEM | Compost | Sold at Alain for 20 coins | 0 | 2937.5,3439.5
@@ -757,6 +793,7 @@ ITEM | Herblore cape(t) | Sold at Kaqemeex for 99,000 coins | 0 | 2926.5,3484.5
 PLACE | Druids' Circle | Area name | 0 | 2925.5,3473.5
 QUEST | Druidic Ritual | Quest start | 0 | 2916.5,3484.5
 ITEM | Shortbow | Free to take. Taverley - building directly west of the tree patch (1 spawn) | 0 | 2914.5,3439.5
+QUEST | While Guthix Sleeps | Quest start | 0 | 2906.5,3450.5
 MONSTER | Druid | Taverley, long building (1 spawn) | 0 | 2906.5,3451.5
 ITEM | Door key | Free to take. Witch's house (1 spawn) | 0 | 2905.5,3475.5
 ITEM | Diary | Free to take. Taverley - Nora T. Hagg's house (1 spawn) | 0 | 2903.5,3471.5
@@ -776,8 +813,6 @@ MONSTER | Druid | Taverley (15 spawns) | 0 | 2897.5,3436.5
 QUEST | Eadgar's Ruse | Quest start | 0 | 2896.5,3426.5
 PLACE | Heroes' Guild | Area name | 0 | 2894.5,3501.5
 TELEPORT | Taverley tablet | uses charges | 0 | 2894.5,3465.5
-TELEPORT | Teleport to House | 40 Magic | 0 | 2894.5,3465.5
-TELEPORT | Max cape: Tele to POH | Max Total, no charges used | 0 | 2894.5,3465.5
 ? region:"port sarim" shop
 SHOP | Wine Shop. | Run by Fortunato, Draynor Village | 0 | 3082.5,3253.5
 SHOP | Sarah's Farming shop. | Run by Sarah, South Falador Farm | 0 | 3036.5,3293.5
@@ -874,6 +909,7 @@ ITEM | Uncut diamond | Sold at Gem Trader. for 200 coins, 0 in stock | 0 | 3286.
 ITEM | Uncut emerald | Sold at Gem Trader. for 50 coins, 1 in stock | 0 | 3286.5,3212.5
 ITEM | Uncut sapphire | Sold at Gem Trader. for 25 coins, 1 in stock | 0 | 3286.5,3212.5
 QUEST | The Feud | Quest start | 0 | 3301.5,3211.5
+QUEST | Rogue Trader | Quest start | 0 | 3304.5,3211.5
 SHOP | Ali's Discount Wares. | Run by Ali Morrisane, Al Kharid | 0 | 3302.5,3211.5
 NPC | Ali Morrisane | Runs Ali's Discount Wares. | 0 | 3302.5,3211.5
 ITEM | Fez | Sold at Ali's Discount Wares. for 20 coins, 25 in stock | 0 | 3302.5,3211.5
@@ -900,7 +936,6 @@ ITEM | Cosmic rune | Sold at Ali's Discount Wares. for 62 coins, 10 in stock | 0
 ITEM | Desert legs | Sold at Ali's Discount Wares. for 25 coins, 25 in stock | 0 | 3302.5,3211.5
 ITEM | Nature rune | Sold at Ali's Discount Wares. for 225 coins, 100 in stock | 0 | 3302.5,3211.5
 ITEM | Raw chicken | Sold at Ali's Discount Wares. for 1 coin, 15 in stock | 0 | 3302.5,3211.5
-ITEM | Desert boots | Sold at Ali's Discount Wares. for 20 coins, 2 in stock | 0 | 3302.5,3211.5
 ? type:place cave
 PLACE | Cave crawlers | Area name | 17 | 2792.5,10001.5
 PLACE | Cave horrors & albino bats | Area name | 15 | 3775.5,9407.5
@@ -929,6 +964,7 @@ PLACE | The Hollows cave | Place | 14 | 3467.5,9797.5
 PLACE | Asgarnia Ice Cave | Map | 3 | 2973.0,9568.0
 PLACE | The Kendal's cave | Map | 10152 | 2784.0,10080.0
 PLACE | Asgarnian Ice Cave | Place | 3 | 2976.5,9555.5
+PLACE | Minotaurs' Rest Cave | Place | 50 | 1948.5,9512.5
 PLACE | Mos Le'Harmless Cave | Map | 15 | 3775.0,9407.0
 PLACE | Mos Le'Harmless Cave | Place | 15 | 3779.5,9430.5
 PLACE | Fremennik Slayer Cave | Map | 17 | 2784.0,10016.0
@@ -941,7 +977,6 @@ PLACE | Tears of Guthix cave | Map | 10146 | 3232.0,9504.0
 PLACE | Morytania Spider Cave entrance | Place | 0 | 3657.5,3406.5
 DOORWAY | Zogre cave | Leads to Jiggig Dungeon | 0 | 2484.5,3043.5
 DOORWAY | Zogre cave | Leads to Gielinor Surface | 10084 | 2484.5,9443.5
-DOORWAY | Goblin Cave | Leads to Ardougne Underground | 0 | 2623.5,3393.5
 ? region:morytania type:place
 PLACE | Pyre Cove | Area name | 0 | 3349.5,3618.5
 PLACE | River Salve | Area name | 0 | 3403.5,3437.5
@@ -1013,6 +1048,8 @@ ITEM | Iron arrowtips | Sold at Ava's Odds and Ends for 2 coins, 30 in stock | 0
 ITEM | Ava's attractor | Sold at Ava for 999 coins | 0 | 3094.5,3357.5
 ITEM | Steel arrowtips | Sold at Ava's Odds and Ends for 7 coins, 20 in stock | 0 | 3094.5,3358.5
 DOORWAY | Draynor Manor basement | Leads to Misthalin Underground | 0 | 3092.5,3362.5
+TELEPORT | Trinket of fairies: Tool Lep - Draynor Manor | no charges used | 0 | 3087.5,3357.5
+TRANSPORT | Broken fence | Action, Requires, Direction | 0 | 3085.5,3352.5
 POINT | Belladonna patch | Farming patch (2 places) | 0 | 3084.5,3356.5
 MONSTER | Highwayman | South of Draynor Manor (1 spawn) | 0 | 3110.5,3295.5
 MONSTER | Farmer | North-west of Lumbridge (1 spawn) | 0 | 3154.5,3293.5
@@ -1022,8 +1059,6 @@ DOORWAY | Draynor Sewers | Leads to Misthalin Underground | 0 | 3084.5,3272.5
 PLACE | Draynor Village | Area name | 0 | 3120.5,3267.5
 QUEST | Vampyre Slayer | Quest start | 0 | 3096.5,3266.5
 ITEM | Logs | Free to take. Draynor Village - Spria's house (2 spawns) | 0 | 3089.5,3265.5
-SHOP | Leela |  | 0 | 3113.5,3262.5
-ITEM | Bronze key (Prince Ali Rescue) | Sold at Leela for 15 coins | 0 | 3113.5,3262.5
 ? region:prifddinas
 PLACE | Prifddinas | Area name | 0 | 2240.5,3328.5
 PLACE | Elves | Area name | 34 | 3184.5,12405.5
@@ -1072,6 +1107,7 @@ DOORWAY | Western Ocean Underground | Leads to Western Ocean Underground | 0 | 1
 NPC | Capybara | Minotaurs' Rest (1 spawn) | 0 | 1967.5,3103.5
 NPC | Tropical wagtail | Minotaurs' Rest (6 spawns) | 0 | 1967.5,3105.5
 PLACE | Minotaurs' Rest | Area name | 0 | 1965.5,3104.5
+NPC | Cormorant | Deepfin Point (15 spawns) | 0 | 1962.5,2805.5
 POINT | Minotaurs' Rest | Mooring, Sailing level 54 | 0 | 1958.5,3117.5
 PLACE | Deepfin Point | Area name | 0 | 1949.5,2793.5
 POINT | Deepfin Point North | Mining: Tin x3, Copper x4, Iron x6, Mithril x5 | 0 | 1945.5,2805.5
@@ -1091,7 +1127,7 @@ ITEM | Iron pickaxe | Free to take. Deepfin Point (1 spawn) | 0 | 1945.5,2758.5
 ITEM | Adamantite ore | Sold at Deepfin Point Ore Exchange for 440 coins, 0 in stock | 0 | 1945.5,2762.5
 MONSTER | Giant wasp | Deepfin Point (11 spawns) | 0 | 1944.5,2780.5
 TELEPORT | Sailors' amulet: Deepfin Point | uses charges | 0 | 1943.5,2758.5
-TRANSPORT | Charter ship: Deepfin Point | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1943.5,2753.5
+TRANSPORT | Charter ship: Deepfin Point | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1943.5,2753.5
 SHOP | Deepfin Inn | Run by Brikka, Deepfin Point | 0 | 1940.5,2760.5
 DOORWAY | Shrouded Ocean Underground | Leads to Shrouded Ocean Underground | 0 | 1940.5,2806.5
 NPC | Brikka | Runs Deepfin Inn | 0 | 1940.5,2760.5
@@ -1105,7 +1141,6 @@ ITEM | Whisky | Sold at Deepfin Inn for 5 coins | 0 | 1940.5,2760.5
 ITEM | Meat pie | Sold at Deepfin Inn for 15 coins | 0 | 1940.5,2760.5
 ITEM | Jug of wine | Sold at Deepfin Inn for 1 coin | 0 | 1940.5,2760.5
 ITEM | Dwarven stout | Sold at Deepfin Inn for 2 coins | 0 | 1940.5,2760.5
-ITEM | Dwarven stout | Free to take. Deepfin Point (1 spawn) | 0 | 1940.5,2757.5
 ? type:place death's office
 PLACE | Death's Office | Place | 0 | 1652.5,3137.5
 PLACE | Death's Office | Place | 0 | 3237.5,3192.5
@@ -1126,7 +1161,7 @@ ITEM | Spade | Free to take. Prifddinas - west in Alwyn's house (estate agent) (
 ITEM | Guide book | Free to take. East Ardougne - estate agent (1 spawn) | 0 | 2638.5,3292.5
 ? region:aldarin
 DOORWAY | Backstage Entrance | Leads to Varlamore Underground | 0 | 1476.5,2927.5
-TRANSPORT | Charter ship: Aldarin | Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1455.5,2968.5
+TRANSPORT | Charter ship: Aldarin | Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1455.5,2968.5
 POINT | Aldarin | Mooring, Sailing level 46 | 0 | 1452.5,2970.5
 PLACE | Villa Lucens | Area name | 0 | 1448.5,2933.5
 DOORWAY | Wine Cellar | Leads to Varlamore Underground | 0 | 1448.5,2938.5
@@ -1151,12 +1186,13 @@ ITEM | Uncut sapphire | Sold at Toci's Gem Store for 25 coins, 3 in stock | 0 | 
 TELEPORT | Pendant of ates: 4. North Aldarin | uses charges | 0 | 1425.5,2995.5
 NPC | Tourist | Aldarin (4 spawns) | 0 | 1423.5,2969.5
 NPC | Child | Aldarin - market (2 spawns) | 0 | 1422.5,2967.5
+TELEPORT | Aldarin tablet | uses charges | 0 | 1422.5,2966.5
 TELEPORT | Teleport to House | 40 Magic | 0 | 1422.5,2966.5
-TELEPORT | Max cape: Tele to POH | Max Total, no charges used | 0 | 1422.5,2966.5
-TELEPORT | Construction cape: Home | 99 Construction, no charges used | 0 | 1422.5,2966.5
-TELEPORT | Teleport to House tablet | uses charges | 0 | 1422.5,2966.5
+TELEPORT | Construction cape: Aldarin | 99 Construction, no charges used | 0 | 1422.5,2966.5
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 1422.5,2966.5
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 1422.5,2966.5
+TELEPORT | Max cape: POH Portals: Aldarin | Max Total, no charges used | 0 | 1422.5,2966.5
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 1422.5,2966.5
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 1422.5,2966.5
 TRANSPORT | Portal: Aldarin | Home Portal | 0 | 1422.5,2963.5
 NPC | Chiribaya | Aldarin (2 spawns) | 0 | 1421.5,2973.5
 SHOP | Faustus' Fruit and Veg | Run by Faustus, Aldarin | 0 | 1418.5,2980.5
@@ -1164,7 +1200,6 @@ NPC | Faustus | Runs Faustus' Fruit and Veg | 0 | 1418.5,2980.5
 ITEM | Lime | Sold at Faustus' Fruit and Veg for 2 coins, 10 in stock | 0 | 1418.5,2980.5
 ITEM | Lemon | Sold at Faustus' Fruit and Veg for 2 coins, 10 in stock | 0 | 1418.5,2980.5
 ITEM | Onion | Sold at Faustus' Fruit and Veg for 3 coins, 10 in stock | 0 | 1418.5,2980.5
-ITEM | Banana | Sold at Faustus' Fruit and Veg for 2 coins, 10 in stock | 0 | 1418.5,2980.5
 ? type:place alchemical society
 PLACE | Alchemical Society | Place in Aldarin | 0 | 1393.5,2917.5
 PLACE | Alchemical Society | Area name | 43 | 1394.5,9327.5
@@ -1258,7 +1293,9 @@ SHOP | Kylie Minnow |  | 0 | 2599.5,3426.5
 SHOP | Miscellanian General Store | Run by Finn, Miscellania Expansion | 51 | 2508.5,10258.5
 ? region:canifis
 TRANSPORT | Fairy ring: CKS | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 0 | 3446.5,3472.5
+TELEPORT | Trinket of fairies: Fairy Ring - CKS (Canifis) | no charges used | 0 | 3447.5,3470.5
 POINT | Mushroom patch | Farming patch | 0 | 3449.5,3471.5
+TELEPORT | Trinket of fairies: Tool Lep - West of Canifis | no charges used | 0 | 3454.5,3468.5
 TELEPORT | Achievement diary cape: C. Le-sabrè | no charges used | 0 | 3465.5,3477.5
 MONSTER | Joseph | Canifis (1 spawn) | 0 | 3474.5,3474.5
 SHOP | General Store (Canifis) | Run by Fidelio, Canifis | 0 | 3475.5,3495.5
@@ -1295,8 +1332,6 @@ DOORWAY | Myreque Hideout | Leads to Morytania Underground | 0 | 3495.5,3464.5
 SHOP | Hair of the Dog | Run by Roavar, Canifis | 0 | 3496.5,3474.5
 NPC | Roavar | Runs Hair of the Dog | 0 | 3496.5,3474.5
 ITEM | Pickled brain | Sold at Hair of the Dog for 50 coins | 0 | 3496.5,3474.5
-ITEM | Moonlight mead | Sold at Hair of the Dog for 5 coins | 0 | 3496.5,3474.5
-MONSTER | Yuri | Canifis (1 spawn) | 0 | 3497.5,3497.5
 ? near:varrock type:place
 QUEST | Romeo & Juliet | Quest start | 0 | 3210.5,3423.5
 PLACE | Speedrunning shop | Place | 0 | 3219.5,3425.5
@@ -1304,13 +1339,11 @@ SHOP | Speedrunning Reward Shop | Run by Eliza, Varrock | 0 | 3219.5,3425.5
 QUEST | Demon Slayer | Quest start | 0 | 3204.5,3424.5
 SHOP | Benny |  | 0 | 3220.5,3432.5
 SHOP | Baraek |  | 0 | 3216.5,3436.5
-PLACE | Varrock Square | Place | 0 | 3209.5,3437.5
-SHOP | Events Reward Shop | Run by Nevet, Varrock Square | 0 | 3209.5,3437.5
 SHOP | Zaff's Superior Staffs! | Run by Zaff, Varrock | 0 | 3202.5,3437.5
 SHOP | Thessalia |  | 0 | 3206.5,3416.5
 SHOP | Thessalia's Fine Clothes. | Run by Thessalia, Varrock | 0 | 3202.5,3416.5
+QUEST | Children of the Sun | Quest start | 0 | 3225.5,3426.5
 SHOP | Varrock General Store | Run by Shop keeper, Varrock | 0 | 3215.5,3415.5
-PLACE | Varrock General Store | Place | 0 | 3218.5,3412.5
 SHOP | Horvik's Armour Shop. | Run by Horvik, Varrock | 0 | 3228.5,3440.5
 SHOP | Pelters' Veg Stall | Run by Tramp, Varrock | 0 | 3228.5,3411.5
 SHOP | Lowe's Archery Emporium | Run by Lowe, Varrock | 0 | 3232.5,3423.5
@@ -1338,6 +1371,8 @@ QUEST | Bone Voyage | Quest start | 0 | 3259.5,3450.5
 PLACE | Varrock Castle | Place | 0 | 3207.5,3476.5
 PLACE | Cage under the Varrock Castle stairs | Place | 0 | 3213.5,3476.5
 PLACE | Grand Exchange | Area name | 0 | 3168.5,3477.5
+QUEST | Garden of Tranquillity | Quest start | 0 | 3227.5,3477.5
+PLACE | Palace | Area name | 0 | 3213.5,3483.5
 ? region:tirannwn
 PLACE | Observatory | Area name | 0 | 2440.5,3151.5
 DOORWAY | Observatory Dungeon | Leads underground | 0 | 2436.5,3163.5
@@ -1368,19 +1403,22 @@ ITEM | Empty plant pot | Sold at Liliwen for 1 coin | 0 | 2347.5,3162.5
 ITEM | Gardening trowel | Sold at Liliwen for 12 coins | 0 | 2347.5,3162.5
 PLACE | Lletya | Area name | 0 | 2346.5,3180.5
 NPC | Tool Leprechaun | Lletya (1 spawn) | 0 | 2346.5,3164.5
+TELEPORT | Trinket of fairies: Tool Lep - Lletya | no charges used | 0 | 2346.5,3164.5
 TRANSPORT | Rocks | Action, Requires, Takes, Direction | 0 | 2345.5,3300.5
 MONSTER | Deadly red spider | Arandar (10 spawns) | 0 | 2342.5,3311.5
 MUSIC | Eagles' Peak | Music track unlock | 0 | 2340.5,3477.5
 PLACE | Arandar | Area name | 0 | 2339.5,3295.5
+TELEPORT | Trinket of fairies: Spirit Tree - Poison Waste | no charges used | 0 | 2339.5,3109.5
 TRANSPORT | Spirit tree: Poison Waste | Tree Gnome Village, Gnome Stronghold, Battlefield of Khazard, Grand Exchange, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild | 0 | 2338.5,3111.5
 PLACE | Eagles' Peak | Area name | 0 | 2337.5,3486.5
 TRANSPORT | Rocks | Action, Requires, Takes, Direction | 0 | 2337.5,3253.5
 TRANSPORT | Rocks | Action, Requires, Takes, Direction | 0 | 2337.5,3288.5
 SHOP | Lletya Food Store | Run by Gethin, Lletya | 0 | 2336.5,3159.5
-MONSTER | Elf Archer | Lletya (1 spawn) | 0 | 2336.5,3167.5
-NPC | Gethin | Runs Lletya Food Store | 0 | 2336.5,3159.5
 ? type:place region:asgarnia
 PLACE | Pricing expert | Place | 0 | 3151.5,3489.5
+SHOP | Nigel |  | 0 | 3152.5,3512.5
+SHOP | Leagues Reward Shop | Run by Leagues Tutor, Grand Exchange | 0 | 3155.5,3512.5
+SHOP | Events Reward Shop | Run by Nevet, Grand Exchange | 0 | 3154.5,3515.5
 DOORWAY | Edgeville Dungeon | Leads to Misthalin Underground | 0 | 3116.5,3452.5
 SHOP | Richard's Wilderness Cape Shop. | Run by Richard, Edgeville | 0 | 3099.5,3518.5
 PLACE | Edgeville | Area name | 0 | 3098.5,3488.5
@@ -1390,6 +1428,7 @@ QUEST | Animal Magnetism | Quest start | 0 | 3094.5,3360.5
 SHOP | Ava |  | 0 | 3094.5,3357.5
 SHOP | Ava's Odds and Ends | Run by Ava, Draynor Manor | 0 | 3094.5,3358.5
 DOORWAY | Draynor Manor basement | Leads to Misthalin Underground | 0 | 3092.5,3362.5
+QUEST | Enter the Abyss | Quest start | 0 | 3106.5,3557.5
 SHOP | Battle Runes | Run by Mage of Zamorak, Wilderness | 0 | 3105.5,3558.5
 DOORWAY | Stronghold of Security | Leads to Stronghold of Security | 0 | 3081.5,3420.5
 SHOP | Edgeville General Store | Run by Shop keeper, Edgeville | 0 | 3080.5,3510.5
@@ -1410,16 +1449,12 @@ SHOP | Frizzy Skernip |  | 0 | 3057.5,3259.5
 PLACE | Rusty Anchor Inn | Place in Port Sarim | 0 | 3049.5,3257.5
 SHOP | Rusty Anchor Inn | Run by Bartender (Rusty Anchor Inn), Port Sarim | 0 | 3047.5,3257.5
 PLACE | South Falador Farm | Area name | 0 | 3038.5,3294.5
+QUEST | A Ruff Situation | Quest start | 0 | 3037.5,3456.5
 QUEST | Pirate's Treasure | Quest start | 0 | 3051.5,3252.5
 SHOP | Sarah's Farming shop. | Run by Sarah, South Falador Farm | 0 | 3036.5,3293.5
 QUEST | The Corsair Curse | Quest start | 0 | 3029.5,3273.5
 SHOP | Wyson the gardener |  | 0 | 3027.5,3379.5
 SHOP | Brian's Battleaxe Bazaar. | Run by Brian, Port Sarim | 0 | 3025.5,3250.5
-SHOP | Dusuri's Star Shop | Run by Dusuri, Falador | 0 | 3022.5,3342.5
-SHOP | Gadrin |  | 0 | 3021.5,3339.5
-PLACE | Mining Guild | Area name | 0 | 3020.5,3344.5
-PLACE | Surface of Mining Guild | Place | 0 | 3019.5,3333.5
-DOORWAY | Mining Guild basement | Leads to Dwarven Mines | 0 | 3019.5,3339.5
 ? type:place sawmill
 PLACE | Sawmill | Place | 0 | 1394.5,3369.5
 PLACE | Sawmill | Place | 0 | 3300.5,3494.5
@@ -1461,7 +1496,7 @@ NPC | Fisher | Fortis Cothon (4 spawns) | 0 | 1749.5,3164.5
 NPC | Worker | Fortis Cothon (6 spawns) | 0 | 1748.5,3160.5
 ITEM | Empty sack | Free to take. Civitas illa Fortis (1 spawn) | 0 | 1744.5,3172.5
 NPC | Squirrel | 7 spawns | 0 | 1743.5,3090.5
-TRANSPORT | Charter ship: Civitas illa Fortis | Aldarin, Brimhaven, Catherby, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius, Port Roberts | 0 | 1743.5,3136.5
+TRANSPORT | Charter ship: Civitas illa Fortis | E: Aldarin, Brimhaven, Catherby, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1743.5,3136.5
 ITEM | Logs | Free to take. Civitas illa Fortis (3 spawns) | 0 | 1743.5,3167.5
 NPC | Trader Crewmember | Civitas illa Fortis (2 spawns) | 0 | 1742.5,3133.5
 PLACE | Park | Area name | 0 | 1737.5,3105.5
@@ -1470,6 +1505,7 @@ ITEM | Jug | Free to take. Civitas illa Fortis (1 spawn) | 0 | 1737.5,3168.5
 ITEM | Tinderbox | Free to take. Civitas illa Fortis (1 spawn) | 0 | 1737.5,3169.5
 ITEM | Snape grass | Free to take. Civitas illa Fortis (1 spawn) | 0 | 1736.5,3168.5
 NPC | Ducklings | Civitas illa Fortis (2 spawns) | 0 | 1735.5,3104.5
+QUEST | Ethically Acquired Antiquities | Quest start | 0 | 1720.5,3165.5
 NPC | Citizen | Grand Museum - (2 spawns) | 0 | 1720.5,3166.5
 NPC | Tourist | Civitas illa Fortis (12 spawns) | 0 | 1720.5,3138.5
 NPC | Academic | Grand Museum - (2 spawns) | 0 | 1719.5,3164.5
@@ -1496,7 +1532,6 @@ ITEM | Eclipse red | Sold at The Flaming Arrow for 1,000 coins | 0 | 1712.5,3116
 ITEM | Jug of wine | Sold at The Flaming Arrow for 1 coin | 0 | 1712.5,3116.5
 ITEM | Jug of wine | Free to take. Civitas illa Fortis (1 spawn) | 0 | 1712.5,3115.5
 ITEM | Sunbeam ale | Sold at The Flaming Arrow for 8 coins | 0 | 1712.5,3116.5
-ITEM | Blackbird red | Sold at The Flaming Arrow for 300 coins | 0 | 1712.5,3116.5
 ? region:"fossil island"
 PLACE | Wyvern's Wake | Area name | 0 | 3546.5,3776.5
 TRANSPORT | Boat: Fossil Island, Lithkren | Tile 3583, 3973 | 0 | 3659.5,3849.5
@@ -1516,6 +1551,7 @@ POINT | Fossil Island2 | Hunting: Herbiboar | 0 | 3701.5,3809.5
 POINT | Fossil Island3 | Hunting: Herbiboar | 0 | 3703.5,3829.5
 POINT | Hardwood patch | Farming patch (3 places) | 0 | 3707.5,3838.5
 SHOP | Squirrel (Fossil Island) |  | 0 | 3710.5,3837.5
+TELEPORT | Trinket of fairies: Tool Lep - Fossil Island | no charges used | 0 | 3710.5,3838.5
 ITEM | Rake | Sold at Squirrel (Fossil Island) for 6 coins | 0 | 3710.5,3837.5
 ITEM | Compost | Sold at Squirrel (Fossil Island) for 20 coins | 0 | 3710.5,3837.5
 ITEM | Plant cure | Sold at Squirrel (Fossil Island) for 40 coins | 0 | 3710.5,3837.5
@@ -1537,13 +1573,12 @@ ITEM | Pot | Sold at Fossil Island General Store for 1 coin, 5 in stock | 0 | 37
 ITEM | Bowl | Sold at Fossil Island General Store for 5 coins, 2 in stock | 0 | 3726.5,3817.5
 ITEM | Rope | Sold at Fossil Island General Store for 23 coins, 5 in stock | 0 | 3726.5,3817.5
 ITEM | Bucket | Sold at Fossil Island General Store for 2 coins, 3 in stock | 0 | 3726.5,3817.5
-ITEM | Chisel | Sold at Fossil Island General Store for 1 coin, 2 in stock | 0 | 3726.5,3817.5
-suggest var: [Varrock, Varlamore, Varrock Square, Varrock Rat Pits, Varlamore Underground, Varrock Museum basement (lower), Varrock Museum basement (higher), Elvarg, Silvarea, River Varla, Wild Varrock, Under Varrock, LMS Wild Varrock, Kingdom of Varlamore, North-east of Varrock]
-suggest lum: [Lumbridge, Lumber Yard, Lumbridge Basin, Lumbridge Swamp, Lumbridge Castle, Lumbridge graveyard, Lumbridge Castle cellar, Lumbridge Castle basement, Lumbridge Castle (Recipe for Disaster), River Lum]
+suggest var: [Varrock, Varlamore, Varrock Rat Pits, Varlamore Underground, Varrock Museum basement (lower), Varrock Museum basement (higher), Elvarg, Silvarea, River Varla, Wild Varrock, Under Varrock, LMS Wild Varrock, Kingdom of Varlamore, North-east of Varrock]
+suggest lum: [Lumbridge, Lumber Yard, Lumbridge Basin, Lumbridge Swamp, Lumbridge Castle cellar, Lumbridge Castle basement, Lumbridge Castle (Recipe for Disaster), River Lum]
 suggest guild: [Cooks' Guild, Hunter Guild, Mining Guild, Myths' Guild, Farming Guild, Fishing Guild, Heroes' Guild, Ranging Guild, Crafting Guild, Legends' Guild, Wizards' Guild, Warriors' Guild, Champions' Guild, Woodcutting Guild, Myths' Guild, 1st floor, 2nd floor of Myths' Guild, 1st floor of Legends' Guild, 1st floor of Warriors' Guild, 1st floor of Champions' Guild, 1st floor of the Heroes' Guild, Ground floor of Warriors' Guild, ground floor of the Warriors' Guild, 2nd floor of Legends' Guild (west side)]
 suggest k: [Kovac, Kurask, Karamja, Kastori, Kandarin, Keldagrim, Kingstown, Key Master, Kebos Swamp, Kraken Cove, Kurask Lair, Keep Le Faye, Kalphite Cave, Kalphite Lair, Kiss the frog, Kebos Lowlands, Kharazi Jungle, Kourend Castle, Kruk's Dungeon, Karamja Volcano, Karamjan Temple, Keldagrim Palace, Kharidian Desert, Killerwatt Plane, Kourend Woodland, Kebos Underground, King Black Dragon, Klenter's Pyramid, Keldagrim Entrance, Keldagrim Rat Pits]
 suggest west: [Western Gate, West Ardougne, Western Graveyard, Western Keldagrim, Western Ocean Underground, North-west corner of Keldagrim, 2nd floor of Legends' Guild (west side), South-western corner of the Fight Arena]
-suggest the: [The Node, The Abyss, The Dibber, The Teomat, The Hollows, The Inferno, The Warrens, The Everdeep, The Gauntlet, The Mountain, The Blue Moon, The Darkfrost, The Nightmare, The Precipice, The Blood Moon, The Onyx Crest, The Proudspire, The Skullhorde, The Wintertodt, The Crown Jewel, The Great Conch, The Pandemonium, The Cinderwaters, The Eclipse Moon, The Little Pearl, The Sacred Grove, The Storm Tempor, The Stranglewood, The Summer Shore, Theatre of Blood]
+suggest the: [The Node, The Abyss, The Dibber, The Teomat, The Hollows, The Inferno, The Warrens, The Everdeep, The Gauntlet, The Mountain, The Blue Moon, The Darkfrost, The Graveyard, The Nightmare, The Precipice, The Blood Moon, The Onyx Crest, The Proudspire, The Skullhorde, The Wintertodt, The Crown Jewel, The Great Conch, The Pandemonium, The Cinderwaters, The Eclipse Moon, The Little Pearl, The Sacred Grove, The Storm Tempor, The Stranglewood, The Summer Shore]
 suggest port: [Port Sarim, Port Tyras, Port Khazard, Port Roberts, Porth Neigwl, Porth Gwenith, Port Phasmatys, Port Piscarilius, Port Phasmatys docks, Under Port Sarim, Oldak's teleportation laboratory]
 suggest isle: [Isle of Bones, Isle of Souls, Isle of Serpents, Cairn Isle, Lunar Isle, Brittle Isle, Crabclaw Isle, Drumstick Isle, Fremennik Isles, Lava Dragon Isle]
 suggest mount: [Mount Karuulm, Mountain Camp, Mountain dwarves, Mount Quidamortem, Ice Mountain, The Mountain, Custodia Mountains, Trollweiss Mountain, White Wolf Mountain, Ice Mountain workshop]

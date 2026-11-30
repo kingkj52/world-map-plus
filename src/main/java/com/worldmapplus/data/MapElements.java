@@ -79,6 +79,9 @@ public final class MapElements
 		List<IconExtra> extras;
 		/** What the merged points ask. */
 		Need n;
+		/** The card of the icon's other role (the shop of a quest NPC), and the picture of that role, or -1 when it does not switch. */
+		int after = -1;
+		int afterPic = -1;
 	}
 
 	private List<Thing> things;
@@ -142,7 +145,8 @@ public final class MapElements
 		{
 			Hotspot card = icon.card >= 0 && icon.card < shown.size() ? shown.get(icon.card) : null;
 			Need need = card != null && card.getNeed() != null ? card.getNeed() : icon.n;
-			gameIcons.add(new GameIconSet.Spec(icon.m, icon.x, icon.y, icon.pic, icon.floor, icon.cat, icon.prio, card, icon.extras, need));
+			gameIcons.add(new GameIconSet.Spec(icon.m, icon.x, icon.y, icon.pic, icon.floor, icon.cat, icon.prio, card, icon.extras, need)
+				.after(icon.after >= 0 && icon.after < shown.size() ? shown.get(icon.after) : null, icon.afterPic));
 		}
 		categories = list(categories);
 		categoryIds = categoryIds == null ? new int[0] : categoryIds;

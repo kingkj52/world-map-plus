@@ -153,8 +153,8 @@ public class ViewerOverlay extends Overlay
 			.keepClear(gameControls(bounds));
 		surface.render(g, bounds, position, options, System.currentTimeMillis());
 		// Plugins that put things on the game's map only near where it looks need it kept with this map.
-		NativeMapSync.Spot send = nativeSync.drive(config.syncGameMap() && !surface.isLinedUp() && surface.wantsGameMap(),
-			nativePosition(), surface.centerX(), surface.centerY());
+		NativeMapSync.Spot send = nativeSync.drive(config.syncGameMap() && !surface.isLinedUp() && surface.wantsGameMap()
+			&& holds(client.getWorldMap(),surface.centerX(), surface.centerY()), nativePosition(), surface.centerX(), surface.centerY());
 		if (send != null)
 		{
 			gameMap.moveTo(send.getX(), send.getY());
@@ -202,14 +202,26 @@ public class ViewerOverlay extends Overlay
 	@Nullable
 	private NativeMapSync.Spot nativePosition()
 	{
-		WorldMap map = client.getWorldMap();
-		Point at = map == null ? null : map.getWorldMapPosition();
+		NativeMap.View at = gameMap.view();
 		return at == null ? null : new NativeMapSync.Spot(at.getX(), at.getY());
 	}
 
-	/** Called when the game closes the world map window, so the view is saved and input is let go at once. */
+	/**
+	 * True when the map the game's map is on has this tile, so it can be sent there. A dungeon the game's map is not on is a place it
+	 * cannot look at, and sending it there would only repeat for ever.
+	 */
+	static boolean holds(WorldMap map, double x, double y)
+	{
+		return map != null && map.getWorldMapData() != null && map.getWorldMapData().surfaceContainsPosition((int) x, (int) y);
+	}
+
+	/**
+	 * Called when the game closes the world map window, so the view is saved and input is let go at once. The next time it opens,
+	 * the mouse listener goes to the end of the line again, behind any plugin that signed up since (such as one that was restarted).
+	 */
 	public void mapClosed()
 	{
+		wasDrawn = false;
 		nativeSync.reset();
 		surface.hide();
 	}

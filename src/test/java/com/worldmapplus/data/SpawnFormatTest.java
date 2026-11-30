@@ -22,7 +22,7 @@ import org.junit.Test;
  */
 public class SpawnFormatTest
 {
-	private static final String DIGEST = "d047c07b170ec08b7cce0d615a82e0f238d4e4b87d52159a2452555a741e9e8f";
+	private static final String DIGEST = "496e0b1e55155e505172d8b70f9aa1eb69a5366d9a7ccde806a673f4d8698a10";
 
 	private static byte[] bundledBytes() throws IOException
 	{
@@ -88,10 +88,10 @@ public class SpawnFormatTest
 	public void theBundledFileHoldsTheRecordsTheToolPrints() throws Exception
 	{
 		SpawnFormat.SpawnFile file = SpawnFormat.decode(bundledBytes());
-		assertEquals(678, file.monsters.size());
-		assertEquals(123, file.npcs.size());
-		assertEquals(308, file.items.size());
-		assertEquals(160, file.quests.size());
+		assertEquals(677, file.monsters.size());
+		assertEquals(126, file.npcs.size());
+		assertEquals(310, file.items.size());
+		assertEquals(319, file.quests.size());
 		assertEquals(80, file.music.size());
 		assertEquals(DIGEST, digest(file));
 	}

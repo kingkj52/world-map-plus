@@ -4,7 +4,6 @@ import com.worldmapplus.unlock.*;
 import java.util.*;
 import javax.annotation.*;
 import lombok.*;
-import net.runelite.api.Quest;
 
 /**
  * One thing that can be found: a place, a shop, an item sold somewhere, a quest start.
@@ -58,9 +57,9 @@ public final class SearchEntry
 	int thing = -1;
 	String way;
 	int[] icons;
-	/** The game's quest of a quest start, or null. */
+	/** The game's quest of a quest start: its id in the game's quest table, or null. */
 	@Getter
-	private Quest quest;
+	private String quest;
 	/**
 	 * What its row in the results panel says, made at build time: the shop of an item sold, or the place of an item on the ground or a
 	 * creature; null when the row says the name chosen.

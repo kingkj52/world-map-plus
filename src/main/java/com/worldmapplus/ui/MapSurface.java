@@ -1205,15 +1205,15 @@ public final class MapSurface
 	/** A click that began and ended on the search bar or the layer panel. */
 	private void clickSearch(int x, int y, long now)
 	{
-		if (heldCard != null && heldButton != null && heldButton.contains(x, y))
-		{
-			boolean page = HoverCardPainter.hasPage(heldCard);
-			openWiki(page ? heldCard.getWiki() : heldCard.getWikiSearch(), page);
-			return;
-		}
 		if (overHeldCard(x, y))
 		{
-			// The rest of the card does nothing when it is clicked.
+			// The Wiki button opens the page; the rest of the card does nothing when it is clicked.
+			Rectangle button = cardPainter.lastButton();
+			boolean page = HoverCardPainter.hasPage(heldCard);
+			if (button != null && button.contains(x, y))
+			{
+				openWiki(page ? heldCard.getWiki() : heldCard.getWikiSearch(), page);
+			}
 			return;
 		}
 		int step = routeRowAt(x, y);
@@ -3931,38 +3931,32 @@ public final class MapSurface
 			clearHeld();
 			return;
 		}
-		if (heldCard != null && heldBox.contains(mouse))
+		boolean shift = input.isExpandHeld();
+		if (heldCard != null && shift)
 		{
-			// The pointer has gone from the thing to its card, to press the Wiki button: the card stays where it is.
-			paintHeld(g, bounds, mouse);
+			// Shift keeps the card where it is, expanded, even once the pointer leaves the thing, so it can go to the Wiki button.
+			painter().paint(g, heldCard, heldX, heldY, bounds, true, mouse);
+			lastCardTitle = heldCard.getTitle();
+			lastCard = heldCard;
 			return;
 		}
 		List<Candidate> under = candidates(view, map, mouse.x, mouse.y);
 		if (under.isEmpty())
 		{
-			if (heldCard != null && animNow - heldAt <= HOLD_MILLIS)
-			{
-				// A moment to cross the gap between the thing and its card.
-				paintHeld(g, bounds, mouse);
-			}
-			else
-			{
-				clearHeld();
-			}
+			clearHeld();
 			return;
 		}
 		Candidate first = under.get(0);
+		HoverCard card = hoverCard(first, under);
+		lastCardTitle = card.getTitle();
+		lastCard = card;
+		// The card sits beside the thing it is about, not the pointer.
+		heldCard = card;
+		heldX = (int) Math.round(first.x);
+		heldY = (int) Math.round(first.y);
 		if (!(first.what instanceof Hotspot))
 		{
-			HoverCard own = hoverCard(first, under);
-			if (cardPainter == null)
-			{
-				cardPainter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
-			}
-			lastCardTitle = own.getTitle();
-			lastCard = own;
-			cardPainter.paint(g, own, mouse.x, mouse.y, bounds, input.isExpandHeld(), mouse);
-			hold(own, mouse);
+			painter().paint(g, card, heldX, heldY, bounds, shift, mouse);
 			return;
 		}
 		Hotspot hovered = (Hotspot) first.what;
@@ -3995,13 +3989,6 @@ public final class MapSurface
 			}
 		}
 
-		if (cardPainter == null)
-		{
-			cardPainter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
-		}
-		HoverCard card = hoverCard(first, under);
-		lastCardTitle = card.getTitle();
-		lastCard = card;
 		if (!card.getTitle().equals(cardShown))
 		{
 			cardShown = card.getTitle();
@@ -4010,24 +3997,18 @@ public final class MapSurface
 		Composite before = g.getComposite();
 		g.setComposite(AlphaComposite.SrcOver.derive(!Motion.on() ? 1f
 			: (float) Motion.ease((animNow - cardSince) / (double) Motion.FADE_MILLIS)));
-		cardPainter.paint(g, card, mouse.x, mouse.y, bounds, input.isExpandHeld(), mouse);
+		painter().paint(g, card, heldX, heldY, bounds, shift, mouse);
 		g.setComposite(before);
-		hold(card, mouse);
 	}
 
 	// ------------------------------------------------------------------
 	// The Wiki button on a card, and the menu entry that does the same
 	// ------------------------------------------------------------------
 
-	/** How long a card stays where it was after the pointer leaves the thing it is about, so the pointer can reach its Wiki button. */
-	static final long HOLD_MILLIS = 700;
-
-	/** The card with a Wiki button that is being kept for the pointer to reach, where it was drawn, and when it was last pointed at. */
+	/** The card shown last and the middle of the thing it is about, where it is kept while Shift is held. */
 	private HoverCard heldCard;
-	private Point heldMouse;
-	private Rectangle heldBox;
-	private Rectangle heldButton;
-	private long heldAt;
+	private int heldX;
+	private int heldY;
 
 	/** Opens a wiki address and says whether it did. The real one hands it to the player's browser. */
 	private Predicate<String> wikiBrowser = WikiLinks::browse;
@@ -4060,49 +4041,25 @@ public final class MapSurface
 		this.wikiBrowser = browser;
 	}
 
-	/** The Wiki button of the card being kept, or null. For tests. */
-	Rectangle wikiButton()
+	/** What draws the cards, made the first time one is drawn. */
+	HoverCardPainter painter()
 	{
-		return heldButton == null ? null : new Rectangle(heldButton);
-	}
-
-	/** Remembers the card just drawn when it has a Wiki button, and forgets any other. */
-	private void hold(HoverCard card, Point mouse)
-	{
-		Rectangle button = cardPainter.lastButton();
-		if (button == null)
+		if (cardPainter == null)
 		{
-			clearHeld();
-			return;
+			cardPainter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
 		}
-		heldCard = card;
-		heldMouse = new Point(mouse);
-		heldBox = cardPainter.lastBounds();
-		heldButton = button;
-		heldAt = animNow;
-	}
-
-	/** Draws the kept card again where it was. */
-	private void paintHeld(Graphics2D g, Rectangle bounds, Point mouse)
-	{
-		cardPainter.paint(g, heldCard, heldMouse.x, heldMouse.y, bounds, input.isExpandHeld(), mouse);
-		heldBox = cardPainter.lastBounds();
-		heldButton = cardPainter.lastButton();
-		lastCardTitle = heldCard.getTitle();
-		lastCard = heldCard;
+		return cardPainter;
 	}
 
 	private void clearHeld()
 	{
 		heldCard = null;
-		heldBox = null;
-		heldButton = null;
 	}
 
-	/** True when a point is on the card being kept for its Wiki button. */
+	/** True when a point is on the card kept while Shift is held. Without Shift a card takes no clicks or wheel, so it never gets in the way. */
 	private boolean overHeldCard(int x, int y)
 	{
-		return heldCard != null && heldBox != null && heldBox.contains(x, y);
+		return heldCard != null && input.isExpandHeld() && cardPainter.lastBounds().contains(x, y);
 	}
 
 	/** Opens a wiki page by its title, or the wiki's search page for a name, from a card or a menu, and says so on the map. */
@@ -4361,11 +4318,7 @@ public final class MapSurface
 			pinnedCard = null;
 			return;
 		}
-		if (cardPainter == null)
-		{
-			cardPainter = new HoverCardPainter(assets.getCatalog(), assets.getRenderer());
-		}
-		cardPainter.paint(g, pinnedCard, pinnedAt.x, pinnedAt.y, bounds, false);
+		painter().paint(g, pinnedCard, pinnedAt.x, pinnedAt.y, bounds, false, null);
 	}
 
 

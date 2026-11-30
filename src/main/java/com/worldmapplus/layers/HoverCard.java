@@ -189,19 +189,7 @@ public final class HoverCard
 	/** A copy of this card with one more row after the others, such as a note of what else is under the mouse. */
 	public HoverCard withRow(String label, String value)
 	{
-		Builder copy = new Builder(title);
-		copy.subtitle = subtitle;
-		copy.rows.addAll(rows);
-		copy.rows.add(new Row(label, value));
-		copy.overflow.addAll(overflow);
-		copy.previewMapId = previewMapId;
-		copy.previewX = previewX;
-		copy.previewY = previewY;
-		copy.previewFocus = previewFocus;
-		copy.hint = hint;
-		copy.wiki = wiki;
-		copy.wikiSearch = wikiSearch;
-		return new HoverCard(copy);
+		return toBuilder().row(label, value).build();
 	}
 
 	/** This card with no wiki page or search named, so it gets no Wiki button. The card itself when it names neither. */
@@ -226,6 +214,9 @@ public final class HoverCard
 		copy.wikiSearch = wikiSearch;
 		return copy;
 	}
+
+	/** The most letters of a row's value on one line, as {@code WRAP} in {@code tools/build_cards.py}. */
+	public static final int WRAP = 42;
 
 	public static final class Builder
 	{
@@ -260,15 +251,32 @@ public final class HoverCard
 
 		public Builder row(String label, String value)
 		{
-			rows.add(new Row(label, value));
+			wrap(rows, label, value);
 			return this;
 		}
 
 		/** A row shown only when the card is expanded. */
 		public Builder overflowRow(String label, String value)
 		{
-			overflow.add(new Row(label, value));
+			wrap(overflow, label, value);
 			return this;
+		}
+
+		/**
+		 * Adds a row. A value longer than {@link #WRAP} letters goes on at its commas in indented rows under it, so it does not run past
+		 * the card. {@code tools/build_cards.py} does the same for the cards it writes.
+		 */
+		private static void wrap(List<Row> to, String label, String value)
+		{
+			String rest = value == null ? "" : value;
+			int cut;
+			while (rest.length() > WRAP && (cut = rest.lastIndexOf(", ", WRAP)) > 0)
+			{
+				to.add(new Row(label, rest.substring(0, cut + 1)));
+				label = "  ";
+				rest = rest.substring(cut + 2);
+			}
+			to.add(new Row(label, rest));
 		}
 
 		public Builder preview(int mapId)

@@ -1,7 +1,7 @@
 {
 "note":"Golden tiles: pictures copied from the shipped PNGs, with the manifest hash of what the plugin sees. See docs/VERIFY.md.",
 "tiles":{
-"0/50_50":{"why":"town: Lumbridge","rgba":"IH8Dj3LksZo2yRGXKjluP7V_5Y6yYt0cIiv8ya1YdCI","file":"0_50_50.png"},
+"0/50_50":{"why":"town: Lumbridge","rgba":"hwKEWnauSzniQ1wB7Psx9a6YcEySF0dSZwAihYCFSo4","file":"0_50_50.png"},
 "0/50_53":{"why":"town: Varrock","rgba":"Xwok--oYZ8djJGtBu8fTzbbS9kPBwq49QTng5yyHziQ","file":"0_50_53.png"},
 "0/46_52":{"why":"town: Falador","rgba":"L4FUnIS4Lo6X0Pw2Cx1_0_3Y8X3kie4LJ3wwwUoysOc","file":"0_46_52.png"},
 "0/41_54":{"why":"town: Rellekka","rgba":"iHK1c8eakOnhRWSlRLo9w7uGJ7RlA_uqvyR_t6xJooQ","file":"0_41_54.png"},
@@ -38,8 +38,8 @@
 "60000/45_61":{"why":"floor 3","rgba":"eGkEUiv-w0LbUi3zRcJofiJpOb4NUtyFUj5BA8qw30Q","file":"60000_45_61.png"},
 "60000/45_44":{"why":"floor 3","rgba":"CsvT_lG6ocYQ5faHWLZwuU85R3eAipTxfB7IFWTyIgk","file":"60000_45_44.png"},
 "20/45_150":{"why":"filled from the game cache (the wiki is black there)","rgba":"uSBfOYaqoayy9i5cn3wJdQ2xXghxr6XIJf1sovBarKU","file":"20_45_150.png"},
-"46/40_149":{"why":"filled from the game cache (the wiki is black there)","rgba":"B8xFg_TnBuJ_UuiGm44EWMn5KYs_tWiSfvz6XUv2GAQ","file":"46_40_149.png"},
-"46/40_148":{"why":"filled from the game cache (the wiki is black there)","rgba":"BBlsdH42nGVKUehyXoHseUYOrLxrH_qz2Hp7l6iilgg","file":"46_40_148.png"},
+"46/40_149":{"why":"filled from the game cache (the wiki is black there)","rgba":"G1v_wIfXhm6JWonwEm6g-lwUzjqT-1gxWVqFqR4PAsA","file":"46_40_149.png"},
+"46/40_148":{"why":"filled from the game cache (the wiki is black there)","rgba":"R_jeGD0xoI5P92MEVmop4Gjx3z6uMoQG-OwIoh1r-AU","file":"46_40_148.png"},
 "11000/56_148":{"why":"cache drawn: Guardians of the Rift, the arena","rgba":"htgI2uEuKuMLwWzn3xJJrp-xJb70SUbBx1xeej9u5m8","file":"11000_56_148.png"},
 "11007/35_83":{"why":"cache drawn: the Inferno","rgba":"jy4Rv3ud7IPwNwPhEMkRucC0JkUPOdVN6cpUo4PJdXY","file":"11007_35_83.png"},
 "11001/51_82":{"why":"cache drawn: a Chambers of Xeric room","rgba":"iMRm5TLW3fnY8lZh3xCMOm4ZUSejr7oXJHA8_lbs5UQ","file":"11001_51_82.png"},

@@ -20,7 +20,8 @@ public final class Need
 		/** s a skill level, c the combat level, t the total level, d a diary tier ({@link Diaries} number), p quest points, q a quest. */
 		char k;
 		Skill s;
-		Quest q;
+		/** The quest's id in the game's quest table. */
+		String q;
 		/** The level, tier or points asked; for a quest 1 when having started it is enough. */
 		int n;
 		/** The words a card shows when it is missing. */
@@ -31,7 +32,7 @@ public final class Need
 
 	private Check[][] any;
 	private String starts;
-	private Quest quest;
+	private String quest;
 
 	/** The ways of using it, each its checks, of which one must be met. Empty when the icon asks for nothing that can be judged. */
 	public Check[][] alternatives()
@@ -51,8 +52,9 @@ public final class Need
 		return starts;
 	}
 
+	/** The quest it starts by its id in the game's quest table, or null. */
 	@Nullable
-	public Quest startsQuestId()
+	public String startsQuestId()
 	{
 		return quest;
 	}

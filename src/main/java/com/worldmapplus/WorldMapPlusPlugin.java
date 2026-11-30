@@ -330,6 +330,22 @@ public class WorldMapPlusPlugin extends Plugin
 		external.focusOn(points.get(0), title);
 	}
 
+	/**
+	 * The Show button of a share: as {@link #showShare}, and when no map is showing the floating map opens and centres on it, as for
+	 * a middle click on a link. With no key to show or hide the floating map it stays off, and the world map centres on it when opened.
+	 */
+	private void showShareOnMap(Share share)
+	{
+		showShare(share);
+		clientThread.invokeLater(() ->
+		{
+			if (!viewerOverlay.isShowing() && !Keybind.NOT_SET.equals(config.hudToggleKey()))
+			{
+				hudState.show();
+			}
+		});
+	}
+
 	/** Once a client tick: finds out whether the game is taking typed text, so no key of this plugin acts while the player types. */
 	@Subscribe
 	public void onClientTick(ClientTick tick)
@@ -474,7 +490,7 @@ public class WorldMapPlusPlugin extends Plugin
 		Palette.use(config.theme());
 		ShareImport shareImport = new ShareImport(pins, routes, assets::getCatalog);
 		panel = new PlacesPanel(pins, routes, routeRunner, actions, external, clientThread, this::areaName, shareInbox, shareImport);
-		panel.setShareHandlers(this::showShare, this::goToShare);
+		panel.setShareHandlers(this::showShareOnMap, this::goToShare);
 		panel.setTypingGuide(typingGuide, config::typingGuide);
 		shareChat.start(this::openShare, shareImport::knownName);
 		navButton = NavigationButton.builder()

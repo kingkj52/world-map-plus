@@ -6,6 +6,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.awt.Rectangle;
+import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
@@ -247,6 +248,24 @@ public class ViewerInputTest
 		assertFalse(down.isConsumed());
 		input.keyReleased(key(KeyEvent.KEY_RELEASED, KeyEvent.VK_SHIFT, KeyEvent.CHAR_UNDEFINED, 0));
 		assertFalse(input.isExpandHeld());
+	}
+
+	@Test
+	public void theMouseSaysWhetherShiftIsDownWhenTheKeysGoElsewhere()
+	{
+		ViewerInput input = active();
+		MouseEvent moved = new MouseEvent(SOURCE, MouseEvent.MOUSE_MOVED, 1000, InputEvent.SHIFT_DOWN_MASK, 50, 50, 0, false);
+		assertSame(moved, input.mouseMoved(moved));
+		assertTrue("no key event, and Shift is seen", input.isExpandHeld());
+		assertFalse("a move is never taken", moved.isConsumed());
+		assertTrue("nor queued", input.drain().isEmpty());
+		input.mouseMoved(mouse(MouseEvent.MOUSE_MOVED, 60, 50, 0));
+		assertFalse("a release that was missed does not leave Shift down", input.isExpandHeld());
+		input.mouseWheelMoved(new MouseWheelEvent(SOURCE, MouseEvent.MOUSE_WHEEL, 1000, InputEvent.SHIFT_DOWN_MASK, 50, 50, 0, false,
+			MouseWheelEvent.WHEEL_UNIT_SCROLL, 1, 1));
+		assertTrue("the wheel says so too", input.isExpandHeld());
+		input.mousePressed(mouse(MouseEvent.MOUSE_PRESSED, 50, 50, MouseEvent.BUTTON1));
+		assertFalse("and a press", input.isExpandHeld());
 	}
 
 	@Test

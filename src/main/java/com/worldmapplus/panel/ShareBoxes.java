@@ -506,7 +506,7 @@ final class ShareBoxes
 		JButton show = PlacesPanel.small("Show", "Mark it on the map and centre the map there. Nothing is saved", e ->
 		{
 			viewer.accept(share);
-			panel.setStatus("The shared " + describe + " is marked on the map.");
+			panel.setStatus("The shared " + describe + " is marked and centred on the open map or the floating map.");
 		});
 		JButton go = PlacesPanel.small("Go", "Ask Shortest Path for the way " + (route ? "to the first stop" : "there") + ", with your own settings", e ->
 		{

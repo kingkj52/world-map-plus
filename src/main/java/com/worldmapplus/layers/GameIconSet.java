@@ -37,6 +37,8 @@ public final class GameIconSet
 		private final Hotspot card;
 		private final List<IconExtra> extras;
 		private final Need need;
+		private Hotspot after;
+		private int afterPicture = -1;
 
 		/**
 		 * @param picture the number of the picture in the atlas, from 0
@@ -90,6 +92,17 @@ public final class GameIconSet
 		{
 			return extras == null ? Collections.emptyList() : extras;
 		}
+
+		/**
+		 * Gives the icon a second role: the card of what also stands there (the shop of a quest NPC), which the icon answers for, and
+		 * the picture it is drawn with, or -1, once the quest it starts is finished and finished quests are hidden.
+		 */
+		public Spec after(@Nullable Hotspot card, int picture)
+		{
+			after = card;
+			afterPicture = card == null ? -1 : picture;
+			return this;
+		}
 	}
 
 	/** The icons of one map, in cell order. */
@@ -111,6 +124,8 @@ public final class GameIconSet
 		private final Hotspot[] card;
 		private final List<IconExtra>[] extras;
 		private final Need[] need;
+		private final Hotspot[] after;
+		private final short[] afterPicture;
 		/** True for an icon of an upper floor that has the same kind of icon in the same place on a lower floor. */
 		private final boolean[] shadowed;
 
@@ -148,6 +163,8 @@ public final class GameIconSet
 			List<IconExtra>[] merged = (List<IconExtra>[]) new List<?>[n];
 			this.extras = merged;
 			this.need = new Need[n];
+			this.after = new Hotspot[n];
+			this.afterPicture = new short[n];
 			this.shadowed = new boolean[n];
 			Map<Long, Integer> lowest = new HashMap<>();
 			for (int i = 0; i < n; i++)
@@ -162,6 +179,8 @@ public final class GameIconSet
 				card[i] = s.card;
 				extras[i] = s.extras;
 				need[i] = s.need;
+				after[i] = s.after;
+				afterPicture[i] = (short) s.afterPicture;
 				cellStart[(cell(s.y) - minCellY) * cellsX + cell(s.x) - minCellX + 1]++;
 				lowest.merge(sameSpot(category[i], x[i], y[i]), (int) floor[i], Math::min);
 			}
@@ -232,6 +251,19 @@ public final class GameIconSet
 		public Need need(int i)
 		{
 			return need[i];
+		}
+
+		/** The card of the icon's other role, shown in place of its own once it switches, or null. */
+		@Nullable
+		public Hotspot after(int i)
+		{
+			return after[i];
+		}
+
+		/** The picture of the icon's other role, or -1 when it never switches. */
+		public int afterPicture(int i)
+		{
+			return afterPicture[i];
 		}
 
 		/** What the plugin's points of interest merged into an icon add to its card, or an empty list. */
@@ -314,6 +346,10 @@ public final class GameIconSet
 			if (spec.card != null)
 			{
 				cards.add(spec.card);
+			}
+			if (spec.after != null)
+			{
+				cards.add(spec.after);
 			}
 		}
 	}

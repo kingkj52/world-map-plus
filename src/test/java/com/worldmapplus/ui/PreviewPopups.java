@@ -79,7 +79,7 @@ public final class PreviewPopups
 				card.frames(2);
 				Graphics2D g = card.canvas.createGraphics();
 				new HoverCardPainter(assets.getCatalog(), assets.getRenderer()).paint(g, builder.build(),
-					map.x + map.width / 2, map.y + map.height / 2, map, false);
+					map.x + map.width / 2, map.y + map.height / 2, map, false, null);
 				g.dispose();
 				save(card, map, new File(out, "popup-card-" + slug + ".png"), false);
 			}

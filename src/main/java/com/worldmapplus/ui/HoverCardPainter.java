@@ -16,9 +16,9 @@ import java.util.List;
 import javax.annotation.*;
 
 /**
- * Draws a {@link HoverCard} in a box next to the mouse.
+ * Draws a {@link HoverCard} in a box next to the thing it is about.
  * <p>
- * The box is placed to the lower right of the pointer and flips to the other side when it would
+ * The box is placed to the lower right of the thing's middle and flips to the other side when it would
  * run past the edge of the map. If the card has a map preview, the preview is drawn with the same
  * renderer the main view uses, fitted to a small frame inside the card.
  */
@@ -77,17 +77,17 @@ public final class HoverCardPainter
 		return isSearch(card) ? SEARCH_BUTTON_WIDTH : BUTTON_WIDTH;
 	}
 
-	/** The box the card drawn last was in. */
+	/** The box the card drawn last was in. The painter's own, changed by the next card: read it, do not keep it. */
 	Rectangle lastBounds()
 	{
-		return new Rectangle(lastBounds);
+		return lastBounds;
 	}
 
-	/** The Wiki button of the card drawn last, or null when it had none. */
+	/** The Wiki button of the card drawn last, or null when it had none. The painter's own, as {@link #lastBounds()}. */
 	@Nullable
 	Rectangle lastButton()
 	{
-		return hasLastButton ? new Rectangle(lastButton) : null;
+		return hasLastButton ? lastButton : null;
 	}
 
 	/** Rows per column in an expanded card before it starts another column. */
@@ -107,11 +107,17 @@ public final class HoverCardPainter
 		int start = 0;
 		while (start < rows.size())
 		{
-			int end = Math.min(rows.size(), start + per);
-			// An indented row belongs to the one above it, so a column never starts on one.
+			int full = Math.min(rows.size(), start + per);
+			int end = full;
+			// An indented row belongs to the one above it, so a column never starts on one, unless the whole column is one
+			// long indented run (a shop section), which is then split where the column is full.
 			while (end < rows.size() && rows.get(end).getLabel().startsWith(" ") && end > start + 1)
 			{
 				end--;
+			}
+			if (end == start + 1)
+			{
+				end = full;
 			}
 			columns.add(rows.subList(start, end));
 			start = end;
@@ -132,18 +138,18 @@ public final class HoverCardPainter
 	/** The size the card needs, in pixels. */
 	static Dimension measure(Graphics2D g, HoverCard card, boolean expanded)
 	{
-		return measure(g, card, card.visibleRows(expanded), card.hasPreview());
+		return measure(g, card, card.visibleRows(expanded), card.hasPreview(), expanded);
 	}
 
 	/**
 	 * The rows to draw so that the card is no taller than {@code maxHeight}: all of them when they fit, otherwise as many as
 	 * do with a last line saying how many were left out. The picture is the first thing given up.
 	 */
-	static List<Row> fitRows(Graphics2D g, HoverCard card, boolean expanded, boolean preview, int maxHeight)
+	private static List<Row> fitRows(Graphics2D g, HoverCard card, boolean expanded, boolean preview, int maxHeight)
 	{
 		List<Row> rows = card.visibleRows(expanded);
 		int keep = rows.size();
-		while (keep > 1 && measure(g, card, rows(rows, keep), preview).height > maxHeight)
+		while (keep > 1 && measure(g, card, rows(rows, keep), preview, expanded).height > maxHeight)
 		{
 			keep--;
 		}
@@ -161,7 +167,8 @@ public final class HoverCardPainter
 		return shown;
 	}
 
-	private static Dimension measure(Graphics2D g, HoverCard card, List<Row> rows, boolean preview)
+	/** The size the card needs. Collapsed it is at most {@link #MAX_TEXT_WIDTH} wide; expanded it may be as wide as its text. */
+	private static Dimension measure(Graphics2D g, HoverCard card, List<Row> rows, boolean preview, boolean expanded)
 	{
 		g.setFont(Palette.TITLE);
 		int width = g.getFontMetrics().stringWidth(card.getTitle()) + (hasButton(card) ? buttonWidth(card) + BUTTON_GAP : 0);
@@ -197,26 +204,23 @@ public final class HoverCardPainter
 			width = Math.max(width, g.getFontMetrics().stringWidth(card.getHint()));
 			height += g.getFontMetrics().getHeight() + 2;
 		}
-		int limit = columns.size() > 1 ? Integer.MAX_VALUE : MAX_TEXT_WIDTH;
+		int limit = columns.size() > 1 || expanded ? Integer.MAX_VALUE : MAX_TEXT_WIDTH;
 		return new Dimension(Math.min(width, limit) + PADDING * 2, height + PADDING * 2);
 	}
 
-	/** Where the card's top left goes so it stays inside {@code limit}, beside the pointer. */
-	static Point place(Dimension size, int mouseX, int mouseY, Rectangle limit)
+	/**
+	 * One coordinate of the card's corner: just past the thing's middle, moved back from the edge while it still clears the thing (so a
+	 * card that grows with Shift stays on its side), else flipped to the other side; kept inside the limit.
+	 */
+	static int placeAxis(int extent, int anchor, int limitStart, int limitExtent)
 	{
-		return new Point(placeAxis(size.width, mouseX, limit.x, limit.width),
-			placeAxis(size.height, mouseY, limit.y, limit.height));
-	}
-
-	/** One coordinate of the card's corner: beside the pointer, flipped to its other side at the edge, kept inside the limit. */
-	private static int placeAxis(int extent, int mouse, int limitStart, int limitExtent)
-	{
-		int at = mouse + OFFSET;
-		if (at + extent > limitStart + limitExtent)
+		int end = limitStart + limitExtent - extent;
+		int at = anchor + OFFSET;
+		if (at > end && end < anchor + OFFSET / 2)
 		{
-			at = mouse - OFFSET - extent;
+			at = anchor - OFFSET - extent;
 		}
-		return Math.max(limitStart, Math.min(at, limitStart + limitExtent - extent));
+		return Math.max(limitStart, Math.min(at, end));
 	}
 
 	/**
@@ -226,38 +230,25 @@ public final class HoverCardPainter
 	private static Layout fit(Graphics2D g, HoverCard card, boolean expanded, Rectangle limit)
 	{
 		Layout fitted = new Layout();
-		fitted.preview = card.hasPreview() && measure(g, card, card.visibleRows(expanded), true).height <= limit.height;
+		fitted.preview = card.hasPreview() && measure(g, card, card.visibleRows(expanded), true, expanded).height <= limit.height;
 		fitted.rows = fitRows(g, card, expanded, fitted.preview, limit.height);
-		Dimension size = measure(g, card, fitted.rows, fitted.preview);
+		Dimension size = measure(g, card, fitted.rows, fitted.preview, expanded);
 		fitted.size = new Dimension(Math.min(size.width, limit.width), Math.min(size.height, limit.height));
 		return fitted;
 	}
 
-	/** Where the card is drawn, for a card over a map of the given size. For tests. */
-	static Rectangle boundsOf(Graphics2D g, HoverCard card, boolean expanded, int mouseX, int mouseY, Rectangle limit)
-	{
-		Dimension size = fit(g, card, expanded, limit).size;
-		Point at = place(size, mouseX, mouseY, limit);
-		return new Rectangle(at, size);
-	}
-
-	public void paint(Graphics2D g, HoverCard card, int mouseX, int mouseY, Rectangle limit, boolean expanded)
-	{
-		paint(g, card, mouseX, mouseY, limit, expanded, null);
-	}
-
 	/**
-	 * As above, and says where the pointer is so the Wiki button lights up under it. The card's box and the button's are kept
-	 * ({@link #lastBounds()}, {@link #lastButton()}) for whoever wants to take a click on them.
+	 * Draws the card beside a point, the middle of the thing it is about, inside {@code limit}. The pointer, or null, lights up the
+	 * Wiki button under it. The card's box and the button's are kept ({@link #lastBounds()}, {@link #lastButton()}) for whoever wants
+	 * to take a click on them.
 	 */
-	public void paint(Graphics2D g, HoverCard card, int mouseX, int mouseY, Rectangle limit, boolean expanded,
-		@Nullable Point pointer)
+	public void paint(Graphics2D g, HoverCard card, int anchorX, int anchorY, Rectangle limit, boolean expanded, @Nullable Point pointer)
 	{
 		Layout layout = layoutFor(g, card, expanded, limit);
 		boolean preview = layout.preview;
 		Dimension size = layout.size;
-		int boxX = placeAxis(size.width, mouseX, limit.x, limit.width);
-		int boxY = placeAxis(size.height, mouseY, limit.y, limit.height);
+		int boxX = placeAxis(size.width, anchorX, limit.x, limit.width);
+		int boxY = placeAxis(size.height, anchorY, limit.y, limit.height);
 		lastBounds.setBounds(boxX, boxY, size.width, size.height);
 		boolean button = hasButton(card);
 		if (button)

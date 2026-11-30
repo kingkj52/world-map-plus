@@ -37,7 +37,7 @@ import org.junit.Test;
 public class RequirementsGoldenTest
 {
 	/** A pretend player: what each read of the game answers. */
-	private static final class Player implements Unlocks.Source
+	private static final class Player implements EnumSource
 	{
 		final String name;
 		final int kind;
@@ -165,7 +165,7 @@ public class RequirementsGoldenTest
 		List<String> out = new ArrayList<>();
 		for (Need.Check c : way)
 		{
-			out.add(c.k + " " + (c.s != null ? c.s.name() : c.q != null ? c.q.name() : "-") + " " + c.n + " " + c.t);
+			out.add(c.k + " " + (c.s != null ? c.s.name() : c.q != null ? EnumSource.name(c.q) : "-") + " " + c.n + " " + c.t);
 		}
 		return out;
 	}
@@ -182,14 +182,14 @@ public class RequirementsGoldenTest
 		{
 			ways.add("[" + String.join("; ", checks(way)) + "]");
 		}
-		Quest quest = need.startsQuestId();
-		return String.join(" | ", ways) + (quest == null ? "" : " starts " + quest.name() + " " + need.startsQuest());
+		String quest = need.startsQuestId();
+		return String.join(" | ", ways) + (quest == null ? "" : " starts " + EnumSource.name(quest) + " " + need.startsQuest());
 	}
 
 	/** Whether the quest of a search entry of a quest start is finished, by the game's quest it names. */
 	static String questOf(SearchEntry entry)
 	{
-		return entry.getQuest() == null ? "-" : entry.getQuest().name();
+		return entry.getQuest() == null ? "-" : EnumSource.name(entry.getQuest());
 	}
 
 	@Test

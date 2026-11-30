@@ -1,7 +1,6 @@
 package com.worldmapplus.layers;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -81,45 +80,36 @@ public class IconCardsTest
 		List<IconExtra> extras = Collections.singletonList(new IconExtra("tree", "Yew tree", "Woodcutting level 60", 3100, 3200));
 		assertSame(base, IconCards.compose(base, 0, extras, NONE));
 		assertSame(base, IconCards.compose(base, 0, extras, on("fishing")));
-		assertEquals("Yew tree", IconCards.compose(base, 0, extras, on("tree")).getTitle());
+		assertEquals("Woodcutting level 60", rowValue(IconCards.compose(base, 0, extras, on("tree")), "Yew tree"));
 	}
 
 	@Test
-	public void aSinglePointNamesABareCardAndTheKindMovesUnderIt()
+	public void aSinglePointIsARowHereTheBuildNamesABareCardForIt()
 	{
-		HoverCard base = bare("Rare trees", "Near Lumbridge");
-		List<IconExtra> extras = Collections.singletonList(new IconExtra("tree", "Blisterwood tree", "Woodcutting level 62", 3631, 3362));
-		HoverCard card = IconCards.compose(base, 0, extras, on("tree"));
-		assertEquals("Blisterwood tree", card.getTitle());
-		assertEquals("Woodcutting level 62", card.getSubtitle());
-		assertEquals("the place stays on the card", "Lumbridge", rowValue(card, "Near"));
-	}
-
-	@Test
-	public void aPointThatOnlyRepeatsTheKindLeavesTheKindUnderTheName()
-	{
-		HoverCard base = bare("Minigame", null);
-		List<IconExtra> extras = Collections.singletonList(new IconExtra("minigame", "Pest Control Novice", "Minigame", 2660, 2637));
+		// tools/build_cards.py makes a bare card with one point about that point and leaves the point out (round 80), so a single
+		// point that reaches the plugin is on a card that says more, and becomes a row like any other.
+		HoverCard base = bare("Blisterwood tree", "Woodcutting level 62");
+		List<IconExtra> extras = Collections.singletonList(new IconExtra("minigame", "Pest Control Novice", null, 2660, 2637));
 		HoverCard card = IconCards.compose(base, 0, extras, on("minigame"));
-		assertEquals("Pest Control Novice", card.getTitle());
-		assertEquals("Minigame", card.getSubtitle());
+		assertEquals("Blisterwood tree", card.getTitle());
+		assertEquals("", rowValue(card, "Pest Control Novice"));
 	}
 
 	@Test
 	public void aPointNamedForItsPlaceGivesARowForWhatIsThere()
 	{
 		HoverCard base = bare("Fishing spot", "Near Al Kharid");
-		List<IconExtra> extras = Collections.singletonList(new IconExtra("fishing", "Al Kharid", "Fishing: Shrimp, Anchovies", 3274, 3140));
+		List<IconExtra> extras = Collections.singletonList(new IconExtra("fishing", "Al Kharid", "Shrimp, Anchovies", 3274, 3140));
 		HoverCard card = IconCards.compose(base, 0, extras, on("fishing"));
 		assertEquals("Fishing spot", card.getTitle());
 		assertEquals("Near Al Kharid", card.getSubtitle());
 		assertEquals("Shrimp, Anchovies", rowValue(card, "Fish"));
 
 		HoverCard hunter = IconCards.compose(bare("Hunter training", null), 0,
-			Collections.singletonList(new IconExtra("hunter", "Aldarin West", "Hunting: Ruby Harvest", 1342, 2934)), on("hunter"));
+			Collections.singletonList(new IconExtra("hunter", "Aldarin West", "Ruby Harvest", 1342, 2934)), on("hunter"));
 		assertEquals("Ruby Harvest", rowValue(hunter, "Creatures"));
 		HoverCard mining = IconCards.compose(bare("Mining site", null), 0,
-			Collections.singletonList(new IconExtra("mining", "Uzer", "Mining: Clay x10", 3415, 3160)), on("mining"));
+			Collections.singletonList(new IconExtra("mining", "Uzer", "Clay x10", 3415, 3160)), on("mining"));
 		assertEquals("Clay x10", rowValue(mining, "Ore"));
 	}
 
@@ -128,9 +118,9 @@ public class IconCardsTest
 	{
 		HoverCard base = bare("Fishing spot", null);
 		List<IconExtra> extras = new ArrayList<>();
-		extras.add(new IconExtra("fishing", "Seers Village", "Fishing: Salmon", 2725, 3524));
-		extras.add(new IconExtra("fishing", "Seers Village", "Fishing: Salmon", 2714, 3531));
-		extras.add(new IconExtra("fishing", "Seers Village North", "Fishing: Trout", 2714, 3540));
+		extras.add(new IconExtra("fishing", "Seers Village", "Salmon", 2725, 3524));
+		extras.add(new IconExtra("fishing", "Seers Village", "Salmon", 2714, 3531));
+		extras.add(new IconExtra("fishing", "Seers Village North", "Trout", 2714, 3540));
 		HoverCard card = IconCards.compose(base, 0, extras, on("fishing"));
 		assertEquals(2, card.getRows().size());
 		assertEquals("Salmon", rowValue(card, "Seers Village"));
@@ -157,9 +147,7 @@ public class IconCardsTest
 		HoverCard base = bare("Bank", "Near Lletya");
 		List<IconExtra> extras = Collections.singletonList(new IconExtra(null, "Bank: Lletya", "Bank, needs Mourning's End Part I", 2352, 3162));
 		HoverCard card = IconCards.compose(base, 0, extras, NONE);
-		assertEquals("Bank: Lletya", card.getTitle());
-		assertEquals("Bank, needs Mourning's End Part I", card.getSubtitle());
-		assertFalse(card.getRows().isEmpty());
+		assertEquals("Bank, needs Mourning's End Part I", rowValue(card, "Bank: Lletya"));
 	}
 
 	@Test

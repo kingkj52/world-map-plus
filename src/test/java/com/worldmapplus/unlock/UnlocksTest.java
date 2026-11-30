@@ -25,7 +25,7 @@ import org.junit.Test;
 public class UnlocksTest
 {
 	/** The facts of a pretend player, and a count of how often they were asked for. */
-	private static final class FakeSource implements Unlocks.Source
+	private static final class FakeSource implements EnumSource
 	{
 		boolean loggedIn = true;
 		final Map<Skill, Integer> levels = new EnumMap<>(Skill.class);
@@ -94,7 +94,7 @@ public class UnlocksTest
 		assertFalse(unlocks.lacks(level));
 		assertNull(unlocks.shortfall(level));
 		assertFalse(unlocks.lacks(quest));
-		assertFalse(unlocks.finished(Quest.COOKS_ASSISTANT));
+		assertFalse(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
 		assertEquals(-1, unlocks.fact(Skill.AGILITY.ordinal()));
 		// Logged in, but the game has not yet sent its variables: still nothing is claimed.
 		unlocks.onGameStateChanged(GameState.LOGGED_IN);
@@ -147,9 +147,9 @@ public class UnlocksTest
 		source.quests.put(Quest.MONKEY_MADNESS_I, QuestState.IN_PROGRESS);
 		unlocks.want(false, true);
 		loggedInAndLooked();
-		assertTrue(unlocks.finished(Quest.COOKS_ASSISTANT));
-		assertFalse(unlocks.finished(Quest.MONKEY_MADNESS_I));
-		assertFalse("a quest this RuneLite does not have is never finished", unlocks.finished(null));
+		assertTrue(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
+		assertFalse(unlocks.finished(String.valueOf(Quest.MONKEY_MADNESS_I.getId())));
+		assertFalse("a quest this RuneLite does not have is never finished", unlocks.finished(null) && !unlocks.finished("A_QUEST_NOBODY_WROTE"));
 		assertFalse(unlocks.lacks(need(null, Collections.singletonList("Cook's Assistant"))));
 		assertFalse("under way is not held against a need", unlocks.lacks(need(null, Collections.singletonList("Monkey Madness I"))));
 		Need notStarted = need(null, Collections.singletonList("Priest in Peril"));
@@ -268,7 +268,7 @@ public class UnlocksTest
 		}
 		ticks(Unlocks.RESCAN_GAP_TICKS + Quest.values().length / Unlocks.QUESTS_PER_TICK + 2);
 		assertEquals("one more look at every quest, however many variables changed", reads + Quest.values().length, source.questReads);
-		assertTrue("the finished quest is seen", unlocks.finished(Quest.PRIEST_IN_PERIL));
+		assertTrue("the finished quest is seen", unlocks.finished(String.valueOf(Quest.PRIEST_IN_PERIL.getId())));
 	}
 
 	@Test
@@ -277,9 +277,9 @@ public class UnlocksTest
 		source.quests.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
 		unlocks.want(true, true);
 		loggedInAndLooked();
-		assertTrue(unlocks.finished(Quest.COOKS_ASSISTANT));
+		assertTrue(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
 		unlocks.onGameStateChanged(GameState.LOGIN_SCREEN);
-		assertFalse(unlocks.finished(Quest.COOKS_ASSISTANT));
+		assertFalse(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
 		assertEquals(-1, unlocks.fact(Skill.AGILITY.ordinal()));
 		source.loggedIn = false;
 		int reads = source.levelReads + source.questReads;
@@ -292,7 +292,7 @@ public class UnlocksTest
 	@Test
 	public void aSourceThatFailsLeavesTheAnswerUnknown()
 	{
-		unlocks = new Unlocks(new Unlocks.Source()
+		unlocks = new Unlocks(new EnumSource()
 		{
 			@Override
 			public boolean loggedIn()
@@ -317,7 +317,60 @@ public class UnlocksTest
 		Need need = new Needs.Ways().add(Collections.singletonList("90 Agility"), Collections.singletonList("Priest in Peril")).build();
 		assertNotNull(need);
 		assertFalse(unlocks.lacks(need));
-		assertFalse(unlocks.finished(Quest.COOKS_ASSISTANT));
+		assertFalse(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
+	}
+
+	@Test
+	public void aQuestThisRuneLiteDoesNotNameIsReadByItsIdInTheGamesQuestTable()
+	{
+		// The Graveyard (25 November 2026) is row 17328 of the game's quest table; RuneLite 1.13.8 has no Quest for it.
+		int[] state = {1};
+		int[] asked = {0};
+		unlocks = new Unlocks(new Unlocks.Source()
+		{
+			@Override
+			public boolean loggedIn()
+			{
+				return true;
+			}
+
+			@Override
+			public int realLevel(Skill skill)
+			{
+				return 1;
+			}
+
+			@Override
+			public int questState(int id)
+			{
+				asked[0]++;
+				return id == 17328 ? state[0] : id == Quest.COOKS_ASSISTANT.getId() ? 2 : 1;
+			}
+
+			@Override
+			public int[] quests()
+			{
+				return new int[] {Quest.COOKS_ASSISTANT.getId(), 17328};
+			}
+		});
+		unlocks.want(false, true);
+		loggedInAndLooked();
+		assertEquals("only the table's quests are read", 2, asked[0]);
+		// The data names a quest by its id, written as a number; data made before round 80 names it by RuneLite's name.
+		Need graveyard = new com.google.gson.Gson().fromJson("{\"any\": [[{\"k\": \"q\", \"q\": 17328, \"t\": \"The Graveyard\"}]],"
+			+ " \"starts\": \"The Graveyard\", \"quest\": 17328}", Need.class);
+		assertEquals("17328", graveyard.startsQuestId());
+		assertTrue(unlocks.lacks(graveyard));
+		assertEquals(Unlocks.QUEST_NOT_STARTED, unlocks.questProgress(graveyard));
+		assertTrue(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
+		assertTrue(unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
+		assertFalse("a quest the table does not hold is never finished", unlocks.finished("99999"));
+		state[0] = 2;
+		unlocks.variablesChanged();
+		ticks(Unlocks.RESCAN_GAP_TICKS + 2);
+		assertTrue(unlocks.finished("17328"));
+		assertFalse(unlocks.lacks(graveyard));
+		assertEquals(Unlocks.QUEST_FINISHED, unlocks.questProgress(graveyard));
 	}
 
 	@Test
@@ -328,6 +381,6 @@ public class UnlocksTest
 		loggedInAndLooked();
 		unlocks.onGameStateChanged(GameState.HOPPING);
 		unlocks.onGameStateChanged(GameState.LOGGED_IN);
-		assertTrue("still known while the game settles after a hop", unlocks.finished(Quest.COOKS_ASSISTANT));
+		assertTrue("still known while the game settles after a hop", unlocks.finished(String.valueOf(Quest.COOKS_ASSISTANT.getId())));
 	}
 }

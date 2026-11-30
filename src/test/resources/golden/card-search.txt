@@ -48,7 +48,6 @@ SHOP | Ratpit bar (Varrock) | Run by Barman, Under Varrock | 10172 | 2909.5,5090
 SHOP | Blue Moon Inn | Run by Bartender, Varrock | 0 | 3225.5,3397.5 | 0 | -
 SHOP | Jolly Boar Inn | Run by Bartender, North-east of Varrock | 0 | 3280.5,3496.5 | 0 | -
 SHOP | Dancing Donkey Inn | Run by Bartender, Varrock | 0 | 3267.5,3392.5 | 0 | -
-SHOP | Events Reward Shop | Run by Nevet, Varrock Square | 0 | 3209.5,3437.5 | 0 | -
 SHOP | Pelters' Veg Stall | Run by Tramp, Varrock | 0 | 3228.5,3411.5 | 0 | -
 SHOP | Aubury's Rune Shop. | Run by Aubury, Varrock | 0 | 3252.5,3403.5 | 0 | -
 SHOP | Fancy Clothes Store | Run by Asyff, Varrock | 0 | 3280.5,3398.5 | 0 | -
@@ -97,8 +96,8 @@ SHOP | Legends Guild General Store. | Run by Fionella, 1st floor of Legends' Gui
 SHOP | Port Phasmatys General Store | Run by Ghost shopkeeper, Port Phasmatys | 0 | 3657.5,3474.5 | 0 | -
 SHOP | Quetzacalli Gorge General Store | Run by Shopkeeper, Quetzacalli Gorge | 0 | 1516.5,3224.5 | 0 | -
 SHOP | Salvager Overlook General Store | Run by Shopkeeper (Salvager Overlook), Salvager Overlook | 0 | 1626.5,3288.5 | 0 | -
-MONSTER | Gadderanks | Burgh De Rott General store (1 spawn) | 0 | 3514.5,3241.5 | 1 | -
 NPC | Finn | Runs Miscellanian General Store | 51 | 2508.5,10258.5 | 0 | -
+NPC | Obli | Runs Obli's General Store. | 0 | 2824.5,2958.5 | 0 | -
 ? aubury
 NPC | Aubury | Runs Aubury's Rune Shop. | 0 | 3252.5,3403.5 | 0 | -
 SHOP | Aubury's Rune Shop. | Run by Aubury, Varrock | 0 | 3252.5,3403.5 | 0 | -
@@ -111,6 +110,9 @@ POINT | Bank: Auburnvale | Bank, needs Children of the Sun (4 places) | 0 | 1416
 SHOP | Auburn Pub | Run by Bartender, Auburnvale | 0 | 1392.5,3354.5 | 0 | -
 SHOP | Auburnvale General Store | Run by Shopkeeper, Auburnvale | 0 | 1378.5,3351.5 | 0 | -
 TELEPORT | Quetzal whistle: Auburnvale | uses charges | 0 | 1411.5,3361.5 | 0 | -
+TELEPORT | Perfected quetzal whistle(i): Auburnvale | no charges used | 0 | 1411.5,3361.5 | 0 | -
+TELEPORT | Trinket of fairies: Tool Lep - Auburnvale | no charges used | 0 | 1448.5,3354.5 | 0 | Children of the Sun
+TELEPORT | Trinket of fairies: Fairy Ring - AIS (Auburn Valley) | no charges used | 0 | 1429.5,3324.5 | 0 | -
 ITEM | Air rune | Sold at Aubury's Rune Shop. for 4 coins, 5000 in stock | 0 | 3252.5,3403.5 | 0 | -
 ITEM | Body rune | Sold at Aubury's Rune Shop. for 3 coins, 5000 in stock | 0 | 3252.5,3403.5 | 0 | -
 ITEM | Fire rune | Sold at Aubury's Rune Shop. for 4 coins, 5000 in stock | 0 | 3252.5,3403.5 | 0 | -
@@ -137,9 +139,6 @@ MONSTER | Boar | Auburn Valley (5 spawns) | 0 | 1507.5,3345.5 | 5 | -
 MONSTER | Stag | Auburn Valley (2 spawns) | 0 | 1513.5,3326.5 | 2 | -
 MONSTER | Guard | Auburnvale (15 spawns) | 0 | 1394.5,3344.5 | 15 | -
 NPC | Crow | Auburnvale (2 spawns) | 0 | 1374.5,3386.5 | 2 | -
-NPC | Citizen | Auburnvale (10 spawns) | 0 | 1403.5,3354.5 | 10 | -
-NPC | Tourist | Auburnvale (1 spawn) | 0 | 1402.5,3354.5 | 1 | -
-NPC | Molossus | Auburnvale (1 spawn) | 0 | 1387.5,3362.5 | 1 | -
 ? zaff
 NPC | Zaff | Runs Zaff's Superior Staffs! | 0 | 3202.5,3437.5 | 0 | -
 SHOP | Zaff's Superior Staffs! | Run by Zaff, Varrock | 0 | 3202.5,3437.5 | 0 | -
@@ -192,27 +191,27 @@ ITEM | Rake | Sold at Heskel for 6 coins | 0 | 3004.5,3374.5 | 0 | -
 ITEM | Compost | Sold at Heskel for 20 coins | 0 | 3004.5,3374.5 | 0 | -
 ITEM | Plant cure | Sold at Heskel for 40 coins | 0 | 3004.5,3374.5 | 0 | -
 ? charter ship
-TRANSPORT | Charter ship: Shipyard | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2999.5,3032.5 | 0 | -
-TRANSPORT | Charter ship: Aldarin | Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1455.5,2968.5 | 0 | -
-TRANSPORT | Charter ship: Catherby | Aldarin, Brimhaven, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2791.5,3415.5 | 0 | -
-TRANSPORT | Charter ship: Brimhaven | Aldarin, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2760.5,3238.5 | 0 | -
-TRANSPORT | Charter ship: Prifddinas | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2156.5,3331.5 | 0 | -
-TRANSPORT | Charter ship: Red Rock | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2805.5,2502.5 | 0 | -
-TRANSPORT | Charter ship: Land's End | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Roberts | 0 | 1494.5,3403.5 | 0 | -
-TRANSPORT | Charter ship: Musa Point | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2954.5,3158.5 | 0 | -
-TRANSPORT | Charter ship: Port Sarim | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Mos Le'Harmless, Port Khazard, Port Phasmatys, Port Roberts, Port Tyras | 0 | 3037.5,3191.5 | 0 | -
-TRANSPORT | Charter ship: Port Tyras | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2141.5,3123.5 | 0 | -
-TRANSPORT | Charter ship: Corsair Cove | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 2589.5,2851.5 | 0 | -
-TRANSPORT | Charter ship: Port Khazard | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Phasmatys, Port Piscarilius | 0 | 2673.5,3143.5 | 0 | -
-TRANSPORT | Charter ship: Port Roberts | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1870.5,3312.5 | 0 | -
-TRANSPORT | Charter ship: Sunset Coast | Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1513.5,2970.5 | 0 | -
-TRANSPORT | Charter ship: Deepfin Point | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 1943.5,2753.5 | 0 | -
-TRANSPORT | Charter ship: Port Phasmatys | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Musa Point, Port Khazard, Port Piscarilius, Port Roberts, Port Sarim | 0 | 3702.5,3503.5 | 0 | -
-TRANSPORT | Charter ship: Mos Le'Harmless | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Musa Point, Port Khazard, Port Piscarilius, Port Roberts, Port Sarim | 0 | 3669.5,2931.5 | 0 | -
-TRANSPORT | Charter ship: The Pandemonium | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 3061.5,2999.5 | 0 | -
-TRANSPORT | Charter ship: Port Piscarilius | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Roberts | 0 | 1808.5,3679.5 | 0 | -
-TRANSPORT | Charter ship: The Summer Shore | Aldarin, Brimhaven, Catherby, Civitas illa Fortis, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius | 0 | 3155.5,2415.5 | 0 | -
-TRANSPORT | Charter ship: Civitas illa Fortis | Aldarin, Brimhaven, Catherby, Corsair Cove, Deepfin Point, Shipyard, Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, Port Piscarilius, Port Roberts | 0 | 1743.5,3136.5 | 0 | -
+TRANSPORT | Charter ship: Shipyard | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2999.5,3032.5 | 0 | -
+TRANSPORT | Charter ship: Aldarin | Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1455.5,2968.5 | 0 | -
+TRANSPORT | Charter ship: Catherby | E: Aldarin, Brimhaven, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2791.5,3415.5 | 0 | -
+TRANSPORT | Charter ship: Brimhaven | E: Aldarin, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 2760.5,3238.5 | 0 | -
+TRANSPORT | Charter ship: Prifddinas | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2156.5,3331.5 | 0 | -
+TRANSPORT | Charter ship: Red Rock | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2805.5,2502.5 | 0 | -
+TRANSPORT | Charter ship: Land's End | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, N: Port Roberts | 0 | 1494.5,3403.5 | 0 | -
+TRANSPORT | Charter ship: Musa Point | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 2954.5,3158.5 | 0 | -
+TRANSPORT | Charter ship: Port Sarim | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, Mos Le'Harmless, Port Khazard, Port Phasmatys, N: Port Roberts | 0 | 3037.5,3191.5 | 0 | -
+TRANSPORT | Charter ship: Port Tyras | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 2141.5,3123.5 | 0 | -
+TRANSPORT | Charter ship: Corsair Cove | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 2589.5,2851.5 | 0 | -
+TRANSPORT | Charter ship: Port Khazard | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Phasmatys, B: Port Piscarilius | 0 | 2673.5,3143.5 | 0 | -
+TRANSPORT | Charter ship: Port Roberts | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 1870.5,3312.5 | 0 | -
+TRANSPORT | Charter ship: Sunset Coast | Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1513.5,2970.5 | 0 | -
+TRANSPORT | Charter ship: Deepfin Point | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1943.5,2753.5 | 0 | -
+TRANSPORT | Charter ship: Port Phasmatys | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Musa Point, Port Khazard, B: Port Piscarilius, N: Port Roberts | 0 | 3702.5,3503.5 | 0 | -
+TRANSPORT | Charter ship: Mos Le'Harmless | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Musa Point, Port Khazard, B: Port Piscarilius, N: Port Roberts | 0 | 3669.5,2931.5 | 0 | -
+TRANSPORT | Charter ship: The Pandemonium | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 3061.5,2999.5 | 0 | -
+TRANSPORT | Charter ship: Port Piscarilius | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, N: Port Roberts | 0 | 1808.5,3679.5 | 0 | -
+TRANSPORT | Charter ship: The Summer Shore | E: Aldarin, Brimhaven, Catherby, D: Civitas illa Fortis, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys | 0 | 3186.5,2367.5 | 0 | -
+TRANSPORT | Charter ship: Civitas illa Fortis | E: Aldarin, Brimhaven, Catherby, Corsair Cove, M: Deepfin Point, Shipyard, C: Land's End, Mos Le'Harmless, Musa Point, Port Khazard, Port Phasmatys, B: Port Piscarilius | 0 | 1743.5,3136.5 | 0 | -
 ? fairy ring
 TRANSPORT | Fairy ring | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 10061 | 2327.5,4428.5 | 0 | Fairytale II - Cure a Queen (started)
 TRANSPORT | Fairy ring | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 10045 | 2736.5,5220.5 | 0 | Fairytale II - Cure a Queen (started)
@@ -270,7 +269,20 @@ TRANSPORT | Spirit tree: Laguna Aurorae | Tree Gnome Village, Gnome Stronghold, 
 TRANSPORT | Spirit tree: Gnome Stronghold | Tree Gnome Village, Battlefield of Khazard, Grand Exchange, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste, Laguna Aurorae | 0 | 2459.5,3446.5 | 0 | The Grand Tree, Tree Gnome Village
 TRANSPORT | Spirit tree: Tree Gnome Village | Gnome Stronghold, Battlefield of Khazard, Grand Exchange, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste, Laguna Aurorae | 0 | 2538.5,3166.5 | 0 | Tree Gnome Village
 TRANSPORT | Spirit tree: Battlefield of Khazard | Tree Gnome Village, Gnome Stronghold, Grand Exchange, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste, Laguna Aurorae | 0 | 2576.5,3262.5 | 0 | Tree Gnome Village
-ITEM | Raging echoes spirit tree scroll | Sold at Leagues Reward Shop for 6,000 league points | 0 | 3226.5,3215.5 | 0 | -
+TELEPORT | Trinket of fairies: Spirit Tree - Prifddinas | no charges used | 29 | 3274.5,6123.5 | 0 | Tree Gnome Village, Song of the Elves
+TELEPORT | Trinket of fairies: Spirit Tree - Feldip Hills | no charges used | 0 | 2488.5,2850.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Poison Waste | no charges used | 0 | 2339.5,3109.5 | 0 | The Path of Glouphrie
+TELEPORT | Trinket of fairies: Spirit Tree - Grand Exchange | no charges used | 0 | 3185.5,3508.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Laguna Aurorae | no charges used | 0 | 1202.5,2785.5 | 0 | Pandemonium
+TELEPORT | Trinket of fairies: Spirit Tree - Gnome Stronghold | no charges used | 0 | 2461.5,3444.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Hosidius (planted) | no charges used | 0 | 1693.5,3540.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Tree Gnome Village | no charges used | 0 | 2542.5,3170.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Brimhaven (planted) | no charges used | 0 | 2800.5,3203.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Etceteria (planted) | no charges used | 0 | 2613.5,3855.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Port Sarim (planted) | no charges used | 0 | 3058.5,3257.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Battlefield of Khazard | no charges used | 0 | 2555.5,3259.5 | 0 | Tree Gnome Village
+TELEPORT | Trinket of fairies: Spirit Tree - Farming Guild (planted) | no charges used | 0 | 1251.5,3750.5 | 0 | Tree Gnome Village
+ITEM | Raging echoes spirit tree scroll | Sold at Leagues Reward Shop for 6,000 league points | 0 | 3155.5,3512.5 | 0 | -
 ITEM | Bucket of water | Free to take. Brimhaven - south-west of the spirit tree patch (1 spawn) | 0 | 2790.5,3199.5 | 1 | -
 ? gnome glider
 TRANSPORT | Gnome glider: Gandius (Karamja) | Ta Quir Priw (Gnome Stronghold), Kar-Hewo (Al-Kharid), Sindarpos (White Wolf Mountain), Lemantolly Undri (Feldip Hills), Ookookolly Undri (Ape Atoll) | 0 | 2971.5,2974.5 | 0 | The Grand Tree
@@ -279,6 +291,7 @@ TRANSPORT | Gnome glider: Ookookolly Undri (Ape Atoll) | Ta Quir Priw (Gnome Str
 TRANSPORT | Gnome glider: Lemantolly Undri (Feldip Hills) | Ta Quir Priw (Gnome Stronghold), Gandius (Karamja), Kar-Hewo (Al-Kharid), Sindarpos (White Wolf Mountain), Ookookolly Undri (Ape Atoll) | 0 | 2540.5,2969.5 | 0 | The Grand Tree, One Small Favour
 TRANSPORT | Gnome glider: Sindarpos (White Wolf Mountain) | Ta Quir Priw (Gnome Stronghold), Gandius (Karamja), Kar-Hewo (Al-Kharid), Lemantolly Undri (Feldip Hills), Ookookolly Undri (Ape Atoll) | 0 | 2845.5,3501.5 | 0 | The Grand Tree
 TRANSPORT | Gnome glider: Ta Quir Priw (Gnome Stronghold) | Gandius (Karamja), Kar-Hewo (Al-Kharid), Sindarpos (White Wolf Mountain), Lemantolly Undri (Feldip Hills), Ookookolly Undri (Ape Atoll) | 0 | 2460.5,3502.5 | 0 | The Grand Tree
+TELEPORT | Trinket of fairies: Fairy Ring - DKP (Gnome Glider) | no charges used | 0 | 2900.5,3111.5 | 0 | -
 TRANSPORT | Hang glider: Crash Island | Gnomeball Field | 0 | 2896.5,2727.5 | 0 | -
 ITEM | Death rune | Free to take. Feldip Hills - west of the gnome glider (1 spawn) | 0 | 2500.5,2967.5 | 1 | -
 ITEM | Premade blurb' sp. | Free to take. Karamja - gnome glider station (1 spawn) | 0 | 2972.5,2972.5 | 1 | -
@@ -322,6 +335,10 @@ TELEPORT | Ardougne cloak: Kandarin Monastery | no charges used | 0 | 2606.5,322
 TELEPORT | West Ardougne tablet | uses charges | 0 | 2500.5,3291.5 | 0 | Biohazard
 TELEPORT | West Ardougne Teleport | Arceuus spellbook, 61 Magic | 0 | 2500.5,3291.5 | 0 | 61 Magic, Biohazard
 TELEPORT | Rat Pits Minigame Teleport: 1. Ardougne | minigame teleport | 0 | 2561.5,3319.5 | 0 | Ratcatchers
+TELEPORT | Trinket of fairies: Tool Lep - Ardougne Monastery | no charges used | 0 | 2619.5,3221.5 | 0 | -
+TELEPORT | Trinket of fairies: Tool Lep - North of Ardougne | no charges used | 0 | 2671.5,3368.5 | 0 | -
+TELEPORT | Trinket of fairies: Fairy Ring - BIS (Ardougne Zoo unicorns) | no charges used | 0 | 2635.5,3266.5 | 0 | -
+TELEPORT | Trinket of fairies: Fairy Ring - AIR (South-east of Ardougne) | no charges used | 0 | 2700.5,3247.5 | 0 | -
 ? teleport to house
 TELEPORT | Teleport to House | 40 Magic | 0 | 2954.5,3224.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 2894.5,3465.5 | 0 | 40 Magic
@@ -329,41 +346,40 @@ TELEPORT | Teleport to House | 40 Magic | 0 | 3340.5,3004.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 2670.5,3632.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 2758.5,3178.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 2544.5,3095.5 | 0 | 40 Magic
-TELEPORT | Teleport to House | 40 Magic | 29 | 3239.5,6076.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 1744.5,3517.5 | 0 | 40 Magic
+TELEPORT | Teleport to House | 40 Magic | 29 | 3239.5,6076.5 | 0 | 40 Magic
 TELEPORT | Teleport to House | 40 Magic | 0 | 1422.5,2966.5 | 0 | 40 Magic
-TELEPORT | Teleport to House tablet | uses charges | 0 | 2954.5,3224.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 2894.5,3465.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 3340.5,3004.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 2670.5,3632.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 2758.5,3178.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 2544.5,3095.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 29 | 3239.5,6076.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 1744.5,3517.5 | 0 | -
-TELEPORT | Teleport to House tablet | uses charges | 0 | 1422.5,2966.5 | 0 | -
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 2954.5,3224.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 2894.5,3465.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 3340.5,3004.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 2670.5,3632.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 2758.5,3178.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 2544.5,3095.5 | 0 | 40 Magic
-TELEPORT | Teleport to House (Outside) | 40 Magic | 29 | 3239.5,6076.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 1744.5,3517.5 | 0 | 40 Magic
+TELEPORT | Teleport to House (Outside) | 40 Magic | 29 | 3239.5,6076.5 | 0 | 40 Magic
 TELEPORT | Teleport to House (Outside) | 40 Magic | 0 | 1422.5,2966.5 | 0 | 40 Magic
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 2954.5,3224.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 2894.5,3465.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 3340.5,3004.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 2670.5,3632.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 2758.5,3178.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 2544.5,3095.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 29 | 3239.5,6076.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 1744.5,3517.5 | 0 | -
-TELEPORT | Teleport to House tablet (Outside) | uses charges | 0 | 1422.5,2966.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 2954.5,3224.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 2894.5,3465.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 3340.5,3004.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 2670.5,3632.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 2758.5,3178.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 2544.5,3095.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 1744.5,3517.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 29 | 3239.5,6076.5 | 0 | -
+TELEPORT | Teleport to House tablet: Outside the house | uses charges | 0 | 1422.5,2966.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 2954.5,3224.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 2894.5,3465.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 3340.5,3004.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 2670.5,3632.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 2758.5,3178.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 2544.5,3095.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 1744.5,3517.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 29 | 3239.5,6076.5 | 0 | -
+TELEPORT | Teleport to House tablet (Outside): Outside the house | uses charges | 0 | 1422.5,2966.5 | 0 | -
 ? games necklace
 TELEPORT | Games necklace: Burthorpe | uses charges | 0 | 2898.5,3554.5 | 0 | -
 TELEPORT | Games necklace: Wintertodt | uses charges | 0 | 1631.5,3940.5 | 0 | -
 TELEPORT | Games necklace: Barbarian Outpost | uses charges | 0 | 2520.5,3571.5 | 0 | -
-TELEPORT | Games necklace: Corporeal Beast (2nd floor) | uses charges | 10031 | 2965.5,4254.5 | 0 | -
 TELEPORT | Games necklace: Tears of Guthix (2nd floor) | uses charges | 12 | 3245.5,9500.5 | 0 | -
 ? ring of dueling
 TELEPORT | Ring of dueling: Castle Wars | uses charges | 0 | 2441.5,3091.5 | 0 | -
@@ -424,7 +440,7 @@ MONSTER | Flight Kilisa | God Wars Dungeon (Armadyl boss room) (1 spawn) | 7 | 2
 MONSTER | Zakl'n Gritch | God Wars Dungeon (Zamorak boss room) (1 spawn) | 7 | 2919.5,5327.5 | 1 | -
 MONSTER | Spiritual mage | God Wars Dungeon (40 spawns) | 7 | 2887.5,5311.5 | 40 | -
 ? dungeon
-KIND | Dungeons | Every dungeon: 299 places in 189 towns, marked on the map, nearest first | 0 | 3319.5,3122.5 | 1 | -
+KIND | Dungeons | Every dungeon: 300 places in 190 towns, marked on the map, nearest first | 0 | 3319.5,3122.5 | 1 | -
 PLACE | Dungeon rats | Area name | 2 | 2583.5,9659.5 | 0 | -
 MONSTER | Dungeon rat | Clock Tower Dungeon (11 spawns) | 2 | 2587.5,9656.5 | 11 | -
 MONSTER | Dungeon rat | Goblin Cave (5 spawns) | 2 | 2588.5,9806.5 | 5 | -
@@ -543,12 +559,16 @@ DOORWAY | Zanaris | Leads to Zanaris | 0 | 3203.5,3169.5 | 0 | -
 ? agility shortcut
 KIND | Agility shortcuts | Every agility shortcut: 225 places in 152 towns, marked on the map, nearest first | 0 | 3258.5,3179.5 | 2 | -
 TRANSPORT | Agility shortcuts | Crumbling wall, Rocks | 0 | 2545.5,3032.5 | 0 | 71 Agility, Watchtower / 71 Agility, Watchtower
-TRANSPORT | Agility shortcuts | Wall, Wall | 0 | 2552.5,3072.5 | 0 | 4 Agility / 39 Agility, 21 Ranged, 38 Strength
+TRANSPORT | Agility shortcuts | Wall, Wall, Rough wall | 0 | 2552.5,3072.5 | 0 | 4 Agility / 39 Agility, 21 Ranged, 38 Strength / 69 Agility
 TRANSPORT | Agility shortcuts | Castle wall, Hole | 0 | 2574.5,3109.5 | 0 | 16 Agility / 16 Agility
-TRANSPORT | Agility shortcuts | Rocks, Door, Rope, Stepping stone | 0 | 2447.5,3155.5 | 0 | 23 Agility, 24 Ranged, 28 Strength / 23 Agility, 28 Strength, 24 Ranged, Observatory Quest / 23 Agility, 28 Strength, 24 Ranged, Observatory Quest / 47 Agility
+TRANSPORT | Agility shortcuts | Strong Tree, Strong Tree | 0 | 2874.5,3128.5 | 0 | 53 Agility, 42 Ranged, 21 Strength / 78 Agility
+TRANSPORT | Agility shortcuts | Strong Tree, Shore | 0 | 2873.5,3143.5 | 0 | 53 Agility, 42 Ranged, 21 Strength / 78 Agility
+TRANSPORT | Agility shortcuts | Rocks, Door, Rope | 0 | 2447.5,3155.5 | 0 | 23 Agility, 24 Ranged, 28 Strength / 23 Agility, 28 Strength, 24 Ranged, Observatory Quest / 23 Agility, 28 Strength, 24 Ranged, Observatory Quest
 TRANSPORT | Agility shortcuts | Zip line, Broken wall, Big window | 0 | 3293.5,3158.5 | 0 | 20 Agility / 70 Agility / 70 Agility
-TRANSPORT | Agility shortcuts | Rocks, Inconspicuous rocks (master) | 0 | 3563.5,3380.5 | 0 | 69 Agility / 69 Agility
-TRANSPORT | Agility shortcuts | Wall, Wall | 0 | 3031.5,3391.5 | 0 | 4 Agility / 11 Agility, 19 Ranged, 37 Strength
+TRANSPORT | Agility shortcuts | Broken Raft, Broken Raft | 0 | 3245.5,3179.5 | 0 | 8 Agility, 37 Ranged, 19 Strength / 48 Agility
+TRANSPORT | Agility shortcuts | Rocks, Inconspicuous rocks (master) | 0 | 3563.5,3380.5 | 0 | 86 Agility / 86 Agility
+TRANSPORT | Agility shortcuts | Wall, Wall, Rough wall | 0 | 3031.5,3391.5 | 0 | 4 Agility / 11 Agility, 19 Ranged, 37 Strength / 52 Agility
+TRANSPORT | Agility shortcuts | Rocks, Rocks | 0 | 2868.5,3429.5 | 0 | 32 Agility, 35 Ranged, 35 Strength / 68 Agility
 TRANSPORT | Agility shortcuts | Ornate railing, Rocks, Ornate railing | 0 | 3422.5,3476.5 | 0 | 65 Agility / 65 Agility / 65 Agility
 TRANSPORT | Agility shortcuts | Ivy, Broken window | 0 | 3419.5,3534.5 | 0 | 81 Agility / 81 Agility
 TRANSPORT | Agility shortcuts | Rocks, Rocks | 0 | 2917.5,3672.5 | 0 | 64 Agility / 64 Agility
@@ -560,13 +580,10 @@ POINT | Bank: Nardah | Bank (2 places) | 0 | 3427.5,2889.5 | 2 | -
 POINT | Bank: Aldarin | Bank, needs Children of the Sun | 0 | 1400.5,2927.5 | 1 | -
 POINT | Bank: Arceuus | Bank (8 places) | 0 | 1624.5,3741.5 | 8 | -
 POINT | Bank: Canifis | Bank, needs Priest in Peril (2 places) | 0 | 3512.5,3478.5 | 2 | -
-POINT | Bank: Falador | Bank (3 places) | 0 | 3011.5,3354.5 | 3 | -
 POINT | Bank: Jatizso | Bank, needs The Fremennik Isles | 0 | 2416.5,3799.5 | 1 | -
 POINT | Bank: Ourania | Bank | 16 | 3013.5,5625.5 | 1 | -
-POINT | Bank: Varrock | Bank (6 places) | 0 | 3251.5,3420.5 | 6 | -
 POINT | Bank: Yanille | Bank | 0 | 2613.5,3093.5 | 1 | -
 POINT | Bank: Zanaris | Bank, needs Lost City (3 places) | 28 | 2381.5,4456.5 | 3 | -
-POINT | Bank: Ardougne | Bank (3 places) | 0 | 2655.5,3280.5 | 3 | -
 POINT | Bank: Catherby | Bank (2 places) | 0 | 2807.5,3442.5 | 2 | -
 POINT | Bank: Hosidius | Bank | 0 | 1746.5,3600.5 | 1 | -
 POINT | Bank: Mistrock | Bank, needs Children of the Sun | 0 | 1381.5,2865.5 | 1 | -
@@ -595,6 +612,9 @@ POINT | Bank: Castle Wars | Bank | 0 | 2444.5,3082.5 | 1 | -
 POINT | Bank: Great Conch | Bank, needs Troubled Tortugans | 0 | 3180.5,2419.5 | 1 | -
 POINT | Bank: Rogues' Den | Bank | 10137 | 3040.5,4969.5 | 1 | -
 POINT | Bank: Tarn's Lair | Bank, needs Haunted Mine | 24 | 3193.5,4571.5 | 1 | -
+POINT | Bank: Ver Sinhaza | Bank, needs Priest in Peril (3 places) | 0 | 3649.5,3208.5 | 3 | -
+POINT | Bank: Cooks' Guild | Bank (2 places) | 0 | 3147.5,3450.5 | 2 | -
+POINT | Bank: Corsair Cove | Bank, needs The Corsair Curse | 0 | 2568.5,2866.5 | 1 | -
 ? fishing spot
 KIND | Fishing spots | Every fishing spot: 239 places in 126 towns, marked on the map, nearest first | 0 | 2269.5,3253.5 | 1 | -
 NPC | Fishing spot | 21 spawns | 0 | 3494.5,3178.5 | 21 | -
@@ -637,7 +657,7 @@ NPC | Rod Fishing spot | 7 spawns | 42 | 3360.5,9567.5 | 7 | -
 NPC | Rod Fishing spot | 6 spawns | 0 | 2527.5,3412.5 | 6 | -
 NPC | Rod Fishing spot | 5 spawns | 0 | 2274.5,3248.5 | 5 | -
 ? rare trees
-KIND | Rare trees | Every rare trees: 198 places in 110 towns, marked on the map, nearest first | 0 | 1412.5,2992.5 | 1 | -
+KIND | Rare trees | Every rare trees: 199 places in 110 towns, marked on the map, nearest first | 0 | 1412.5,2992.5 | 1 | -
 KIND | Rare trees in Tree Gnome Stronghold | 2 rare trees | 0 | 2432.5,3411.5 | 2 | -
 KIND | Rare trees near Tree Gnome Stronghold | 2 rare trees | 0 | 2371.5,3427.5 | 2 | -
 ? yew tree
@@ -722,7 +742,7 @@ KIND | Furnaces | Every furnace: 47 places in 44 towns, marked on the map, neare
 PLACE | Blast Furnace | Map | 10022 | 1952.0,4960.0 | 0 | -
 PLACE | Blast Furnace | Area name | 10 | 2930.5,10194.5 | 0 | -
 POINT | Bank: Blast Furnace | Bank, needs The Giant Dwarf | 18 | 1948.5,4957.5 | 1 | -
-TELEPORT | Blast Furnace Minigame Teleport | minigame teleport | 10 | 2934.5,10184.5 | 0 | The Giant Dwarf
+TELEPORT | Blast Furnace Minigame Teleport | minigame teleport | 10 | 2934.5,10184.5 | 0 | -
 ITEM | Cannon furnace | Sold at Multicannon parts for sale for 200,625 coins, 5 in stock | 0 | 3011.5,3452.5 | 0 | -
 SHOP | Ore seller. | Run by Ordan, Blast Furnace in Keldagrim | 18 | 1936.5,4966.5 | 0 | -
 SHOP | Armour store. | Run by Jorzik, Blast Furnace in Keldagrim | 18 | 1939.5,4968.5 | 0 | -
@@ -756,13 +776,14 @@ POINT | Ardougne | Mooring, Sailing level 28 | 0 | 2671.5,3265.5 | 1 | 28 Sailin
 POINT | Ranging Guild | Minigame | 0 | 2671.5,3419.5 | 1 | 40 Ranged
 POINT | Fishing Trawler | Minigame | 0 | 2664.5,3164.5 | 1 | -
 POINT | Bank: Port Khazard | Bank | 0 | 2661.5,3161.5 | 1 | -
-POINT | Bank: Ardougne | Bank (3 places) | 0 | 2655.5,3280.5 | 3 | -
+POINT | Bank: Ardougne South | Bank (2 places) | 0 | 2655.5,3280.5 | 2 | -
 POINT | Port Khazard | Mining: Copper x2, Tin x2, Mithril x2 | 0 | 2651.5,3172.5 | 1 | -
 POINT | Feldip Hills East | Mining: Rock x3 | 0 | 2638.5,2996.5 | 1 | -
 POINT | Mahogany Homes | Minigame (4 places) | 0 | 2634.5,3295.5 | 4 | -
 POINT | Fight Arena | Mining: Clay x4, Copper x2, Tin x7, Iron x9, Coal x1, Mithril x2 | 0 | 2630.5,3142.5 | 1 | -
 POINT | Fishing Contest | Fishing: Quest Fishing Contest (4 places) | 0 | 2626.5,3415.5 | 4 | -
 POINT | Altar: East Ardougne | Altar for praying | 0 | 2617.5,3309.5 | 1 | -
+POINT | Bank: Ardougne North | Bank | 0 | 2616.5,3331.5 | 1 | -
 POINT | Bank: Yanille | Bank | 0 | 2613.5,3093.5 | 1 | -
 POINT | Fishing Guild Platform | Fishing: Minnow (2 places) | 0 | 2609.5,3444.5 | 2 | -
 POINT | Nightmare Zone | Minigame | 0 | 2606.5,3115.5 | 1 | -
@@ -771,7 +792,6 @@ POINT | Altar: Ardougne Monastery | Altar for praying (2 places) | 0 | 2604.5,32
 POINT | Ardougne South East | Mining: Iron x6, Coal x4 | 0 | 2599.5,3232.5 | 1 | -
 POINT | Bank: Fishing Guild | Bank | 0 | 2583.5,3420.5 | 1 | -
 POINT | Coal Trucks | Mining: Coal x18 | 0 | 2580.5,3484.5 | 1 | -
-POINT | Corsair Cove | Mooring, Sailing level 40 | 0 | 2579.5,2843.5 | 1 | 40 Sailing
 ? rooftop
 POINT | Canifis Rooftop Course | Agility course | 0 | 3506.5,3490.5 | 1 | 40 Agility
 POINT | Falador Rooftop Course | Agility course | 0 | 3035.5,3342.5 | 1 | 50 Agility
@@ -788,7 +808,7 @@ PLACE | Barbarian Assault | Map | 10019 | 1888.0,5440.0 | 0 | -
 PLACE | Barbarian Assault | Area name | 0 | 2525.5,3581.5 | 0 | -
 POINT | Barbarian Assault | Minigame | 0 | 2531.5,3569.5 | 1 | -
 PLACE | Barbarian Assault lobby | Map | 10020 | 2592.0,5280.0 | 0 | -
-TELEPORT | Barbarian Assault Minigame Teleport | minigame teleport | 0 | 2531.5,3569.5 | 0 | -
+TELEPORT | Barbarian Assault Minigame Teleport | minigame teleport | 0 | 2531.5,3577.5 | 0 | -
 MONSTER | Penance Healer | Barbarian Assault (1 spawn) | 10019 | 1892.5,5486.5 | 1 | -
 MONSTER | Penance Ranger | Barbarian Assault (1 spawn) | 10019 | 1874.5,5485.5 | 1 | -
 MONSTER | Penance Runner | Barbarian Assault (1 spawn) | 10019 | 1898.5,5485.5 | 1 | -
@@ -825,6 +845,7 @@ POINT | Bank: Myths' Guild | Bank, needs Dragon Slayer II | 0 | 2462.5,2849.5 | 
 ? type:quest region:misthalin
 QUEST | Romeo & Juliet | Quest start | 0 | 3210.5,3423.5 | 0 | -
 QUEST | Demon Slayer | Quest start | 0 | 3204.5,3424.5 | 0 | -
+QUEST | Children of the Sun | Quest start | 0 | 3225.5,3426.5 | 0 | -
 QUEST | Shield of Arrav | Quest start | 0 | 3208.5,3392.5 | 0 | -
 QUEST | Priest in Peril | Quest start | 0 | 3219.5,3473.5 | 0 | -
 QUEST | Daddy's Home | Quest start | 0 | 3240.5,3474.5 | 0 | -
@@ -833,35 +854,35 @@ QUEST | Garden of Tranquillity | Quest start | 0 | 3227.5,3477.5 | 0 | -
 QUEST | Gertrude's Cat | Quest start | 0 | 3150.5,3411.5 | 0 | -
 QUEST | Family Crest | Quest start | 0 | 3278.5,3404.5 | 0 | -
 QUEST | Dragon Slayer I | Quest start | 0 | 3190.5,3362.5 | 0 | -
+QUEST | Family Pest | Quest start | 0 | 3280.5,3404.5 | 0 | -
 QUEST | Defender of Varrock | Quest start | 0 | 3280.5,3496.5 | 0 | -
 QUEST | A Soul's Bane | Quest start | 0 | 3307.5,3454.5 | 0 | -
 QUEST | What Lies Below | Quest start | 0 | 3265.5,3333.5 | 0 | -
+QUEST | The Birds and the Wasps | Quest start | 0 | 3313.5,3376.5 | 0 | -
 QUEST | Ernest the Chicken | Quest start | 0 | 3109.5,3330.5 | 0 | -
 QUEST | Animal Magnetism | Quest start | 0 | 3094.5,3360.5 | 0 | -
 QUEST | Rag and Bone Man I | Quest start | 0 | 3359.5,3504.5 | 0 | -
+QUEST | Rag and Bone Man III | Quest start | 0 | 3360.5,3506.5 | 0 | -
 QUEST | Rag and Bone Man II | Quest start | 0 | 3361.5,3507.5 | 0 | -
 QUEST | The Dig Site | Quest start | 0 | 3363.5,3341.5 | 0 | -
 QUEST | Elemental Workshop II | Quest start | 0 | 3364.5,3335.5 | 0 | -
+QUEST | The Ides of Milk | Quest start | 0 | 3173.5,3275.5 | 0 | -
 QUEST | Sheep Shearer | Quest start | 0 | 3187.5,3272.5 | 0 | -
 QUEST | Vampyre Slayer | Quest start | 0 | 3096.5,3266.5 | 0 | -
 QUEST | Fairytale I - Growing Pains | Quest start | 0 | 3075.5,3259.5 | 0 | -
 QUEST | Fairytale II - Cure a Queen | Quest start | 0 | 3078.5,3258.5 | 0 | -
 QUEST | A Porcine of Interest | Quest start | 0 | 3085.5,3251.5 | 0 | -
 QUEST | X Marks the Spot | Quest start | 0 | 3226.5,3242.5 | 0 | -
+QUEST | Mudfoot's Big Adventure | Quest start | 0 | 3218.5,3238.5 | 0 | -
+QUEST | Temple of the Eye | Quest start | 0 | 3285.5,3233.5 | 0 | -
+QUEST | Recipe for Disaster/Freeing Skrach Uglogwee | Quest start | 0 | 3208.5,3225.5 | 0 | -
 QUEST | Rune Mysteries | Quest start | 0 | 3211.5,3224.5 | 0 | -
 QUEST | The Lost Tribe | Quest start | 0 | 3210.5,3220.5 | 0 | -
+QUEST | Recipe for Disaster/Freeing the Lumbridge Guide | Quest start | 0 | 3238.5,3220.5 | 0 | -
 QUEST | Cook's Assistant | Quest start | 0 | 3209.5,3215.5 | 0 | -
+QUEST | Recipe for Disaster/Another Cook's Quest | Quest start | 0 | 3207.5,3214.5 | 0 | -
 QUEST | Recipe for Disaster | Quest start | 0 | 3206.5,3213.5 | 0 | -
 QUEST | The Feud | Quest start | 0 | 3301.5,3211.5 | 0 | -
-QUEST | The Restless Ghost | Quest start | 0 | 3240.5,3210.5 | 0 | -
-QUEST | Lost City | Quest start | 0 | 3149.5,3205.5 | 0 | -
-QUEST | Imp Catcher | Quest start | 0 | 3102.5,3164.5 | 0 | -
-QUEST | Prince Ali Rescue | Quest start | 0 | 3301.5,3163.5 | 0 | -
-QUEST | Shadow of the Storm | Quest start | 0 | 3270.5,3159.5 | 0 | -
-QUEST | Misthalin Mystery | Quest start | 0 | 3235.5,3155.5 | 0 | -
-QUEST | Ratcatchers | Quest start | 12 | 3243.5,9867.5 | 0 | -
-QUEST | Tears of Guthix | Quest start | 12 | 3251.5,9517.5 | 0 | -
-QUEST | Death to the Dorgeshuun | Quest start | 12 | 3316.5,9613.5 | 0 | -
 ? obelisk
 PLACE | Fire Obelisk | Area name | 20 | 2812.5,9836.5 | 0 | -
 PLACE | Soul Obelisk | Area name | 0 | 2207.5,2915.5 | 0 | -
@@ -888,10 +909,10 @@ TRANSPORT | Magic mushtree: Verdant Valley | House on the Hill, Sticky Swamp, Mu
 TRANSPORT | Magic mushtree: Mushroom Meadow | House on the Hill, Verdant Valley, Sticky Swamp | 0 | 3674.5,3871.5 | 0 | Bone Voyage
 TRANSPORT | Magic mushtree: House on the Hill | Verdant Valley, Sticky Swamp, Mushroom Meadow | 0 | 3762.5,3879.5 | 0 | Bone Voyage
 ? minecart
-TRANSPORT | Minecart | Grand Exchange (surface), Cart conductor (Dwarven Mine), Cart conductor (White Wolf Mountain) | 10 | 2908.5,10170.5 | 0 | The Giant Dwarf / The Giant Dwarf / The Giant Dwarf / The Giant Dwarf / The Giant Dwarf, Fishing Contest / The Giant Dwarf, Fishing Contest
+TRANSPORT | Minecart | Grand Exchange (surface), Cart conductor (Dwarven Mine), Cart conductor (White Wolf Mountain) | 10 | 2908.5,10170.5 | 0 | The Giant Dwarf / The Giant Dwarf / The Giant Dwarf / The Giant Dwarf / Fishing Contest, The Giant Dwarf / Fishing Contest, The Giant Dwarf
 TRANSPORT | Minecart: Keldagrim, Ice Mountain | Keldagrim | 6 | 2995.5,9836.5 | 0 | The Giant Dwarf / The Giant Dwarf
 TRANSPORT | Minecart: Keldagrim, Grand Exchange | Keldagrim | 0 | 3139.5,3504.5 | 0 | The Giant Dwarf / The Giant Dwarf / The Giant Dwarf / The Giant Dwarf
-TRANSPORT | Minecart: Keldagrim, White Wolf Mountain | Keldagrim | 20 | 2874.5,9870.5 | 0 | The Giant Dwarf, Fishing Contest / The Giant Dwarf, Fishing Contest
+TRANSPORT | Minecart: Keldagrim, White Wolf Mountain | Keldagrim | 20 | 2874.5,9870.5 | 0 | Fishing Contest, The Giant Dwarf / Fishing Contest, The Giant Dwarf
 ITEM | Minecart ticket (Ice Mountain to Keldagrim) | Sold at Cart conductor (Dwarven Mine) for 150 coins | 6 | 2996.5,9837.5 | 0 | -
 ITEM | Minecart ticket (Ice Mountain to Keldagrim) | Sold at Cart conductor (Dwarven Mine) for 75 coins | 6 | 2996.5,9837.5 | 0 | -
 ITEM | Minecart ticket (Keldagrim to Ice Mountain) | Sold at Cart conductor for 150 coins | 10 | 2921.5,10182.5 | 0 | -
@@ -930,8 +951,9 @@ TELEPORT | Enchanted lyre: Rellekka | uses charges | 0 | 2664.5,3643.5 | 0 | -
 TELEPORT | Construction cape: Rellekka | 99 Construction, no charges used | 0 | 2670.5,3632.5 | 0 | 99 Construction
 TELEPORT | Enchanted lyre (i): Rellekka | no charges used | 0 | 2664.5,3643.5 | 0 | -
 TELEPORT | Max cape: POH Portals: Rellekka | Max Total, no charges used | 0 | 2670.5,3632.5 | 0 | Every skill at 99
+TELEPORT | Trinket of fairies: Fairy Ring - AJR (Slayer cave SE of Rellekka) | no charges used | 0 | 2780.5,3613.5 | 0 | -
 TRANSPORT | Portal: Rellekka | Home Portal | 0 | 2670.5,3631.5 | 0 | -
-TRANSPORT | Boat: Rellekka, Weiss | Tile 2706, 3735 | 0 | 2847.5,3967.5 | 0 | Making Friends with My Arm / Making Friends with My Arm / Making Friends with My Arm
+TRANSPORT | Boat: Rellekka, Weiss | Tile 2706, 3735 | 0 | 2847.5,3967.5 | 0 | Making Friends with My Arm / Making Friends with My Arm
 TRANSPORT | Boat: Rellekka, Ungael | Tile 2640, 3697 | 0 | 2276.5,4034.5 | 0 | Dragon Slayer II / Dragon Slayer II
 TRANSPORT | Boat: Rellekka, Ungael | Tile 2277, 4034 | 0 | 2638.5,3698.5 | 0 | Dragon Slayer II / Dragon Slayer II / Dragon Slayer II / Dragon Slayer II
 TRANSPORT | Boat: Rellekka, Iceberg | Tile 2706, 3735 | 0 | 2657.5,3988.5 | 0 | Cold War / Cold War
@@ -950,12 +972,11 @@ SHOP | Fremennik Fish Monger | Run by Fish monger, Rellekka | 0 | 2646.5,3676.5 
 SHOP | Skulgrimen's Battle Gear | Run by Skulgrimen, Rellekka | 0 | 2663.5,3693.5 | 0 | -
 SHOP | Sigmund the Merchant (shop) | Run by Sigmund the Merchant, Rellekka | 0 | 2642.5,3678.5 | 0 | -
 MONSTER | Fox | South-east of Rellekka (2 spawns) | 0 | 2725.5,3602.5 | 2 | -
-MONSTER | Jake | Pirates' Cove (a small island in the Northern Ocean north-west of Rellekka) (1 spawn) | 0 | 2205.5,3807.5 | 1 | -
 MONSTER | Wolf | South of Rellekka (6 spawns) | 0 | 2630.5,3631.5 | 6 | -
 MONSTER | Bunny | South-east of Rellekka (8 spawns) | 0 | 2738.5,3636.5 | 8 | -
 MONSTER | Lensa | Rellekka (1 spawn) | 0 | 2655.5,3652.5 | 1 | -
 MONSTER | Lanzig | Rellekka (1 spawn) | 0 | 2676.5,3665.5 | 1 | -
-MONSTER | Palmer | Pirates' Cove (a small island in the Northern Ocean north-west of Rellekka) (1 spawn) | 0 | 2211.5,3815.5 | 1 | -
+MONSTER | Freidir | Rellekka (1 spawn) | 0 | 2674.5,3675.5 | 1 | -
 ? type:shop price:>100000
 ? shop keeper
 NPC | Shop keeper | Runs Al Kharid General Store | 0 | 3315.5,3182.5 | 0 | -
@@ -1016,11 +1037,9 @@ SHOP | Warrior Guild Potion Shop | Run by Lilly, ground floor of the Warriors' G
 ITEM | Attack potion | Free to take. Wilderness - Deep Wilderness Dungeon (1 spawn) | 26 | 3026.5,10325.5 | 1 | -
 ITEM | Attack potion(3) | Sold at Legends Guild General Store. for 18 coins, 3 in stock | 0 | 2729.5,3378.5 | 0 | -
 ITEM | Attack potion(3) | Sold at Warrior Guild Potion Shop for 14 coins, 10 in stock | 0 | 2845.5,3553.5 | 0 | -
-ITEM | Prayer potion(4) | Sold at Chest (Theatre of Blood) for 2 points | 11002 | 3269.5,4451.5 | 0 | -
 ITEM | Adept potion pack | Sold at Mixology Rewards for 200 coins | 43 | 1395.5,9312.5 | 0 | -
 ITEM | Compost potion(4) | Sold at Dom Onion's Reward Shop for 5,000 nmz | 0 | 2610.5,3116.5 | 0 | -
 ITEM | Defence potion(3) | Sold at Warrior Guild Potion Shop for 144 coins, 10 in stock | 0 | 2845.5,3553.5 | 0 | -
-ITEM | Stamina potion(4) | Sold at Chest (Theatre of Blood) for 1 points | 11002 | 3269.5,4451.5 | 0 | -
 ITEM | Expert potion pack | Sold at Mixology Rewards for 400 coins | 43 | 1395.5,9312.5 | 0 | -
 ITEM | Strength potion(3) | Sold at Warrior Guild Potion Shop for 15 coins, 10 in stock | 0 | 2845.5,3553.5 | 0 | -
 ITEM | Apprentice potion pack | Sold at Mixology Rewards for 145 coins | 43 | 1395.5,9312.5 | 0 | -
@@ -1088,6 +1107,7 @@ DOORWAY | Zanaris | Leads to Zanaris | 0 | 3260.5,3171.5 | 0 | -
 DOORWAY | Zanaris | Leads to Gielinor Surface | 28 | 2486.5,4471.5 | 0 | -
 SHOP | Zanaris General Store | Run by Fairy shop keeper, Zanaris | 28 | 2375.5,4447.5 | 0 | -
 POINT | Bank: Zanaris | Bank, needs Lost City (3 places) | 28 | 2381.5,4456.5 | 3 | -
+TELEPORT | Trinket of fairies: Fairy Ring - BKS (Zanaris) | no charges used | 28 | 2412.5,4434.5 | 0 | -
 SHOP | Jukat (shop) | Run by Jukat, Zanaris | 28 | 2483.5,4450.5 | 0 | -
 SHOP | Irksol (shop) | Run by Irksol, Zanaris | 28 | 2475.5,4468.5 | 0 | -
 SHOP | Fairy Fixit's Fairy Enchantment | Run by Fairy Fixit, Zanaris fairy ring | 28 | 2413.5,4434.5 | 0 | -
@@ -1151,6 +1171,7 @@ TRANSPORT | Minecart: Keldagrim, Grand Exchange | Keldagrim | 0 | 3139.5,3504.5 
 TRANSPORT | Canoe: Edgeville | Barbarian Village, Champions Guild, Lumbridge, Ferox Enclave, Wilderness Pond | 0 | 3130.5,3509.5 | 0 | 12 Woodcutting / 27 Woodcutting / 42 Woodcutting / 57 Woodcutting / 57 Woodcutting
 TRANSPORT | Spirit tree: Grand Exchange | Tree Gnome Village, Gnome Stronghold, Battlefield of Khazard, Feldip Hills, Prifddinas, Port Sarim, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste, Laguna Aurorae | 0 | 3184.5,3510.5 | 0 | Tree Gnome Village
 TRANSPORT | Canoe: Champions' Guild | Lumbridge, Barbarian Village, Edgeville, Ferox Enclave, Wilderness Pond | 0 | 3202.5,3344.5 | 0 | 12 Woodcutting / 12 Woodcutting / 27 Woodcutting / 57 Woodcutting / 57 Woodcutting
+TRANSPORT | Stepping stone | Action, Requires, Direction | 0 | 3191.5,3342.5 | 0 | 52 Agility
 TRANSPORT | Fairy ring: DKR | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 0 | 3126.5,3496.5 | 0 | Fairytale II - Cure a Queen (started)
 TRANSPORT | Hot air balloon: Varrock | Entrana, Taverley, Crafting Guild, Castle Wars, Grand Tree | 0 | 3298.5,3480.5 | 0 | Enlightened Journey
 TRANSPORT | Underwall tunnel | Action, Requires, Takes, Direction | 0 | 3139.5,3515.5 | 0 | 21 Agility
@@ -1160,11 +1181,12 @@ TRANSPORT | Portal: Killerwatt plane | Interdimensional rift | 0 | 3110.5,3363.5
 TRANSPORT | Rocks | Action, Requires, Direction | 0 | 3305.5,3315.5 | 0 | 38 Agility
 TRANSPORT | Portal: Clan Cup | Clan Cup portal | 0 | 3097.5,3508.5 | 0 | -
 TRANSPORT | Lever: Edgeville | Deserted Keep, Wilderness | 0 | 3088.5,3474.5 | 0 | -
+TRANSPORT | Broken fence | Action, Requires, Direction | 0 | 3085.5,3352.5 | 0 | 49 Agility
 TRANSPORT | Portal: Soul Wars | Soul Wars Portal | 0 | 3084.5,3476.5 | 0 | -
 TRANSPORT | Mage of Zamorak: Abyss | The Abyss | 0 | 3106.5,3559.5 | 0 | Enter the Abyss
 TRANSPORT | Ship: Digsite, Fossil Island | Tile 3724, 3807 | 0 | 3361.5,3448.5 | 0 | Bone Voyage
 TRANSPORT | Underwall tunnel | Action, Requires, Direction | 0 | 3068.5,3261.5 | 0 | 42 Agility
-TRANSPORT | Agility shortcuts | Wall, Wall | 0 | 3031.5,3391.5 | 0 | 4 Agility / 11 Agility, 19 Ranged, 37 Strength
+TRANSPORT | Agility shortcuts | Wall, Wall, Rough wall | 0 | 3031.5,3391.5 | 0 | 4 Agility / 11 Agility, 19 Ranged, 37 Strength / 52 Agility
 TRANSPORT | Ship: Port Sarim, Port Piscarilius, Land's End | Port Piscarilius, Land's End | 0 | 3055.5,3245.5 | 0 | -
 TRANSPORT | Spirit tree: Port Sarim | Tree Gnome Village, Gnome Stronghold, Battlefield of Khazard, Grand Exchange, Feldip Hills, Prifddinas, Etceteria, Brimhaven, Hosidius, Farming Guild, Poison Waste | 0 | 3054.5,3244.5 | 0 | Tree Gnome Village
 TRANSPORT | Canoe: Lumbridge | Champions Guild, Barbarian Village, Edgeville, Ferox Enclave, Wilderness Pond | 0 | 3241.5,3238.5 | 0 | 12 Woodcutting / 27 Woodcutting / 42 Woodcutting / 57 Woodcutting / 57 Woodcutting
@@ -1182,16 +1204,13 @@ TRANSPORT | Agility shortcuts | Ornate railing, Rocks, Ornate railing | 0 | 3422
 TRANSPORT | Portal: Castle Wars | Castle Wars portal | 0 | 3147.5,3638.5 | 0 | -
 TRANSPORT | Rocks | Action, Requires, Takes, Direction | 0 | 2998.5,3484.5 | 0 | 68 Agility
 TRANSPORT | Gnome glider: Kar-Hewo (Al-Kharid) | Ta Quir Priw (Gnome Stronghold), Gandius (Karamja), Sindarpos (White Wolf Mountain), Lemantolly Undri (Feldip Hills), Ookookolly Undri (Ape Atoll) | 0 | 3278.5,3213.5 | 0 | The Grand Tree
-TRANSPORT | Fairy ring: CLP | BKS, AIQ, AIR, AIS, AJP, AJR, AJS, AKP, AKQ, AKR, AKS, ALP, ALQ, ALR, ALS, BIP, BIQ, BIS, BJP, BJS, BKP, BKR, BKS, BLP, BLR, BLS, CIP, CIQ, CIR, CIS, CJQ, CJR, CKQ | 0 | 3081.5,3208.5 | 0 | Fairytale II - Cure a Queen (started)
-TRANSPORT | Ship: Port Sarim, Void Knights' Outpost | Void Knights' Outpost | 0 | 3039.5,3201.5 | 0 | -
 ? mining site
 KIND | Mining sites | Every mining site: 190 places in 119 towns, marked on the map, nearest first | 0 | 2322.5,3269.5 | 1 | -
 KIND | Mining sites in Mining Guild | 4 mining sites, Dwarven Mines | 6 | 3006.5,9711.5 | 4 | -
 KIND | Mining sites in Digsite Dungeon (rocks blown up) | 1 mining site | 10042 | 3383.5,9749.5 | 1 | -
 ? hunter
-KIND | Hunter shops | Every hunter shop: 4 places in 4 towns, marked on the map, nearest first | 0 | 1562.5,3060.5 | 1 | -
-KIND | Hunter Tutors | Every hunter tutor: 2 places in 2 towns, marked on the map, nearest first | 0 | 2523.5,2918.5 | 1 | -
-KIND | Hunter training spots | Every hunter training: 76 places in 58 towns, marked on the map, nearest first | 0 | 3122.5,2532.5 | 1 | -
+KIND | Hunter shops | Every hunter shop: 5 places in 5 towns, marked on the map, nearest first | 0 | 1562.5,3060.5 | 1 | -
+KIND | Hunter training spots | Every hunter training: 82 places in 64 towns, marked on the map, nearest first | 0 | 3122.5,2532.5 | 1 | -
 PLACE | Hunter Guild | Area name | 0 | 1558.5,3048.5 | 0 | -
 PLACE | Hunter Guild | Area name | 43 | 1558.5,9459.5 | 0 | -
 POINT | Hunter Guild West | Hunting: Embertailed Jerboa | 0 | 1515.5,3047.5 | 1 | -
@@ -1203,8 +1222,8 @@ DOORWAY | Hunter Guild Caverns | Leads to Gielinor Surface | 43 | 1558.5,9449.5 
 TELEPORT | Hunter cape: Hunter Guild | 99 Hunter, no charges used | 0 | 1558.5,3046.5 | 0 | 99 Hunter
 TELEPORT | Hunter cape: Feldip Hills | 99 Hunter, uses charges | 0 | 2556.5,2916.5 | 0 | 99 Hunter
 TELEPORT | Hunter cape: Black chinchompa | 99 Hunter, uses charges | 0 | 3144.5,3772.5 | 0 | 99 Hunter
-ITEM | Hunter cape | Sold at Hunting expert for 99,000 coins | 0 | 2525.5,2916.5 | 0 | -
-ITEM | Hunter cape(t) | Sold at Hunting expert for 99,000 coins | 0 | 2525.5,2916.5 | 0 | -
+ITEM | Hunter cape | Sold at Hunting expert for 99,000 coins | 0 | 2523.5,2918.5 | 0 | -
+ITEM | Hunter cape(t) | Sold at Hunting expert for 99,000 coins | 0 | 2523.5,2918.5 | 0 | -
 PLACE | Hunter's End | Area name | 0 | 3116.5,3675.5 | 0 | -
 DOORWAY | Hunter's End | Leads underground | 0 | 3115.5,3677.5 | 0 | -
 ITEM | Hunters' crossbow | Sold at Leon's Prototype Crossbow. for 1,300 coins, 2 in stock | 0 | 2567.5,3082.5 | 0 | -
@@ -1228,6 +1247,7 @@ SHOP | Bounty Hunter Store | Run by Emblem Trader, Daimon's Crater | 0 | 3426.5,
 SHOP | Nardah Hunter Shop. | Run by Artimeus, Nardah | 0 | 3440.5,2901.5 | 0 | -
 SHOP | Aleck's Hunter Emporium. | Run by Aleck, Yanille | 0 | 2565.5,3082.5 | 0 | -
 TELEPORT | Quetzal whistle: Hunter Guild | uses charges | 0 | 1585.5,3053.5 | 0 | -
+TELEPORT | Bounty Hunter Minigame Teleport | minigame teleport | 0 | 3140.5,3626.5 | 0 | -
 TELEPORT | Max cape: Other Teleports: Hunter Guild | Max Total, no charges used | 0 | 1558.5,3046.5 | 0 | Every skill at 99
 ? farming patch
 KIND | Farming patches | Every farming patch: 71 places in 50 towns, marked on the map, nearest first | 0 | 3313.5,3201.5 | 1 | -

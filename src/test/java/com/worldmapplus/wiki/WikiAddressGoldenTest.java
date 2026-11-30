@@ -44,14 +44,7 @@ public class WikiAddressGoldenTest
 			add(pages, spot.getCard().getWiki());
 			add(searches, spot.getCard().getTitle());
 		}
-		for (GameIconSet.Spec icon : elements.getGameIcons())
-		{
-			List<IconExtra> extras = icon.getExtras() == null ? Collections.emptyList() : icon.getExtras();
-			for (IconExtra extra : extras)
-			{
-				add(pages, extra.getWiki());
-			}
-		}
+
 		for (SearchEntry entry : BundledSearch.entries())
 		{
 			add(pages, entry.getWiki());

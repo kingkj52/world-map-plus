@@ -75,20 +75,18 @@ public class WikiPagesTest
 	}
 
 	@Test
-	public void thePointsMergedIntoIconsThatHaveAPageMakeACleanAddress()
+	public void theIconCardsThatHaveAPageMakeACleanAddress()
 	{
+		// A point merged into an icon gives the icon's card its page at build time (round 80), so the cards are what to look at.
 		int pages = 0;
 		for (GameIconSet.Spec icon : MapElements.load(new com.google.gson.Gson()).getGameIcons())
 		{
-			for (IconExtra extra : icon.getExtras() == null ? java.util.Collections.<IconExtra>emptyList() : icon.getExtras())
+			if (icon.getCard() != null && icon.getCard().getCard().getWiki() != null)
 			{
-				if (extra.getWiki() != null)
-				{
-					clean(extra.getWiki());
-					pages++;
-				}
+				clean(icon.getCard().getCard().getWiki());
+				pages++;
 			}
 		}
-		assertTrue("pages " + pages, pages > 10);
+		assertTrue("pages " + pages, pages > 300);
 	}
 }

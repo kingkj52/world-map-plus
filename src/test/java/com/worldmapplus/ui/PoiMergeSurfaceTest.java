@@ -169,7 +169,8 @@ public class PoiMergeSurfaceTest
 	}
 
 	@Test
-	public void theRareTreeIconNamesTheTreeWhileTheLayerIsOnAndKeepsItsBasicCardWhenItIsOff()
+	public void theRareTreeIconNamesTheTreeWhetherItsLayerIsOnOrOff()
+
 	{
 		Hotspot tree = mergedPoint("Blisterwood tree");
 		MapSurface on = surfaceWith("tree", "");
@@ -180,8 +181,8 @@ public class PoiMergeSurfaceTest
 
 		MapSurface off = surfaceWith("", "");
 		HoverCard basic = hoverIcon(off, tree.getX(), tree.getY());
-		assertNotNull("the icon is still there with its basic card", basic);
-		assertEquals("Rare trees", basic.getTitle());
+		assertNotNull("the icon is still there", basic);
+		assertEquals("the build names the card for its one point (round 80)", "Blisterwood tree", basic.getTitle());
 		GameIconLayer layer = assets.getGameIconLayer();
 		ViewTransform view = off.currentView();
 		layer.layout(view, 0, 0);

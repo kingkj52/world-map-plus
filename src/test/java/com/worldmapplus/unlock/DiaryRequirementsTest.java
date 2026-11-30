@@ -33,11 +33,12 @@ public class DiaryRequirementsTest
 	private int diaryReads;
 	private int pointReads;
 	private Unlocks unlocks;
+	private CountingSource counted;
 
 	@Before
 	public void setUp()
 	{
-		unlocks = new Unlocks(new Unlocks.Source()
+		unlocks = new Unlocks(counted = new CountingSource(new EnumSource()
 		{
 			@Override
 			public boolean loggedIn()
@@ -75,7 +76,7 @@ public class DiaryRequirementsTest
 				pointReads++;
 				return questPoints;
 			}
-		});
+		}));
 	}
 
 	private void look()
@@ -83,8 +84,9 @@ public class DiaryRequirementsTest
 		unlocks.onGameStateChanged(GameState.LOGGED_IN);
 		for (int i = 0; i < Unlocks.SETTLE_TICKS + Quest.values().length / Unlocks.QUESTS_PER_TICK + 5; i++)
 		{
+			counted.reads = 0;
 			unlocks.onGameTick();
-			assertTrue("reads in a tick " + unlocks.lastTickReads(), unlocks.lastTickReads() <= 64);
+			assertTrue("reads in a tick " + counted.reads, counted.reads <= Unlocks.QUESTS_PER_TICK + Skill.values().length);
 		}
 	}
 
@@ -215,8 +217,9 @@ public class DiaryRequirementsTest
 		}
 		for (int i = 0; i < 12; i++)
 		{
+			counted.reads = 0;
 			unlocks.onGameTick();
-			assertTrue(unlocks.lastTickReads() <= 64);
+			assertTrue(counted.reads <= Unlocks.QUESTS_PER_TICK + Skill.values().length);
 		}
 		assertEquals(2 * Diaries.COUNT, diaryReads);
 		assertTrue((unlocks.fact(Unlocks.DIARIES + 2) == 1));

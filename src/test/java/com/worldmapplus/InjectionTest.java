@@ -34,7 +34,7 @@ import org.junit.Test;
 public class InjectionTest
 {
 	@SuppressWarnings("unchecked")
-	private static <T> T withoutConstructor(Class<T> type) throws Exception
+	static <T> T withoutConstructor(Class<T> type) throws Exception
 	{
 		Field field = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
 		field.setAccessible(true);
@@ -58,9 +58,15 @@ public class InjectionTest
 	{
 		Client client = (Client) Proxy.newProxyInstance(Client.class.getClassLoader(), new Class<?>[] {Client.class},
 			(proxy, method, args) -> null);
+		return injector(keyManager, executor, client, withoutConstructor(MouseManager.class));
+	}
+
+	/** The same graph with the client and the mouse manager the caller supplies. */
+	static Injector injector(KeyManager keyManager, ScheduledExecutorService executor, Client client, MouseManager mouseManager)
+		throws Exception
+	{
 		ConfigManager configManager = withoutConstructor(ConfigManager.class);
 		OverlayManager overlayManager = withoutConstructor(OverlayManager.class);
-		MouseManager mouseManager = withoutConstructor(MouseManager.class);
 		PluginManager pluginManager = withoutConstructor(PluginManager.class);
 		net.runelite.client.ui.ClientToolbar clientToolbar = withoutConstructor(net.runelite.client.ui.ClientToolbar.class);
 		net.runelite.client.callback.ClientThread clientThread = withoutConstructor(net.runelite.client.callback.ClientThread.class);

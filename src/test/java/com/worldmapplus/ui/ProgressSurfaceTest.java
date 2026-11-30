@@ -21,6 +21,7 @@ import com.worldmapplus.prefs.ViewMemory;
 import com.worldmapplus.search.SearchEntry;
 import com.worldmapplus.search.SearchKind;
 import com.worldmapplus.unlock.Need;
+import com.worldmapplus.unlock.EnumSource;
 import com.worldmapplus.unlock.Needs;
 import com.worldmapplus.unlock.Unlocks;
 import com.worldmapplus.view.ViewTransform;
@@ -136,7 +137,7 @@ public class ProgressSurfaceTest
 					: WorldMapPlusConfig.Unusable.AS_USUAL;
 			}
 		}, services);
-		unlocks = new Unlocks(new Unlocks.Source()
+		unlocks = new Unlocks(new EnumSource()
 		{
 			@Override
 			public boolean loggedIn()

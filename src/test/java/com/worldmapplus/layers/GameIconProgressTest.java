@@ -11,6 +11,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.worldmapplus.map.MapInfo;
 import com.worldmapplus.unlock.Need;
+import com.worldmapplus.unlock.EnumSource;
 import com.worldmapplus.unlock.Needs;
 import com.worldmapplus.unlock.Unlocks;
 import com.worldmapplus.view.ViewTransform;
@@ -47,7 +48,7 @@ public class GameIconProgressTest
 	@BeforeClass
 	public static void load()
 	{
-		sprites = GameIconSprites.load(136);
+		sprites = GameIconSprites.load(124);
 	}
 
 	/** Icon 0 needs 90 Agility, 1 starts Priest in Peril, 2 asks nothing, and 3 and 4 share a spot (3 wins it and needs 90 Magic). */
@@ -73,7 +74,7 @@ public class GameIconProgressTest
 		levels.put(Skill.AGILITY, 50);
 		levels.put(Skill.MAGIC, 50);
 		quests.put(Quest.PRIEST_IN_PERIL, QuestState.FINISHED);
-		unlocks = new Unlocks(new Unlocks.Source()
+		unlocks = new Unlocks(new EnumSource()
 		{
 			@Override
 			public boolean loggedIn()
@@ -409,5 +410,39 @@ public class GameIconProgressTest
 		g.dispose();
 		// A locked icon is one cached image, drawn like any other: no copy is made for a frame.
 		assertTrue("allocated " + used + " bytes in 1000 frames", used < 1000 * 600);
+	}
+
+	@Test
+	public void aFinishedQuestStartThatIsAlsoAShopBecomesTheShopIconWithTheShopCard()
+	{
+		// Ali Morrisane: the quest icon's card says The Feud and his shop; once the quest is done and finished quests hide, the icon
+		// stays as the shop, drawn with the shop's picture and answering with the shop's own card.
+		Hotspot quest = new Hotspot(0, 300.5, 200.5, 9, HoverCard.builder("The Feud").build(), null);
+		Hotspot shop = new Hotspot(0, 300.5, 200.5, 11, HoverCard.builder("Ali's Discount Wares.").build(), null);
+		Need starts = Needs.startOf(Quest.PRIEST_IN_PERIL);
+		List<GameIconSet.Spec> list = specs();
+		list.add(new GameIconSet.Spec(0, 300.5, 200.5, 4, 0, 9, 0, quest, null, starts).after(shop, 0));
+		GameIconSet set = new GameIconSet(list);
+		assertTrue("the shop is the icon's to answer for", set.isCardOfAnIcon(shop));
+		layer = new GameIconLayer(set, sprites);
+		ViewTransform v = new ViewTransform(240.5, 200.5, 4, 0, 0, 800, 600);
+		layer.setUnlocks(unlocks, false, false, false, false);
+		int slot = layer.hit(v, 0, 0, v.screenX(300.5), v.screenY(200.5));
+		assertSame("before, the quest card", quest, layer.cardAt(slot));
+		assertSame(starts, layer.needAt(slot));
+		layer.setUnlocks(unlocks, true, false, false, false);
+		slot = layer.hit(v, 0, 0, v.screenX(300.5), v.screenY(200.5));
+		assertTrue("not left out", slot >= 0);
+		assertSame("the shop's card", shop, layer.cardAt(slot));
+		assertNull("which asks nothing", layer.needAt(slot));
+		assertEquals(GameIconLayer.NORMAL, layer.lookAt(slot));
+		quests.put(Quest.PRIEST_IN_PERIL, QuestState.IN_PROGRESS);
+		unlocks.variablesChanged();
+		for (int i = 0; i < 20; i++)
+		{
+			unlocks.onGameTick();
+		}
+		slot = layer.hit(v, 0, 0, v.screenX(300.5), v.screenY(200.5));
+		assertSame("a quest not finished keeps its own card", quest, layer.cardAt(slot));
 	}
 }

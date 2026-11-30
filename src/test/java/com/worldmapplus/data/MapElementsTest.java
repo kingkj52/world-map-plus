@@ -133,10 +133,14 @@ public class MapElementsTest
 			{
 				linked++;
 				assertNotNull(catalog.byId(icon.getTarget().getMapId()));
-				if (icon.getKind() == Hotspot.Kind.POI)
+				if (icon.getKind() == Hotspot.Kind.POI && icon.getCard().hasPreview())
 				{
-					assertTrue("no preview on " + icon.getCard().getTitle(), icon.getCard().hasPreview());
 					assertEquals("Click to open this map", icon.getCard().getHint());
+				}
+				else if (icon.getKind() == Hotspot.Kind.POI)
+				{
+					// A quest start or minigame where a stop or an entrance also is: its card ends with that one, and says what a click does.
+					assertNotNull("no hint on " + icon.getCard().getTitle(), icon.getCard().getHint());
 				}
 			}
 		}
@@ -359,11 +363,11 @@ public class MapElementsTest
 	@Test
 	public void aQuestTheIconStartsIsKeptWithTheWikisNeed()
 	{
-		MapElements read = read("{" + CARD + ",\"need\":{\"starts\":\"Cook's Assistant\",\"quest\":\"COOKS_ASSISTANT\"},\"req\":"
-			+ "{\"any\":[[" + level("COOKING", 10, "10 Cooking") + "]],\"starts\":\"Cook's Assistant\",\"quest\":\"COOKS_ASSISTANT\"}}");
+		MapElements read = read("{" + CARD + ",\"need\":{\"starts\":\"Cook's Assistant\",\"quest\":17},\"req\":"
+			+ "{\"any\":[[" + level("COOKING", 10, "10 Cooking") + "]],\"starts\":\"Cook's Assistant\",\"quest\":17}}");
 		Hotspot icon = read.getIcons().get(0);
 		assertEquals("Cook's Assistant", icon.getNeed().startsQuest());
-		assertEquals(Quest.COOKS_ASSISTANT, icon.getNeed().startsQuestId());
+		assertEquals(String.valueOf(Quest.COOKS_ASSISTANT.getId()), icon.getNeed().startsQuestId());
 		assertEquals("10 Cooking", Needs.describe(icon.getNeed().alternatives()[0]));
 		assertTrue("no row text, no row", icon.getCard().getRows().isEmpty());
 		assertFalse("the card as made only starts the quest", read.needOf(0, null, null).hasAlternatives());

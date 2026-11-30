@@ -1742,8 +1742,7 @@ public class MapSurfaceTest
 		assertEquals("Air Altar", surface.lastCardTitle());
 
 		poiLayers = "";
-		// A card with a wiki button (here the search button) is kept for a moment so the pointer can reach it; after that it goes.
-		now += MapSurface.HOLD_MILLIS + 100;
+		// The card goes at once, with no moment of lingering.
 		frame(lumbridge(), options());
 		assertNull(surface.lastCardTitle());
 	}
@@ -2673,7 +2672,11 @@ public class MapSurfaceTest
 	@Test
 	public void aLargePinCanBePointedAtFurtherFromItsTip()
 	{
-		com.worldmapplus.pins.Pin pin = placePin("shop");
+		// A spot of the castle yard with no icon of the game above it (round 80D: the Lumbridge tidy-up moved the Ironman Tutor's icon
+		// to where the pin of placePin points).
+		frames(30, lumbridge(), options());
+		com.worldmapplus.pins.Pin pin = pins.add("Spot", "shop", 0, 3224.5, 3212.5, 0);
+		frames(3, lumbridge(), options());
 		int topY = (int) Math.round(surface.currentView().screenY(pin.getY())) - 40;
 		mouseX = headX(pin);
 		mouseY = topY;

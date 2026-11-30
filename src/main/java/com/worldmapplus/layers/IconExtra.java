@@ -20,9 +20,7 @@ public final class IconExtra
 	private int tileX;
 	@Getter
 	private int tileY;
-	/** The wiki page of the point, worked out at build time, or null. */
-	@Getter
-	private String wiki;
+
 
 	private IconExtra()
 	{

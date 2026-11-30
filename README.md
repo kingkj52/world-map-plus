@@ -72,10 +72,13 @@ Hover over an icon, a doorway, a shop or a transport point and a card tells you 
   an icon of rare trees stands for, the fish at a fishing spot, the creatures of a hunter area, the ore of a mining site,
   the name of a minigame or an agility course, the level a salvaging spot or a port asks for. The icon and its basic card
   are there whether the layer is on or not.
-- Cards that end with "and more" show everything while you hold Shift.
+- A card sits just below and to the right of the thing it is about, and goes as soon as the pointer leaves it.
+- Hold Shift to keep a card where it is and show all of it: everything a card that ends with "and more" leaves out, and
+  text that was cut short. The card stays while Shift is held, even when the pointer moves away, and goes when you let go
+  of Shift away from its icon or drag the map.
 - Cards about something that has a page on the Old School RuneScape Wiki have a small **Wiki** button in their corner:
-  shops, quests, some kinds of transport and some well known places such as agility courses and minigames. After you
-  point at an icon, its card stays put for a moment, so you can move the pointer onto the card and press the button. The
+  shops, quests, some kinds of transport and some well known places such as agility courses and minigames. Hold Shift
+  while you point at the icon, move the pointer onto the card and press the button. The
   page opens in your own web browser. The plugin never connects to anything itself, and it only ever opens pages of the
   Old School RuneScape Wiki. **Wiki buttons** in the settings turns the buttons and the menu entries off.
 
@@ -308,10 +311,10 @@ the lines fall in the right place. In this mode hold `Ctrl` and right-click to o
 | Search | Click the bar |
 | Open a dungeon map | Click its entrance |
 | Open a place on the floating map | Middle-click a link, a search result or a step |
-| See a whole card | Hold `Shift` on it |
+| See a whole card, or keep it in place | Hold `Shift` on it |
 | Menu | Right-click. It has **Open wiki page** for things that have one |
 | Save, route to or open the wiki page of a search result | Right-click it |
-| Open a card's wiki page | Move onto the card within a moment of leaving the icon, then press **Wiki** |
+| Open a card's wiki page | Hold `Shift`, move onto the card, press **Wiki** |
 | Floating map | `Ctrl+M` shows or hides it, `Ctrl+Shift+M` switches click-through |
 
 ## Settings

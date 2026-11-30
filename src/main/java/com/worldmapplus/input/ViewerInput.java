@@ -373,9 +373,21 @@ public class ViewerInput extends MouseAdapter implements MouseWheelListener, Key
 		return event;
 	}
 
+	/**
+	 * A mouse event says whether Shift is down as well, so Shift works when its key events go to another plugin first or the keyboard
+	 * is elsewhere in the window, and a Shift whose release was missed does not stay down. Nothing is consumed.
+	 */
+	@Override
+	public MouseEvent mouseMoved(MouseEvent event)
+	{
+		expandHeld = event.isShiftDown();
+		return event;
+	}
+
 	@Override
 	public MouseEvent mousePressed(MouseEvent event)
 	{
+		mouseMoved(event);
 		if (!inside(event))
 		{
 			if (claiming())
@@ -401,6 +413,7 @@ public class ViewerInput extends MouseAdapter implements MouseWheelListener, Key
 	@Override
 	public MouseEvent mouseDragged(MouseEvent event)
 	{
+		mouseMoved(event);
 		if (!pressInside)
 		{
 			return event;
@@ -431,6 +444,7 @@ public class ViewerInput extends MouseAdapter implements MouseWheelListener, Key
 	@Override
 	public MouseWheelEvent mouseWheelMoved(MouseWheelEvent event)
 	{
+		mouseMoved(event);
 		if (!inside(event))
 		{
 			return event;

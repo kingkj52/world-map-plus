@@ -199,7 +199,9 @@ public class ComplianceTest
 	@Test
 	public void neverTouchesTheCameraOrRunsGameScripts() throws IOException
 	{
-		assertAbsent("No camera control and no game scripts",
+		// One script only, the game's quest status script, which RuneLite's own Quest.getState runs (round 80), in Unlocks.
+		assertAbsentExcept("No camera control and no game scripts",
+			(file, line) -> file.equals("Unlocks.java") && line.equals("client.runScript(ScriptID.QUEST_STATUS_GET, id);"),
 			"setCameraPosition", "setCameraYawTarget", "setCameraPitchTarget", "setCameraFocus",
 			"runScript(", "setOculusOrbState", "setFreeCam");
 	}
@@ -248,6 +250,10 @@ public class ComplianceTest
 				if (!allowed && line.contains("setWorldMapPositionTarget"))
 				{
 					hits.add(path + " moves the game's map outside the viewer overlay: " + trimmed);
+				}
+				if (!allowed && line.contains("getWorldMapData"))
+				{
+					hits.add(path + " reads which map the game's map is on outside the viewer overlay: " + trimmed);
 				}
 			}
 		}
@@ -549,7 +555,14 @@ public class ComplianceTest
 		Path unlocks = new File("src/main/java/com/worldmapplus/unlock/Unlocks.java").toPath();
 		String text = new String(Files.readAllBytes(unlocks), StandardCharsets.UTF_8);
 		assertEquals("one read of a level", 1, text.split("getRealSkillLevel", -1).length - 1);
-		assertEquals("one read of a quest", 1, text.split("quest\\.getState\\(client\\)", -1).length - 1);
+		// Round 80: a quest is read as RuneLite's Quest.getState reads it, the quest status script with the quest's id, and the ids are
+		// the rows of the game's quest table, so quests this RuneLite does not name yet are read too.
+		assertEquals("one read of a quest", 1, text.split("runScript\\(", -1).length - 1);
+		assertTrue(text.contains("client.runScript(ScriptID.QUEST_STATUS_GET, id);") && text.contains("return client.getIntStack()[0];"));
+		assertEquals("one read of the quest table", 1, text.split("getDBTableRows\\(", -1).length - 1);
+		assertTrue(text.contains("client.getDBTableRows(DBTableID.Quest.ID)"));
+		assertFalse("nothing is pushed or written", text.contains("setIntStack") || text.contains("getIntStack()[0] =")
+			|| text.contains("getStringStack"));
 		assertFalse("no boosted level", text.contains("getBoostedSkillLevel"));
 		// The local player's combat level and the total level, one read each, through the API.
 		assertEquals("one read of the total level", 1, text.split("getTotalLevel\\(\\)", -1).length - 1);
@@ -565,7 +578,7 @@ public class ComplianceTest
 		assertEquals("one varp read, the quest points", 1, text.split("getVarpValue\\(", -1).length - 1);
 		assertTrue(text.contains("client.getVarpValue(VarPlayerID.QP)"));
 		for (String banned : new String[] {"getVarcIntValue", "getVarcStrValue", "setVarbit", "setVarp", "setVarc", "getVarps()",
-			"runScript", "invokeMenuAction"})
+			"invokeMenuAction"})
 		{
 			assertFalse("the snapshot does not use " + banned, text.contains(banned));
 		}
@@ -580,7 +593,8 @@ public class ComplianceTest
 			if (!name.equals("Unlocks.java"))
 			{
 				assertFalse(name + " reads a skill level", all.contains("getRealSkillLevel") || all.contains("getBoostedSkillLevel"));
-				assertFalse(name + " reads a quest", all.contains(".getState(client"));
+				assertFalse(name + " reads a quest", all.contains(".getState(client") || all.contains("QUEST_STATUS_GET")
+					|| all.contains("getDBTableRows(") || all.contains("getIntStack("));
 				assertFalse(name + " reads a combat or total level", all.contains("getCombatLevel(") || all.contains("getTotalLevel("));
 			}
 		}

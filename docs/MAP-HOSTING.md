@@ -73,6 +73,12 @@ another host change `MapDownloader.BASE` and the host test in `MapDownloader.tru
    that its index does not list, and shows no picture for a square that its index lists and the manifest does not. Changed pictures
    alone need no plugin update.
 
+Release maps-2 (round 80): 54 ground squares from wiki version 2026-11-25_a (Quest Month and the other squares the November game
+cache changed, path (b) of `docs/UPDATING.md`), the Prison of Raeun (8 new squares of map 51) and 5 cave tiles with chunks drawn from
+the November game cache. Of the 26 packs, 14 differ from maps-1 (ground-01 to -08, -10, -12, -13, other-02, -04 and -06); other-06
+also covers the new squares of map 51. The new squares are in the jar's `index.json`, so maps-2 and the plugin update go together
+(an older plugin ignores the squares its index does not list). As above, upload all 27 files.
+
 To undo a bad release, delete it (or mark it a pre-release): the previous release becomes the latest again, and its manifest and packs
 are consistent among themselves.
 

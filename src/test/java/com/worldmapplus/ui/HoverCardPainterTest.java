@@ -71,6 +71,24 @@ public class HoverCardPainterTest
 	}
 
 	@Test
+	public void aLongIndentedRunIsSplitWhereTheColumnIsFull()
+	{
+		// A quest start's shop section: one header row, then many indented stock rows.
+		java.util.List<HoverCard.Row> rows = new java.util.ArrayList<>();
+		rows.add(new HoverCard.Row("Shop", "General store"));
+		for (int i = 0; i < 60; i++)
+		{
+			rows.add(new HoverCard.Row("  Item " + i, i + " coins"));
+		}
+		java.util.List<java.util.List<HoverCard.Row>> columns = HoverCardPainter.columns(rows);
+		assertEquals(3, columns.size());
+		for (java.util.List<HoverCard.Row> column : columns)
+		{
+			assertTrue(column.size() > 1);
+		}
+	}
+
+	@Test
 	public void aLongRowIsWiderThanTheTitle()
 	{
 		Graphics2D g = graphics();
@@ -80,11 +98,17 @@ public class HoverCardPainterTest
 		assertTrue(wide.width > plain.width);
 	}
 
+	private static Point place(Dimension size, int x, int y)
+	{
+		return new Point(HoverCardPainter.placeAxis(size.width, x, LIMIT.x, LIMIT.width),
+			HoverCardPainter.placeAxis(size.height, y, LIMIT.y, LIMIT.height));
+	}
+
 	@Test
-	public void theCardSitsBesideThePointer()
+	public void theCardSitsJustPastTheLowerRightOfThePointItIsAbout()
 	{
 		Dimension size = new Dimension(200, 100);
-		Point at = HoverCardPainter.place(size, 300, 200, LIMIT);
+		Point at = place(size, 300, 200);
 		assertEquals(300 + HoverCardPainter.OFFSET, at.x);
 		assertEquals(200 + HoverCardPainter.OFFSET, at.y);
 	}
@@ -93,11 +117,20 @@ public class HoverCardPainterTest
 	public void theCardFlipsAtTheRightAndBottomEdges()
 	{
 		Dimension size = new Dimension(200, 100);
-		Point at = HoverCardPainter.place(size, 850, 620, LIMIT);
+		Point at = place(size, 850, 620);
 		assertTrue(at.x + size.width <= LIMIT.x + LIMIT.width);
 		assertTrue(at.y + size.height <= LIMIT.y + LIMIT.height);
-		assertTrue(at.x < 850);
-		assertTrue(at.y < 620);
+		assertEquals(850 - HoverCardPainter.OFFSET - size.width, at.x);
+		assertEquals(620 - HoverCardPainter.OFFSET - size.height, at.y);
+	}
+
+	@Test
+	public void aCardThatJustOverrunsTheEdgeMovesBackInsteadOfFlippingWhileItClearsThePoint()
+	{
+		// The right edge of LIMIT is 900: a card 300 wide beside a point at 590 would end at 906.
+		assertEquals(600, place(new Dimension(300, 100), 590, 200).x);
+		// With the point at 600 moving back would put the card over it: it goes to the other side.
+		assertEquals(600 - HoverCardPainter.OFFSET - 300, place(new Dimension(300, 100), 600, 200).x);
 	}
 
 	@Test
@@ -108,12 +141,58 @@ public class HoverCardPainterTest
 		{
 			for (int my = 40; my < 660; my += 80)
 			{
-				Point at = HoverCardPainter.place(size, mx, my, LIMIT);
+				Point at = place(size, mx, my);
 				assertTrue(at.x >= LIMIT.x && at.y >= LIMIT.y);
 				assertTrue(at.x + size.width <= LIMIT.x + LIMIT.width);
 				assertTrue(at.y + size.height <= LIMIT.y + LIMIT.height);
 			}
 		}
+	}
+
+	@Test
+	public void aLongValueGoesOnInIndentedRowsAtItsCommas()
+	{
+		String creatures = "Polar Kebbit, Cerulean Twitch, Sapphire Glacialis, Snowy Knight, Sabre Toothed Kebbit, Sabre Toothed Kyatt";
+		HoverCard card = HoverCard.builder("Hunter area").row("Creatures", creatures).row("Floor", "1st floor").build();
+		java.util.List<HoverCard.Row> rows = card.getRows();
+		assertEquals(4, rows.size());
+		assertEquals("Creatures", rows.get(0).getLabel());
+		assertEquals("Polar Kebbit, Cerulean Twitch,", rows.get(0).getValue());
+		assertEquals("Sabre Toothed Kebbit, Sabre Toothed Kyatt", rows.get(2).getValue());
+		StringBuilder joined = new StringBuilder();
+		for (int i = 0; i < 3; i++)
+		{
+			HoverCard.Row row = rows.get(i);
+			assertTrue(row.getValue(), row.getValue().length() <= HoverCard.WRAP + 1);
+			assertTrue("the rows after the first are indented", i == 0 || row.getLabel().startsWith(" "));
+			joined.append(i == 0 ? "" : " ").append(row.getValue());
+		}
+		assertEquals("nothing is lost", creatures, joined.toString());
+		assertEquals("Floor", rows.get(3).getLabel());
+		// A short value, and a long one with no comma to break at, stay on one row.
+		assertEquals(1, HoverCard.builder("A").row("Needs", "Elite Ardougne Diary").build().getRows().size());
+		assertEquals(1, HoverCard.builder("A").overflowRow("Note", "x".repeat(80)).build().getOverflow().size());
+		// Rows added to a card after it is built wrap too.
+		assertEquals(3, card.withRow("Also here", creatures).getRows().size() - rows.size());
+	}
+
+	@Test
+	public void theBuildToolWrapsTheCardsItWritesAtTheSameLength() throws Exception
+	{
+		java.nio.file.Path tool = java.nio.file.Paths.get("tools", "build_cards.py");
+		org.junit.Assume.assumeTrue("tools/ is left out of the published copy", java.nio.file.Files.exists(tool));
+		String text = new String(java.nio.file.Files.readAllBytes(tool), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(text.contains("\nWRAP = " + HoverCard.WRAP + "\n") || text.contains("\nWRAP = " + HoverCard.WRAP + "\r\n"));
+	}
+
+	@Test
+	public void anExpandedCardMayBeWiderThanACollapsedOneSoNothingIsCutShort()
+	{
+		Graphics2D g = graphics();
+		HoverCard card = HoverCard.builder("Teleports here").row("Max cape: Other Teleports: The Pandemonium", "Max Total, no charges used")
+			.row("Achievement diary cape: 6. Pirate Jackie the Fruit", "no charges used").build();
+		assertEquals(HoverCardPainter.MAX_TEXT_WIDTH + 2 * HoverCardPainter.PADDING, HoverCardPainter.measure(g, card, false).width);
+		assertTrue(HoverCardPainter.measure(g, card, true).width > HoverCardPainter.MAX_TEXT_WIDTH + 2 * HoverCardPainter.PADDING);
 	}
 
 	@Test

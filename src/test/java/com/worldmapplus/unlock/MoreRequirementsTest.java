@@ -26,11 +26,12 @@ public class MoreRequirementsTest
 	private int combatReads;
 	private int totalReads;
 	private Unlocks unlocks;
+	private CountingSource counted;
 
 	@Before
 	public void setUp()
 	{
-		unlocks = new Unlocks(new Unlocks.Source()
+		unlocks = new Unlocks(counted = new CountingSource(new EnumSource()
 		{
 			@Override
 			public boolean loggedIn()
@@ -63,7 +64,7 @@ public class MoreRequirementsTest
 				totalReads++;
 				return total;
 			}
-		});
+		}));
 	}
 
 	private void look()
@@ -71,8 +72,9 @@ public class MoreRequirementsTest
 		unlocks.onGameStateChanged(GameState.LOGGED_IN);
 		for (int i = 0; i < Unlocks.SETTLE_TICKS + Quest.values().length / Unlocks.QUESTS_PER_TICK + 3; i++)
 		{
+			counted.reads = 0;
 			unlocks.onGameTick();
-			assertTrue("reads in a tick " + unlocks.lastTickReads(), unlocks.lastTickReads() <= 64);
+			assertTrue("reads in a tick " + counted.reads, counted.reads <= Unlocks.QUESTS_PER_TICK + Skill.values().length);
 		}
 	}
 

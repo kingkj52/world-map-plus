@@ -22,7 +22,9 @@ import lombok.*;
  * <p>
  * What the player has done is applied after all of that. A finished quest, or an icon the player certainly cannot use yet, is chosen by
  * the same fixed order as every other icon and keeps its cell, and then it is drawn dimmed with a padlock or left undrawn. So it never
- * lets another icon take its cell: progress changes how the winner of a cell looks and which icon wins stays as it was.
+ * lets another icon take its cell: progress changes how the winner of a cell looks and which icon wins stays as it was. A finished quest
+ * start that is also a shop, a stop or an entrance (the icon's other role, {@link GameIconSet.MapIcons#after(int)}) is drawn with that role's
+ * picture and answers with its card instead of being left out.
  * <p>
  * In steady state nothing is allocated: the arrays are reused and grow only when a view holds more icons than any before it, the
  * scaled pictures are cached per picture and size.
@@ -91,6 +93,8 @@ public final class GameIconLayer
 	private int optionsVersion;
 	/** The look of the icon in each slot of the last layout, and what that was worked out for. */
 	private byte[] slotLook = new byte[256];
+	/** True for a slot whose icon has switched to its other role (the shop of a quest NPC whose quest is done). */
+	private boolean[] slotAfter = new boolean[256];
 	private int layoutGeneration;
 	private int lookGeneration = -1;
 	private int lookUnlocks = -1;
@@ -139,10 +143,16 @@ public final class GameIconLayer
 		if (slotLook.length < drawnCount)
 		{
 			slotLook = new byte[Math.max(drawnCount, slotLook.length * 2)];
+			slotAfter = new boolean[slotLook.length];
 		}
 		for (int slot = 0; slot < drawnCount; slot++)
 		{
-			slotLook[slot] = follow ? lookOf(drawnOn.need(drawnIndex[slot])) : NORMAL;
+			int i = drawnIndex[slot];
+			Need need = drawnOn.need(i);
+			// A quest start that is also a shop or a stop is drawn and answers as that once the quest is done and finished ones hide.
+			slotAfter[slot] = follow && hideFinished && drawnOn.afterPicture(i) >= 0 && need != null
+				&& unlocks.finished(need.startsQuestId());
+			slotLook[slot] = follow ? lookOf(slotAfter[slot] ? drawnOn.after(i).getNeed() : need) : NORMAL;
 		}
 	}
 
@@ -161,7 +171,7 @@ public final class GameIconLayer
 			return onlyUsable ? HIDDEN : LOCKED;
 		}
 		// The looks of a quest start follow the quest's progress numbers, one to three.
-		int progress = colourQuests && need.startsQuest() != null ? unlocks.questProgress(need) : Unlocks.QUEST_UNKNOWN;
+		int progress = colourQuests ? unlocks.questProgress(need) : Unlocks.QUEST_UNKNOWN;
 		return progress == Unlocks.QUEST_UNKNOWN ? NORMAL : (byte) (QUEST_NOT_STARTED - Unlocks.QUEST_NOT_STARTED + progress);
 	}
 
@@ -182,7 +192,18 @@ public final class GameIconLayer
 	@Nullable
 	public Need needAt(int slot)
 	{
-		return slot < 0 || slot >= drawnCount ? null : drawnOn.need(drawnIndex[slot]);
+		if (slot < 0 || slot >= drawnCount)
+		{
+			return null;
+		}
+		return switched(slot) ? drawnOn.after(drawnIndex[slot]).getNeed() : drawnOn.need(drawnIndex[slot]);
+	}
+
+	/** True when the icon in a slot of the last layout is drawn and answers as its other role. */
+	private boolean switched(int slot)
+	{
+		settleLooks();
+		return slotAfter[slot];
 	}
 
 	/**
@@ -269,7 +290,7 @@ public final class GameIconLayer
 			{
 				continue;
 			}
-			int index = drawnOn.picture(drawnIndex[i]);
+			int index = slotAfter[i] ? drawnOn.afterPicture(drawnIndex[i]) : drawnOn.picture(drawnIndex[i]);
 			BufferedImage picture = sprites.get(index, drawnSize, look);
 			if (picture != null)
 			{
@@ -559,6 +580,6 @@ public final class GameIconLayer
 	@Nullable
 	public Hotspot cardAt(int slot)
 	{
-		return slot < 0 || slot >= drawnCount ? null : drawnOn.card(drawnIndex[slot]);
+		return slot < 0 || slot >= drawnCount ? null : switched(slot) ? drawnOn.after(drawnIndex[slot]) : drawnOn.card(drawnIndex[slot]);
 	}
 }

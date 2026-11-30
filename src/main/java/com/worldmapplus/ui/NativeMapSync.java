@@ -27,24 +27,11 @@ public final class NativeMapSync
 	static final int STILL_FRAMES = 8;
 
 	/** A place on the game's map, in world tiles. */
-	@Getter
-	@RequiredArgsConstructor
-	public static final class Spot
+	@Value
+	public static class Spot
 	{
-		private final int x;
-		private final int y;
-
-		@Override
-		public boolean equals(Object other)
-		{
-			return other instanceof Spot && ((Spot) other).x == x && ((Spot) other).y == y;
-		}
-
-		@Override
-		public int hashCode()
-		{
-			return 31 * x + y;
-		}
+		int x;
+		int y;
 	}
 
 	/** How far, in tiles, the game's map may be from this map's centre before it is sent after it. */
@@ -120,10 +107,13 @@ public final class NativeMapSync
 			candidate = null;
 			stillFor = 0;
 			selectionPending = false;
-			if (known == null)
+			if (known == null || expecting != null)
 			{
 				known = position;
 			}
+			// A send of this map's that is on its way, or has just failed, is forgotten, so what is picked is followed.
+			expecting = null;
+			quietUntil = Long.MIN_VALUE;
 			listUsed = true;
 			return null;
 		}
@@ -248,7 +238,8 @@ public final class NativeMapSync
 		lastX = ourX;
 		lastY = ourY;
 		steadyFor = moved ? 0 : steadyFor + 1;
-		if (!wanted || position == null || open || givenUp)
+		// Nothing is sent until a pick in the game's map list has been followed, so the pick always wins.
+		if (!wanted || position == null || open || givenUp || listUsed || selectionPending)
 		{
 			expecting = null;
 			return null;
@@ -320,6 +311,9 @@ public final class NativeMapSync
 	/**
 	 * Forget everything, for when the window closes. The game's map may start somewhere else the next
 	 * time it opens, and that is not a move to follow, so the next position seen is taken as where it is.
+	 * <p>
+	 * What only a send uses (where it was sent from, how long it has settled) is set afresh by each send, and how long this map
+	 * has kept still starts again because its last place is forgotten, so neither is reset here.
 	 */
 	public void reset()
 	{
@@ -328,15 +322,12 @@ public final class NativeMapSync
 		candidate = null;
 		stillFor = 0;
 		listUsed = false;
+		selectionPending = false;
 		expecting = null;
-		sentFrom = null;
-		settleSpot = null;
-		settleFor = 0;
 		suspectUntil = Long.MIN_VALUE;
 		quietUntil = Long.MIN_VALUE;
 		sentAt = Long.MIN_VALUE;
 		lastX = Double.NaN;
 		lastY = Double.NaN;
-		steadyFor = 0;
 	}
 }

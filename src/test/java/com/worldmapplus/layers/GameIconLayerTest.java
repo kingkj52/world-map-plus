@@ -22,8 +22,8 @@ public class GameIconLayerTest
 	@BeforeClass
 	public static void load()
 	{
-		sprites = GameIconSprites.load(136);
-		assertEquals("the atlas holds a picture for every icon", 136, sprites.size());
+		sprites = GameIconSprites.load(124);
+		assertEquals("the atlas holds a picture for every icon", 124, sprites.size());
 	}
 
 	private static GameIconSet.Spec spec(double x, double y, int picture, int floor, int category, int priority)

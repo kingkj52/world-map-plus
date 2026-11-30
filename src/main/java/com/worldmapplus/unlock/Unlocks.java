@@ -33,8 +33,11 @@ public class Unlocks
 	/** Ticks to wait after a login before anything is read, because the game sends quest variables and levels a moment late. */
 	public static final int SETTLE_TICKS = 6;
 
-	/** Most quests (or diary tiers, after the quests) looked at in one game tick. */
-	public static final int QUESTS_PER_TICK = 40;
+	/**
+	 * Most quests (or diary tiers, after the quests) looked at in one game tick: enough for all of them (about 220 quests and 48 tiers),
+	 * so a change of setting shows within a tick.
+	 */
+	public static final int QUESTS_PER_TICK = 300;
 
 	/** A new look at all the quests starts no sooner than this many ticks after the last one began. */
 	public static final int RESCAN_GAP_TICKS = 5;
@@ -46,19 +49,17 @@ public class Unlocks
 	public static final int QUEST_FINISHED = 3;
 
 	private static final Skill[] SKILLS = Skill.values();
-	private static final Quest[] QUEST_LIST = Quest.values();
 
 	/**
 	 * Where each fact is in the array: the real level of each skill by its number, the combat level, the total level, the quest points,
-	 * each quest's {@code QUEST_} number, then each diary tier (0 not done, 1 done). -1 for anything not read or not told.
+	 * each diary tier (0 not done, 1 done), then each quest's {@code QUEST_} number in the order of {@link #ids}. -1 for anything not
+	 * read or not told.
 	 */
 	static final int COMBAT = SKILLS.length;
 	static final int TOTAL = COMBAT + 1;
 	static final int POINTS = COMBAT + 2;
-	static final int QUESTS = COMBAT + 3;
-	static final int DIARIES = QUESTS + QUEST_LIST.length;
-	/** One past the diaries, which a look uses for its last step, the quest points. */
-	private static final int FACTS = DIARIES + Diaries.COUNT;
+	static final int DIARIES = POINTS + 1;
+	static final int QUESTS = DIARIES + Diaries.COUNT;
 
 	/** Where the facts come from. Asked on the client thread only. */
 	public interface Source
@@ -67,8 +68,11 @@ public class Unlocks
 
 		int realLevel(Skill skill);
 
-		@Nullable
-		QuestState questState(Quest quest);
+		/** What the game's quest status script says of a quest by its id: 1 not started, 2 finished, else under way. */
+		int questState(int id);
+
+		/** The ids of the game's quests, sorted: the rows of its quest table, so quests this RuneLite does not name yet are there. */
+		int[] quests();
 
 		/** The local player's combat level, or -1 when it cannot be told. */
 		default int combatLevel()
@@ -113,9 +117,17 @@ public class Unlocks
 		}
 
 		@Override
-		public QuestState questState(Quest quest)
+		public int questState(int id)
 		{
-			return quest.getState(client);
+			// What RuneLite's Quest.getState does, for any quest of the game's table.
+			client.runScript(ScriptID.QUEST_STATUS_GET, id);
+			return client.getIntStack()[0];
+		}
+
+		@Override
+		public int[] quests()
+		{
+			return client.getDBTableRows(DBTableID.Quest.ID).stream().mapToInt(Integer::intValue).sorted().toArray();
 		}
 
 		@Override
@@ -162,9 +174,13 @@ public class Unlocks
 	private boolean scanning;
 	private int scanAt;
 	private int[] scan;
+	/**
+	 * The game's quest ids, sorted, read at the first look that wants them. The table does not change while the client runs, so once
+	 * read they stay, and the quests of every snapshot after are in their order.
+	 */
+	private volatile int[] ids = {};
 	/** True after a level up, so the combat and total levels are read again at the next tick. */
 	private boolean totalsDirty;
-	private int reads;
 
 	@Inject
 	public Unlocks(Client client)
@@ -251,7 +267,6 @@ public class Unlocks
 	/** Called on the client thread once a game tick. Does a bounded piece of the looking. */
 	public void onGameTick()
 	{
-		reads = 0;
 		if (settle > 0 && --settle == 0)
 		{
 			settled = true;
@@ -298,7 +313,8 @@ public class Unlocks
 		questsDirty = false;
 		gap = RESCAN_GAP_TICKS;
 		totalsDirty = false;
-		scan = new int[FACTS];
+		ids = wantQuests && ids.length == 0 ? source.quests() : ids;
+		scan = new int[QUESTS + (wantQuests ? ids.length : 0)];
 		Arrays.fill(scan, -1);
 		for (Skill skill : SKILLS)
 		{
@@ -307,26 +323,25 @@ public class Unlocks
 				scan[skill.ordinal()] = read(skill.ordinal());
 			}
 		}
-		// Quests are looked at only when wanted, and the diaries and quest points only with the levels.
-		scanAt = wantQuests ? QUESTS : DIARIES;
+		// Quests are looked at only when wanted, and the quest points and diaries only with the levels.
+		scanAt = wantLevels ? POINTS : QUESTS;
 		scanning = true;
 	}
 
-	/** Each step of a look is one read: the quests, the diary tiers, then the quest points; at the end the combat and total levels. */
+	/** Each step of a look is one read: the quest points, the diary tiers, then the quests; at the end the combat and total levels. */
 	private void continueScan()
 	{
-		int last = wantLevels ? FACTS + 1 : DIARIES;
-		int end = Math.min(last, scanAt + QUESTS_PER_TICK);
+		int end = Math.min(scan.length, scanAt + QUESTS_PER_TICK);
 		for (; scanAt < end; scanAt++)
 		{
-			scan[scanAt == FACTS ? POINTS : scanAt] = read(scanAt);
+			scan[scanAt] = read(scanAt);
 		}
-		if (scanAt >= last)
+		if (scanAt >= scan.length)
 		{
 			scanning = false;
 			if (wantLevels)
 			{
-				// At the end of a look, the tick with the fewest quest reads, so a tick stays within its bound.
+				// At the end of a look: two reads more than a tick of quests.
 				scan[COMBAT] = read(COMBAT);
 				scan[TOTAL] = read(TOTAL);
 			}
@@ -337,7 +352,6 @@ public class Unlocks
 	/** One read of the game, as the number the facts keep, or -1 when it cannot be told. */
 	private int read(int fact)
 	{
-		reads++;
 		try
 		{
 			if (fact < COMBAT)
@@ -350,14 +364,13 @@ public class Unlocks
 				int level = fact == COMBAT ? source.combatLevel() : source.totalLevel();
 				return level >= (fact == COMBAT ? 3 : 1) ? level : -1;
 			}
-			if (fact >= QUESTS && fact < DIARIES)
+			if (fact >= QUESTS)
 			{
-				QuestState found = source.questState(QUEST_LIST[fact - QUESTS]);
-				return found == QuestState.NOT_STARTED ? QUEST_NOT_STARTED : found == QuestState.IN_PROGRESS ? QUEST_STARTED
-					: found == QuestState.FINISHED ? QUEST_FINISHED : -1;
+				int found = source.questState(ids[fact - QUESTS]);
+				return found == 1 ? QUEST_NOT_STARTED : found == 2 ? QUEST_FINISHED : QUEST_STARTED;
 			}
-			int value = fact == FACTS ? source.questPoints() : source.diaryValue(Diaries.varbit(fact - DIARIES));
-			return value < 0 ? -1 : fact == FACTS ? value : Math.min(value, 1);
+			int value = fact == POINTS ? source.questPoints() : source.diaryValue(Diaries.varbit(fact - DIARIES));
+			return value < 0 ? -1 : fact == POINTS ? value : Math.min(value, 1);
 		}
 		catch (RuntimeException e)
 		{
@@ -380,12 +393,6 @@ public class Unlocks
 		}
 	}
 
-	/** How many reads of the game the last game tick did, for tests. */
-	int lastTickReads()
-	{
-		return reads;
-	}
-
 	/** Changes whenever an answer may have changed, so a caller can keep what it worked out until then. */
 	public int version()
 	{
@@ -402,14 +409,34 @@ public class Unlocks
 	/** How far the player is with the quest this need starts: one of the {@code QUEST_} numbers, unknown when it cannot be told. */
 	public int questProgress(Need need)
 	{
-		Quest quest = need.startsQuestId();
-		return quest == null ? QUEST_UNKNOWN : Math.max(QUEST_UNKNOWN, fact(QUESTS + quest.ordinal()));
+		return Math.max(QUEST_UNKNOWN, quest(state, need.startsQuestId()));
 	}
 
 	/** True only when the quest is known to be finished. */
-	public boolean finished(@Nullable Quest quest)
+	public boolean finished(@Nullable String quest)
 	{
-		return quest != null && fact(QUESTS + quest.ordinal()) == QUEST_FINISHED;
+		return quest(state, quest) == QUEST_FINISHED;
+	}
+
+	/**
+	 * The {@code QUEST_} number of a quest as last read, or -1 when it is not known. The data names a quest by its id in the game's
+	 * quest table.
+	 */
+	private int quest(@Nullable int[] now, @Nullable String quest)
+	{
+		if (now == null || quest == null)
+		{
+			return -1;
+		}
+		try
+		{
+			int at = QUESTS + Arrays.binarySearch(ids, Integer.parseInt(quest));
+			return at < QUESTS || at >= now.length ? -1 : now[at];
+		}
+		catch (RuntimeException e)
+		{
+			return -1;
+		}
 	}
 
 	/** True when something is certainly missing for a need. Allocates nothing, so it may be asked for every icon of a view. */
@@ -456,7 +483,7 @@ public class Unlocks
 	}
 
 	/** How many of a way's checks are certainly missing, adding their words to {@code out} when it is given. */
-	private static int missing(int[] now, Need.Check[] way, @Nullable List<String> out)
+	private int missing(int[] now, Need.Check[] way, @Nullable List<String> out)
 	{
 		int count = 0;
 		for (Need.Check c : way)
@@ -478,7 +505,7 @@ public class Unlocks
 	 * known to be undone, a quest under way (the data cannot say how far is far enough, and for a quest that only has to be started it
 	 * is met), and a skill or quest this RuneLite does not have.
 	 */
-	private static boolean unmet(int[] now, Need.Check c)
+	private boolean unmet(int[] now, Need.Check c)
 	{
 		switch (c.k)
 		{
@@ -493,7 +520,7 @@ public class Unlocks
 			case 'p':
 				return below(now[POINTS], c.n);
 			case 'q':
-				return c.q != null && now[QUESTS + c.q.ordinal()] == QUEST_NOT_STARTED;
+				return quest(now, c.q) == QUEST_NOT_STARTED;
 			default:
 				return false;
 		}

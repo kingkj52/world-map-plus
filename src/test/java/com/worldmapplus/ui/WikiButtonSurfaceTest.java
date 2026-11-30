@@ -20,6 +20,8 @@ import com.worldmapplus.prefs.ViewMemory;
 import com.worldmapplus.view.ViewTransform;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.Proxy;
@@ -37,7 +39,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /**
- * The Wiki button on a card and the menu entry that does the same: reachable with a pointer that has to cross a gap to the card, absent
+ * The Wiki button on a card and the menu entry that does the same: reachable while Shift holds the card for the pointer to cross the gap, absent
  * where there is no page, and handing a title to the opener and nothing more.
  */
 public class WikiButtonSurfaceTest
@@ -166,12 +168,49 @@ public class WikiButtonSurfaceTest
 		frames(2);
 	}
 
+	/** Whether Shift is held, which the mouse events of a click say too, as real ones do. */
+	private boolean shiftDown;
+
+	private int modifiers()
+	{
+		return shiftDown ? InputEvent.SHIFT_DOWN_MASK : 0;
+	}
+
 	private void click(int x, int y, int button)
 	{
-		surface.getInput().mousePressed(new MouseEvent(SOURCE, MouseEvent.MOUSE_PRESSED, now, 0, x, y, 1, false, button));
+		surface.getInput().mousePressed(new MouseEvent(SOURCE, MouseEvent.MOUSE_PRESSED, now, modifiers(), x, y, 1, false, button));
 		now += 16;
-		surface.getInput().mouseReleased(new MouseEvent(SOURCE, MouseEvent.MOUSE_RELEASED, now, 0, x, y, 1, false, button));
+		surface.getInput().mouseReleased(new MouseEvent(SOURCE, MouseEvent.MOUSE_RELEASED, now, modifiers(), x, y, 1, false, button));
 		frames(2);
+	}
+
+	/** Presses or lets go of Shift, as a key. */
+	private void shift(boolean down)
+	{
+		shiftDown = down;
+		KeyEvent key = new KeyEvent(SOURCE, down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED, now, modifiers(), KeyEvent.VK_SHIFT,
+			KeyEvent.CHAR_UNDEFINED);
+		if (down)
+		{
+			surface.getInput().keyPressed(key);
+		}
+		else
+		{
+			surface.getInput().keyReleased(key);
+		}
+		frames(2);
+	}
+
+	/** The Wiki button of the card on show, or null when there is no card or it has no button. */
+	private Rectangle button()
+	{
+		Rectangle button = surface.lastCard() == null ? null : surface.painter().lastButton();
+		return button == null ? null : new Rectangle(button);
+	}
+
+	private Rectangle card()
+	{
+		return new Rectangle(surface.painter().lastBounds());
 	}
 
 	/** An icon that is alone near Lumbridge, whose card names a wiki page (or, with false, one whose card names none). */
@@ -210,8 +249,8 @@ public class WikiButtonSurfaceTest
 		lookAt(quest.getX(), quest.getY(), 8.0);
 		hover(quest.getX(), quest.getY());
 		assertEquals(quest.getCard().getCard().getWiki(), surface.lastCard().getWiki());
-		assertNotNull("a button", surface.wikiButton());
-		assertTrue("inside the card", surface.wikiButton().width > 0);
+		assertNotNull("a button", button());
+		assertTrue("inside the card", button().width > 0);
 		assertTrue(opened.isEmpty());
 
 		GameIconSet.Spec plain = anIcon(false);
@@ -221,7 +260,8 @@ public class WikiButtonSurfaceTest
 		assertNull(surface.lastCard().getWiki());
 		// No page that is certain to exist: the button searches the wiki for the name, so there is never a missing page.
 		assertEquals(surface.lastCard().getTitle(), surface.lastCard().getWikiSearch());
-		Rectangle button = surface.wikiButton();
+		shift(true);
+		Rectangle button = button();
 		assertNotNull("a search button where there is no page", button);
 		assertEquals(HoverCardPainter.SEARCH_BUTTON_WIDTH, button.width);
 		moveTo(button.x + button.width / 2, button.y + button.height / 2);
@@ -231,43 +271,114 @@ public class WikiButtonSurfaceTest
 	}
 
 	@Test
-	public void thePointerCanCrossTheGapToTheCardAndPressTheButton()
+	public void theCardSitsBesideItsIconWhereverThePointerIsOnIt()
+	{
+		GameIconSet.Spec quest = anIcon(true);
+		// The icon up and to the left of the middle, so the card has room below it and to its right.
+		lookAt(quest.getX() + 30, quest.getY() - 20, 8.0);
+		ViewTransform view = surface.currentView();
+		int iconX = (int) Math.round(view.screenX(quest.getX()));
+		int iconY = (int) Math.round(view.screenY(quest.getY()));
+		moveTo(iconX - 4, iconY - 4);
+		assertNotNull(surface.lastCard());
+		Rectangle card = card();
+		assertTrue("just past the icon's middle, to the lower right: " + card, Math.abs(card.x - iconX - HoverCardPainter.OFFSET) <= 1
+			&& Math.abs(card.y - iconY - HoverCardPainter.OFFSET) <= 1);
+		moveTo(iconX + 4, iconY + 3);
+		assertEquals("the pointer moving on the icon does not move the card", card, card());
+	}
+
+	@Test
+	public void withShiftHeldThePointerCanCrossTheGapToTheCardAndPressTheButton()
 	{
 		GameIconSet.Spec quest = anIcon(true);
 		String title = quest.getCard().getCard().getWiki();
 		lookAt(quest.getX(), quest.getY(), 8.0);
 		hover(quest.getX(), quest.getY());
-		Rectangle button = surface.wikiButton();
+		shift(true);
+		Rectangle button = button();
 		assertNotNull(button);
 		// Off the icon, on the side away from the card: the card is still there, where it was.
 		moveTo(mouseX - 40, mouseY - 40);
-		assertNotNull("the card is kept for a moment", surface.wikiButton());
-		assertEquals(button, surface.wikiButton());
+		assertNotNull("Shift keeps the card", surface.lastCard());
+		assertEquals(button, button());
 		// On the button.
 		moveTo(button.x + button.width / 2, button.y + button.height / 2);
-		assertEquals(button, surface.wikiButton());
+		assertEquals(button, button());
 		click(button.x + button.width / 2, button.y + button.height / 2, MouseEvent.BUTTON1);
 		assertEquals(java.util.Collections.singletonList(com.worldmapplus.wiki.WikiLinks.url(title)), opened);
 		// The card stays and a second press opens it again.
-		assertNotNull(surface.wikiButton());
+		assertNotNull(button());
+		// Letting go of Shift with the pointer on the card, away from the icon, closes it.
+		shift(false);
+		assertNull(surface.lastCard());
 	}
 
 	@Test
-	public void theCardIsLetGoOfWhenThePointerGoesAwayAndCannotBePressedAfterwards()
+	public void withoutShiftTheCardGoesAtOnceAndCannotBePressedAfterwards()
 	{
 		GameIconSet.Spec quest = anIcon(true);
 		lookAt(quest.getX(), quest.getY(), 8.0);
 		hover(quest.getX(), quest.getY());
-		Rectangle button = surface.wikiButton();
+		Rectangle button = button();
 		assertNotNull(button);
-		// Far away, and after the moment the card is kept for.
-		now += MapSurface.HOLD_MILLIS + 300;
-		moveTo(BOUNDS.x + BOUNDS.width - 30, BOUNDS.y + BOUNDS.height - 30);
-		now += 16;
-		frames(2);
-		assertNull(surface.wikiButton());
+		// A step off the icon, in the very next frame.
+		mouseX -= 40;
+		mouseY -= 40;
+		frames(1);
+		assertNull("no moment of lingering", surface.lastCard());
 		click(button.x + button.width / 2, button.y + button.height / 2, MouseEvent.BUTTON1);
 		assertTrue("nothing opened", opened.isEmpty());
+	}
+
+	@Test
+	public void shiftExpandsAndFreezesTheCardUntilItIsLetGoOf()
+	{
+		GameIconSet.Spec quest = anIcon(true);
+		lookAt(quest.getX(), quest.getY(), 8.0);
+		hover(quest.getX(), quest.getY());
+		shift(true);
+		Rectangle before = card();
+		moveTo(BOUNDS.x + 30, BOUNDS.y + BOUNDS.height - 30);
+		assertNotNull("kept with the pointer far away", surface.lastCard());
+		assertEquals("where it was", before.getLocation(), card().getLocation());
+		// Back on the icon, Shift let go: the card stays, as the icon's own.
+		hover(quest.getX(), quest.getY());
+		shift(false);
+		assertNotNull(surface.lastCard());
+		// Shift held again, and the map dragged: the card goes.
+		shift(true);
+		int x = BOUNDS.x + 150;
+		int y = BOUNDS.y + BOUNDS.height - 150;
+		surface.getInput().mousePressed(new MouseEvent(SOURCE, MouseEvent.MOUSE_PRESSED, now, modifiers(), x, y, 1, false,
+			MouseEvent.BUTTON1));
+		for (int step = 1; step <= 5; step++)
+		{
+			now += 16;
+			mouseX = x + step * 20;
+			surface.getInput().mouseDragged(new MouseEvent(SOURCE, MouseEvent.MOUSE_DRAGGED, now, modifiers(), mouseX, y, 0, false,
+				MouseEvent.BUTTON1));
+			frames(1);
+		}
+		assertNull("dragging the map clears it", surface.lastCard());
+		surface.getInput().mouseReleased(new MouseEvent(SOURCE, MouseEvent.MOUSE_RELEASED, now, modifiers(), mouseX, y, 1, false,
+			MouseEvent.BUTTON1));
+	}
+
+	@Test
+	public void shiftSeenOnlyInTheMouseEventsFreezesTheCardToo()
+	{
+		GameIconSet.Spec quest = anIcon(true);
+		lookAt(quest.getX(), quest.getY(), 8.0);
+		hover(quest.getX(), quest.getY());
+		// No key event at all, as when another plugin takes Shift first: the mouse says Shift is down.
+		surface.getInput().mouseMoved(new MouseEvent(SOURCE, MouseEvent.MOUSE_MOVED, now, InputEvent.SHIFT_DOWN_MASK, mouseX, mouseY, 0,
+			false));
+		moveTo(mouseX - 40, mouseY - 40);
+		assertNotNull(surface.lastCard());
+		surface.getInput().mouseMoved(new MouseEvent(SOURCE, MouseEvent.MOUSE_MOVED, now, 0, mouseX, mouseY, 0, false));
+		frames(1);
+		assertNull("and that it is up again", surface.lastCard());
 	}
 
 	@Test
@@ -276,7 +387,8 @@ public class WikiButtonSurfaceTest
 		GameIconSet.Spec quest = anIcon(true);
 		lookAt(quest.getX(), quest.getY(), 8.0);
 		hover(quest.getX(), quest.getY());
-		Rectangle button = surface.wikiButton();
+		shift(true);
+		Rectangle button = button();
 		moveTo(button.x - 12, button.y + button.height + 6);
 		int before = surface.viewer().getMap().getId();
 		click(button.x - 12, button.y + button.height + 6, MouseEvent.BUTTON1);
@@ -331,7 +443,7 @@ public class WikiButtonSurfaceTest
 		hover(quest.getX(), quest.getY());
 		assertNotNull(surface.lastCard());
 		assertNull(surface.lastCard().getWiki());
-		assertNull(surface.wikiButton());
+		assertNull(button());
 		ViewTransform view = surface.currentView();
 		int x = (int) Math.round(view.screenX(quest.getX()));
 		int y = (int) Math.round(view.screenY(quest.getY()));
@@ -347,7 +459,7 @@ public class WikiButtonSurfaceTest
 		lookAt(plain.getX(), plain.getY(), 8.0);
 		hover(plain.getX(), plain.getY());
 		assertNull(surface.lastCard().getWikiSearch());
-		assertNull(surface.wikiButton());
+		assertNull(button());
 	}
 
 	@Test

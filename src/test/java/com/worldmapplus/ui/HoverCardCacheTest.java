@@ -68,7 +68,7 @@ public class HoverCardCacheTest
 		HoverCardPainter painter = new HoverCardPainter(null, null);
 		Graphics2D g = graphics(one);
 		painter.paint(g, card("A card", "1"), 300, 200, LIMIT, false, new Point(300, 200));
-		Rectangle first = painter.lastBounds();
+		Rectangle first = new Rectangle(painter.lastBounds());
 		g.dispose();
 		g = graphics(two);
 		painter.paint(g, card("A card", "1"), 300, 200, LIMIT, false, new Point(300, 200));
@@ -82,13 +82,13 @@ public class HoverCardCacheTest
 	}
 
 	@Test
-	public void theBoxFollowsTheMouseAndFlipsAtTheEdge()
+	public void theBoxSitsBesideItsPointAndFlipsAtTheEdge()
 	{
 		HoverCardPainter painter = new HoverCardPainter(null, null);
 		Graphics2D g = graphics(canvas());
 		HoverCard card = card("A card", "1");
 		painter.paint(g, card, 100, 100, LIMIT, false, null);
-		Rectangle near = painter.lastBounds();
+		Rectangle near = new Rectangle(painter.lastBounds());
 		assertEquals(100 + HoverCardPainter.OFFSET, near.x);
 		painter.paint(g, card, 790, 590, LIMIT, false, null);
 		Rectangle far = painter.lastBounds();
